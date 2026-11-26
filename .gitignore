@@ -1,0 +1,43 @@
+# Secrets
+backend/.env
+.env
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+.pytest_cache/
+
+# Large Datasets, Caches & Model Checkpoints (excluded from GitHub)
+data/
+models/dl/
+models/experiments/
+models/best_style_classifier/*.safetensors
+models/best_style_classifier/*.bin
+models/best_style_classifier/*.onnx
+models/hf_style_classifier/*.safetensors
+models/hf_style_classifier/*.bin
+models/hf_style_classifier/*.onnx
+models/checkpoints/
+models/llm_cache/
+runs/
+*.keras
+*.h5
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.onnx
+*.npz
+models/*.zip
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

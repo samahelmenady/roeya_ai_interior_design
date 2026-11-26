@@ -1,0 +1,184 @@
+# ==============================================================================
+# ROEYA — Five-Model Comparative Fine-Tuning Study Configuration
+# ==============================================================================
+
+project:
+  name: "ROEYA"
+  seed: 42
+  dataset_version: "roeya-cleaned-v1"
+  pipeline_schema_version: "2.0"
+
+dataset:
+  kaggle_slug: "stepanyarullin/interior-design-styles"
+  num_classes: 19
+  split_ratios:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+  phash_size: 16
+  phash_threshold: 10
+  external_eval_dir: "data/external_eval"
+  ood_eval_dir: "data/external_ood"
+
+paths:
+  experiments_root: "models/experiments"
+  best_model_dir: "models/best_style_classifier"
+  legacy_hf_dir: "models/hf_style_classifier"
+  eval_reports_dir: "models/eval_reports"
+
+# Verified free, open-weight Apache-2.0 checkpoints with architecture-specific configs
+study_models:
+  siglip2:
+    display_name: "Google SigLIP 2 Base"
+    model_id: "google/siglip2-base-patch16-224"
+    backend: "transformers"
+    revision: "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2"
+    license: "apache-2.0"
+    supports_zero_shot: true
+    image_size: 224
+    mean: [0.5, 0.5, 0.5]
+    std: [0.5, 0.5, 0.5]
+    batch_size: 16
+    gradient_accumulation_steps: 2
+    unfreeze_last_n: 4 # Last 4 of 12 transformer layers
+    phase1_head_lr: 5.0e-4
+    phase2_backbone_lr: 3.0e-5
+    phase2_head_lr: 2.0e-4
+    phase3_backbone_lr: 1.5e-5
+    phase3_head_lr: 1.0e-4
+
+  dinov2:
+    display_name: "Meta DINOv2 Base"
+    model_id: "facebook/dinov2-base"
+    backend: "transformers"
+    revision: "f9e44c814b77203eaa57a6bdbbd535f21ede1415"
+    license: "apache-2.0"
+    supports_zero_shot: false
+    image_size: 224
+    mean: [0.485, 0.456, 0.406]
+    std: [0.229, 0.224, 0.225]
+    batch_size: 16
+    gradient_accumulation_steps: 2
+    unfreeze_last_n: 4 # Last 4 of 12 ViT layers
+    phase1_head_lr: 5.0e-4
+    phase2_backbone_lr: 3.0e-5
+    phase2_head_lr: 2.0e-4
+    phase3_backbone_lr: 1.5e-5
+    phase3_head_lr: 1.0e-4
+
+  convnextv2:
+    display_name: "ConvNeXt V2 Tiny"
+    model_id: "facebook/convnextv2-tiny-22k-224"
+    backend: "transformers"
+    revision: "9cba4896e97bb86b1eb609e482a2149d84f345bc"
+    license: "apache-2.0"
+    supports_zero_shot: false
+    image_size: 224
+    mean: [0.485, 0.456, 0.406]
+    std: [0.229, 0.224, 0.225]
+    batch_size: 16
+    gradient_accumulation_steps: 2
+    unfreeze_last_n: 2 # Last 2 of 4 hierarchical stages
+    phase1_head_lr: 5.0e-4
+    phase2_backbone_lr: 5.0e-5
+    phase2_head_lr: 2.0e-4
+    phase3_backbone_lr: 3.0e-5
+    phase3_head_lr: 1.0e-4
+
+  swin:
+    display_name: "Swin Transformer Tiny"
+    model_id: "microsoft/swin-tiny-patch4-window7-224"
+    backend: "transformers"
+    revision: "d00d478bfaf1f417d34a1186673ad4b4be264c51"
+    license: "apache-2.0"
+    supports_zero_shot: false
+    image_size: 224
+    mean: [0.485, 0.456, 0.406]
+    std: [0.229, 0.224, 0.225]
+    batch_size: 16
+    gradient_accumulation_steps: 2
+    unfreeze_last_n: 2 # Last 2 of 4 Swin stages
+    phase1_head_lr: 5.0e-4
+    phase2_backbone_lr: 4.0e-5
+    phase2_head_lr: 2.0e-4
+    phase3_backbone_lr: 2.0e-5
+    phase3_head_lr: 1.0e-4
+
+  efficientnetv2:
+    display_name: "EfficientNetV2-S"
+    model_id: "timm/tf_efficientnetv2_s.in21k_ft_in1k"
+    backend: "timm"
+    revision: "ea9abc143ea2b9d8e1ec1de277bce02149b9cf0e"
+    license: "apache-2.0"
+    supports_zero_shot: false
+    image_size: 224 # Native pretrained size is 300; flexible input allows fair 224 comparison
+    mean: [0.5, 0.5, 0.5]
+    std: [0.5, 0.5, 0.5]
+    batch_size: 16
+    gradient_accumulation_steps: 2
+    unfreeze_last_n: 2 # Last 2 of 6 MBConv blocks + conv_head + bn2
+    phase1_head_lr: 1.0e-3
+    phase2_backbone_lr: 1.0e-4
+    phase2_head_lr: 5.0e-4
+    phase3_backbone_lr: 5.0e-5
+    phase3_head_lr: 2.0e-4
+
+training:
+  num_workers: 2
+  use_amp: true
+  label_smoothing: 0.1
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  warmup_ratio: 0.10
+  early_stopping_patience: 3
+  eval_metric: "val_macro_f1"
+  phases:
+    phase1_frozen_head:
+      enabled: true
+      max_epochs: 3
+    phase2_partial_finetune:
+      enabled: true
+      max_epochs: 6
+    phase3_full_finetune:
+      enabled: false # Reserved for the top-2 finalists after validation comparison
+      max_epochs: 6
+
+calibration:
+  uncertainty_threshold: 0.45
+  ood_entropy_threshold: 2.20
+  n_ece_bins: 10
+  threshold_candidates: [0.30, 0.45, 0.60, 0.75]
+
+free_llm:
+  default_provider: "openrouter"
+  default_openrouter_model: "nvidia/nemotron-3.5-super-vl:free"
+  openrouter_allowlist:
+    - "nvidia/nemotron-3.5-super-vl:free"
+    - "inclusionai/ling-3.2-flash:free"
+    - "google/gemma-4-26b-a4b-it:free"
+    - "google/gemma-4-31b-it:free"
+  default_gemini_model: "gemini-2.5-flash"
+  gemini_allowlist:
+    - "gemini-2.5-flash"
+    - "gemini-2.0-flash"
+  verify_live_pricing: true
+  timeout_seconds: 45
+  max_retries: 2
+  max_requests_per_session: 15
+  cache_dir: "models/llm_cache"
+
+free_image_gen:
+  provider: "cloudflare"
+  primary_model: "@cf/black-forest-labs/flux-2-klein-4b"
+  quality_model: "@cf/black-forest-labs/flux-2-klein-9b"
+  allowlist:
+    - "@cf/black-forest-labs/flux-2-klein-4b"
+    - "@cf/black-forest-labs/flux-2-klein-9b"
+  width: 768
+  height: 768
+  daily_free_neurons: 10000
+  max_requests_per_session: 8
+  max_neurons_per_session: 2000
+  approx_neurons_per_image:
+    "@cf/black-forest-labs/flux-2-klein-4b": 110
+    "@cf/black-forest-labs/flux-2-klein-9b": 1364

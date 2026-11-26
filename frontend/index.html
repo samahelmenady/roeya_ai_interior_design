@@ -1,0 +1,2341 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROEYA | رؤيــة — AI Interior Design Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo" onclick="showSection('home')">
+        <span class="logo-en">ROEYA</span>
+        <span class="logo-divider">|</span>
+        <span class="logo-ar">رؤيــة</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li>
+          <a href="#" onclick="showSection('home')" data-i18n="nav_home">Home</a>
+        </li>
+        <li>
+          <a href="#" onclick="showSection('project-types')" data-i18n="nav_start">Start Design</a>
+        </li>
+        <li>
+          <a href="#" onclick="showSection('results')" data-i18n="nav_results">Results</a>
+        </li>
+      </ul>
+      <div class="nav-actions">
+        <button class="lang-toggle" id="lang-btn" onclick="toggleLanguage()">
+          العربية
+        </button>
+        <button class="btn-cta" onclick="showSection('project-types')" data-i18n="cta_btn">
+          Start New Design
+        </button>
+        <button class="nav-burger" id="nav-burger" onclick="toggleMobileMenu()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HOME SECTION ===== -->
+  <section id="home" class="section active">
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-left">
+        <div class="hero-badge" data-i18n="hero_badge">
+          ✦ AI-Powered Design
+        </div>
+        <h1 class="hero-headline" data-i18n="hero_headline">
+          AI Interior Design Assistant for Creative Designers
+        </h1>
+        <p class="hero-sub" data-i18n="hero_sub">
+          Transform client preferences, space details, colors, materials,
+          furniture choices, and visual inspirations into a complete interior
+          design concept with a suggested AI-generated image.
+        </p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="showSection('project-types')" data-i18n="cta_btn">
+            Start New Design
+          </button>
+        </div>
+        <div class="feature-badges">
+          <span class="badge" data-i18n="badge1">AI-Powered Design</span>
+          <span class="badge" data-i18n="badge2">Intelligent Style Recognition</span>
+          <span class="badge" data-i18n="badge3">Multimodal Analysis</span>
+          <span class="badge" data-i18n="badge4">Photorealistic Rendering</span>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-image-card">
+          <div class="hero-img-wrap">
+            <img src="assets/images/hero-design.jpeg" alt="Interior design preview" onerror="
+                  this.style.display = 'none';
+                  this.nextElementSibling.style.display = 'flex';
+                " />
+            <div class="hero-img-placeholder">
+              <div class="placeholder-shapes">
+                <div class="shape s1"></div>
+                <div class="shape s2"></div>
+                <div class="shape s3"></div>
+                <div class="shape s4"></div>
+              </div>
+              <span data-i18n="hero_img_placeholder">Interior Design Preview</span>
+            </div>
+          </div>
+          <div class="hero-card-overlay">
+            <div class="overlay-top">
+              <span class="overlay-label" data-i18n="overlay_label">Suggested Design Preview</span>
+              <span class="overlay-dot"></span>
+            </div>
+            <div class="overlay-details">
+              <div class="detail-row">
+                <span class="detail-key" data-i18n="style_label">Style</span><span class="detail-val">Modern
+                  Luxury</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-key" data-i18n="mood_label">Mood</span><span class="detail-val"
+                  data-i18n="hero_mood">Warm &amp; Creative</span>
+              </div>
+              <div class="detail-row palette-row">
+                <span class="detail-key" data-i18n="palette_label">Palette</span>
+                <span class="palette-dots">
+                  <span class="dot" style="background: #1e3a5f" title="Navy"></span>
+                  <span class="dot" style="background: #c95c3f" title="Terracotta"></span>
+                  <span class="dot" style="background: #fffbf3" title="Cream" style="border: 1px solid #e8dccb"></span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- How It Works — embedded in Home for easy navigation -->
+    <div id="how-it-works-anchor"></div>
+    <div class="how-section" id="how-it-works-inline">
+      <div class="section-header">
+        <p class="section-eyebrow" data-i18n="how_eyebrow">From Inspiration to Reality</p>
+        <h2 class="section-title" data-i18n="how_title">
+          How ROEYA Works
+        </h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card step-card-1">
+          <div class="step-num">01</div>
+          <h3 data-i18n="step1_title">Define Your Vision</h3>
+          <p data-i18n="step1_desc">
+            Select your project type and upload space photos and visual
+            references to establish your design direction.
+          </p>
+        </div>
+        <div class="step-card step-card-2">
+          <div class="step-num">02</div>
+          <h3 data-i18n="step2_title">Intelligent Visual Analysis</h3>
+          <p data-i18n="step2_desc">
+            AI analyzes your images to identify interior styles, materials,
+            lighting, and spatial characteristics.
+          </p>
+        </div>
+        <div class="step-card step-card-3">
+          <div class="step-num">03</div>
+          <h3 data-i18n="step3_title">Personalize Your Design</h3>
+          <p data-i18n="step3_desc">
+            Define dimensions, budget, colors, and furniture preferences to
+            combine your requirements with intelligent visual insights.
+          </p>
+        </div>
+        <div class="step-card step-card-4">
+          <div class="step-num">04</div>
+          <h3 data-i18n="step4_title">Bring Your Vision to Life</h3>
+          <p data-i18n="step4_desc">
+            Receive a complete design concept, personalized recommendations, a
+            curated color palette, and a photorealistic interior render.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS SECTION (standalone) ===== -->
+  <section id="how-it-works" class="section">
+    <div class="how-section">
+      <div class="section-header">
+        <p class="section-eyebrow" data-i18n="how_eyebrow">From Inspiration to Reality</p>
+        <h2 class="section-title" data-i18n="how_title">
+          How ROEYA Works
+        </h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card step-card-1">
+          <div class="step-num">01</div>
+          <h3 data-i18n="step1_title">Define Your Vision</h3>
+          <p data-i18n="step1_desc">
+            Select your project type and upload space photos and visual
+            references to establish your design direction.
+          </p>
+        </div>
+        <div class="step-card step-card-2">
+          <div class="step-num">02</div>
+          <h3 data-i18n="step2_title">Intelligent Visual Analysis</h3>
+          <p data-i18n="step2_desc">
+            AI analyzes your images to identify interior styles, materials,
+            lighting, and spatial characteristics.
+          </p>
+        </div>
+        <div class="step-card step-card-3">
+          <div class="step-num">03</div>
+          <h3 data-i18n="step3_title">Personalize Your Design</h3>
+          <p data-i18n="step3_desc">
+            Define dimensions, budget, colors, and furniture preferences to
+            combine your requirements with intelligent visual insights.
+          </p>
+        </div>
+        <div class="step-card step-card-4">
+          <div class="step-num">04</div>
+          <h3 data-i18n="step4_title">Bring Your Vision to Life</h3>
+          <p data-i18n="step4_desc">
+            Receive a complete design concept, personalized recommendations, a
+            curated color palette, and a photorealistic interior render.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECT TYPE SELECTION ===== -->
+  <section id="project-types" class="section">
+    <div class="page-inner">
+      <div class="section-header">
+        <p class="section-eyebrow" data-i18n="types_eyebrow">Step 1</p>
+        <h2 class="section-title" data-i18n="types_title">
+          Choose Your Project Type
+        </h2>
+        <p class="section-subtitle" data-i18n="types_sub">
+          Select the type of space you want to design so ROEYA can ask the
+          right questions.
+        </p>
+      </div>
+      <div class="types-grid">
+        <div class="type-card type-card-residential" onclick="selectType('residential')">
+          <h3 data-i18n="type_res">Residential</h3>
+          <p data-i18n="type_res_desc">
+            Homes, apartments, villas, bedrooms, living rooms, kitchens, and
+            family spaces.
+          </p>
+          <button class="btn-type" data-i18n="choose_btn">
+            Choose this type
+          </button>
+        </div>
+        <div class="type-card type-card-commercial" onclick="selectType('commercial')">
+          <h3 data-i18n="type_com">Commercial</h3>
+          <p data-i18n="type_com_desc">
+            Cafés, restaurants, stores, clinics, salons, showrooms, and
+            customer-facing spaces.
+          </p>
+          <button class="btn-type" data-i18n="choose_btn">
+            Choose this type
+          </button>
+        </div>
+        <div class="type-card type-card-administrative" onclick="selectType('administrative')">
+          <h3 data-i18n="type_adm">Administrative</h3>
+          <p data-i18n="type_adm_desc">
+            Offices, meeting rooms, reception areas, workspaces, manager
+            rooms, and training rooms.
+          </p>
+          <button class="btn-type" data-i18n="choose_btn">
+            Choose this type
+          </button>
+        </div>
+        <div class="type-card type-card-hospitality" onclick="selectType('hospitality')">
+          <h3 data-i18n="type_hos">Hospitality / Tourism</h3>
+          <p data-i18n="type_hos_desc">
+            Hotel rooms, resort lobbies, guest houses, lounges, chalets, and
+            tourism spaces.
+          </p>
+          <button class="btn-type" data-i18n="choose_btn">
+            Choose this type
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== IMAGE UPLOAD PAGE ===== -->
+  <section id="upload-images" class="section">
+    <div class="page-inner form-page">
+
+      <!-- Progress indicator -->
+      <div class="upload-progress">
+        <div class="progress-step progress-step--active">
+          <span class="progress-dot"></span>
+          <span class="progress-label" data-i18n="prog_images">Images</span>
+        </div>
+        <div class="progress-line"></div>
+        <div class="progress-step" id="prog-style">
+          <span class="progress-dot"></span>
+          <span class="progress-label" data-i18n="prog_style">Style</span>
+        </div>
+        <div class="progress-line"></div>
+        <div class="progress-step" id="prog-details">
+          <span class="progress-dot"></span>
+          <span class="progress-label" data-i18n="prog_details">Details</span>
+        </div>
+      </div>
+
+      <div class="form-header">
+        <button class="btn-back" onclick="showSection('project-types')">
+          <span class="back-arrow">←</span>
+          <span data-i18n="back_to_types">Back to Project Types</span>
+        </button>
+        <div class="form-title-block">
+          <span class="form-type-tag" data-i18n="upload_step_tag">Step 2</span>
+          <h2 data-i18n="upload_page_title">Upload Your Images</h2>
+          <p data-i18n="upload_page_desc">Help ROEYA understand your space and style. Both images are optional — upload one, both, or skip to continue.</p>
+        </div>
+      </div>
+
+      <!-- Upload slots -->
+      <div class="upload-slots">
+
+        <!-- Slot 1: Space Photo -->
+        <div class="upload-slot" id="slot-space">
+          <input type="file" id="input-space-photo" accept="image/jpeg,image/png,image/webp" class="upload-input-hidden" onchange="handleUpload('space', this)">
+          <div class="upload-slot-empty" id="empty-space" style="background-image: url('assets/upload_images/space_photo.png')" onclick="document.getElementById('input-space-photo').click()">
+            <div class="upload-slot-label" data-i18n="upload_space_label">Space Photo</div>
+            <div class="upload-slot-desc" data-i18n="upload_space_desc">Upload a photo of the space you want to redesign. This helps analyse the room layout and existing condition.</div>
+            <div class="upload-slot-hint" data-i18n="upload_hint_10mb">JPG · PNG · WEBP · Max 10 MB</div>
+            <button type="button" class="btn-upload-trigger" data-i18n="btn_choose_photo">Choose Photo</button>
+          </div>
+          <div class="upload-slot-preview" id="preview-space" style="display:none">
+            <img id="preview-space-img" src="" alt="Space photo preview">
+            <div class="upload-preview-overlay">
+              <span class="upload-preview-label" data-i18n="upload_space_label">Space Photo</span>
+              <div class="upload-preview-actions">
+                <button type="button" class="btn-upload-replace" onclick="document.getElementById('input-space-photo').click()" data-i18n="btn_replace">Replace</button>
+                <button type="button" class="btn-upload-remove" onclick="removeUpload('space')" data-i18n="btn_remove">Remove</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slot 2: Style Reference -->
+        <div class="upload-slot" id="slot-style">
+          <input type="file" id="input-style-ref" accept="image/jpeg,image/png,image/webp" class="upload-input-hidden" onchange="handleUpload('style', this)">
+          <div class="upload-slot-empty" id="empty-style" style="background-image: url('assets/upload_images/style_reference.png')" onclick="document.getElementById('input-style-ref').click()">
+            <div class="upload-slot-label" data-i18n="upload_style_label">Style Reference</div>
+            <div class="upload-slot-desc" data-i18n="upload_style_desc">Upload an image showing a design style you like. ROEYA will use it to match your visual preference.</div>
+            <div class="upload-slot-hint" data-i18n="upload_hint_10mb">JPG · PNG · WEBP · Max 10 MB</div>
+            <button type="button" class="btn-upload-trigger" data-i18n="btn_choose_image">Choose Image</button>
+          </div>
+          <div class="upload-slot-preview" id="preview-style" style="display:none">
+            <img id="preview-style-img" src="" alt="Style reference preview">
+            <div class="upload-preview-overlay">
+              <span class="upload-preview-label" data-i18n="upload_style_label">Style Reference</span>
+              <div class="upload-preview-actions">
+                <button type="button" class="btn-upload-replace" onclick="document.getElementById('input-style-ref').click()" data-i18n="btn_replace">Replace</button>
+                <button type="button" class="btn-upload-remove" onclick="removeUpload('style')" data-i18n="btn_remove">Remove</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slot 3: Brand Logo (shown only for non-residential types) -->
+        <div class="upload-slot" id="slot-logo" style="display: none;">
+          <input type="file" id="input-logo" accept="image/jpeg,image/png,image/webp,image/svg+xml" class="upload-input-hidden" onchange="handleUpload('logo', this)">
+          <div class="upload-slot-empty" id="empty-logo" style="background-image: url('assets/upload_images/brand_logo.png')" onclick="document.getElementById('input-logo').click()">
+            <div class="upload-slot-label"><span data-i18n="upload_logo_label">Brand / Company Logo</span> <span class="upload-slot-optional" data-i18n="upload_optional">(Optional)</span></div>
+            <div class="upload-slot-desc" data-i18n="upload_logo_slot_desc">Upload your brand or company logo to inform the design identity and colour palette.</div>
+            <div class="upload-slot-hint" data-i18n="upload_hint_svg">JPG · PNG · WEBP · SVG · Max 10 MB</div>
+            <button type="button" class="btn-upload-trigger" data-i18n="btn_choose_logo">Choose Logo</button>
+          </div>
+          <div class="upload-slot-preview" id="preview-logo" style="display:none">
+            <img id="preview-logo-img" src="" alt="Logo preview">
+            <div class="upload-preview-overlay">
+              <span class="upload-preview-label" data-i18n="upload_logo_preview">Brand Logo</span>
+              <div class="upload-preview-actions">
+                <button type="button" class="btn-upload-replace" onclick="document.getElementById('input-logo').click()" data-i18n="btn_replace">Replace</button>
+                <button type="button" class="btn-upload-remove" onclick="removeUpload('logo')" data-i18n="btn_remove">Remove</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /upload-slots -->
+
+      <!-- Page actions -->
+      <div class="form-actions upload-actions">
+        <button type="button" class="btn-ghost" onclick="proceedFromUpload()" data-i18n="btn_skip_step">
+          Skip this step →
+        </button>
+        <button type="button" class="btn-primary" onclick="proceedFromUpload()" data-i18n="btn_continue">
+          Continue →
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== STYLE SELECTION PAGE ===== -->
+  <section id="select-style" class="section">
+    <div class="page-inner form-page">
+
+      <!-- Header row: Back+Title LEFT, Progress RIGHT -->
+      <div class="style-page-header">
+        <div class="style-page-left">
+          <button class="btn-back" onclick="showSection('upload-images')">
+            <span class="back-arrow">←</span>
+            <span data-i18n="back_btn">Back</span>
+          </button>
+          <div class="form-title-block" style="margin:0;">
+            <h2 data-i18n="style_page_title">Choose a design style</h2>
+            <p data-i18n="style_page_sub">Pick the look that fits your vision, or describe your own.</p>
+          </div>
+        </div>
+        <!-- Progress indicator (right-aligned) -->
+        <div class="upload-progress upload-progress--inline">
+          <div class="progress-step progress-step--done">
+            <span class="progress-dot"></span>
+            <span class="progress-label" data-i18n="prog_images">IMAGES</span>
+          </div>
+          <div class="progress-line progress-line--done"></div>
+          <div class="progress-step progress-step--active">
+            <span class="progress-dot"></span>
+            <span class="progress-label" data-i18n="prog_style">STYLE</span>
+          </div>
+          <div class="progress-line"></div>
+          <div class="progress-step" id="prog-details-2">
+            <span class="progress-dot"></span>
+            <span class="progress-label" data-i18n="prog_details">DETAILS</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 19 Dataset Styles Grid with Online Images -->
+      <div class="styles-grid" id="styles-grid">
+        <div class="style-card" data-style="Eclectic" data-name-ar="انتقائي" onclick="selectStyleCard('Eclectic')">
+          <div class="style-card-img">
+            <img src="assets/types/Eclectic.jpg" alt="Eclectic" loading="lazy" />
+            <span class="style-card-check">&#10003;</span>
+          </div>
+          <div class="style-card-name" data-en="Eclectic">Eclectic</div>
+        </div>
+        <div class="style-card" data-style="Craftsman" data-name-ar="كرافتسمان" onclick="selectStyleCard('Craftsman')">
+          <div class="style-card-img">
+            <img src="assets/types/Craftsman.jpg" alt="Craftsman" loading="lazy" />
+            <span class="style-card-check">&#10003;</span>
+          </div>
+          <div class="style-card-name" data-en="Craftsman">Craftsman</div>
+        </div>
+        <div class="style-card" data-style="Contemporary" data-name-ar="معاصر"
+          onclick="selectStyleCard('Contemporary')">
+          <div class="style-card-img">
+            <img src="assets/types/Contemporary.jpg" alt="Contemporary" loading="lazy" />
+            <span class="style-card-check">&#10003;</span>
+          </div>
+          <div class="style-card-name" data-en="Contemporary">Contemporary</div>
+        </div>
+        <div class="style-card" data-style="Coastal" data-name-ar="ساحلي" onclick="selectStyleCard('Coastal')">
+          <div class="style-card-img">
+            <img src="assets/types/Coastal.jpg" alt="Coastal" loading="lazy" />
+            <span class="style-card-check">&#10003;</span>
+          </div>
+          <div class="style-card-name" data-en="Coastal">Coastal</div>
+        </div>
+        <div class="style-card" data-style="Asian" data-name-ar="آسيوي" onclick="selectStyleCard('Asian')">
+          <div class="style-card-img">
+            <img src="assets/types/Asian.jpg" alt="Asian" loading="lazy" />
+            <span class="style-card-check">&#10003;</span>
+          </div>
+          <div class="style-card-name" data-en="Asian">Asian</div>
+        </div>
+        <div class="style-card" data-style="Mid-Century Modern" data-name-ar="منتصف القرن"
+          onclick="selectStyleCard('Mid-Century Modern')">
+          <div class="style-card-img">
+            <img src="assets/types/Mid-Century_Modern.jpg" alt="Mid-Century Modern" loading="lazy" />
+            <span class="style-card-check">&#10003;</span>
+          </div>
+          <div class="style-card-name" data-en="Mid-Century Modern">Mid-Century Modern</div>
+        </div>
+        <div class="style-card" data-style="Mediterranean" data-name-ar="متوسطي"
+          onclick="selectStyleCard('Mediterranean')">
+          <div class="style-card-img">
+            <img src="assets/types/Mediterranean.jpg" alt="Mediterranean" loading="lazy" />
+            <span class="style-card-check">&#10003;</span>
+          </div>
+          <div class="style-card-name" data-en="Mediterranean">Mediterranean</div>
+        </div>
+        <div class="style-card" data-style="Industrial" data-name-ar="صناعي" onclick="selectStyleCard('Industrial')">
+          <div class="style-card-img">
+            <img src="assets/types/Industrial.jpg" alt="Industrial" loading="lazy" />
+            <span class="style-card-check">&#10003;</span>
+          </div>
+          <div class="style-card-name" data-en="Industrial">Industrial</div>
+        </div>
+        <div class="style-card" data-style="French Country" data-name-ar="فرنسي ريفي"
+          onclick="selectStyleCard('French Country')">
+          <div class="style-card-img">
+            <img src="assets/types/French_Country.jpg" alt="French Country" loading="lazy" />
+            <span class="style-card-check">&#10003;</span>
+          </div>
+          <div class="style-card-name" data-en="French Country">French Country</div>
+        </div>
+        <div class="style-card" data-style="Farmhouse" data-name-ar="ريفي" onclick="selectStyleCard('Farmhouse')">
+          <div class="style-card-img">
+            <img src="assets/types/Farmhouse.jpg" alt="Farmhouse" loading="lazy" />
+            <span class="style-card-check">&#10003;</span>
+          </div>
+          <div class="style-card-name" data-en="Farmhouse">Farmhouse</div>
+        </div>
+        <div class="style-card" data-style="Southwestern" data-name-ar="جنوب غربي"
+          onclick="selectStyleCard('Southwestern')">
+          <div class="style-card-img">
+            <img src="assets/types/Southwestern.jpg" alt="Southwestern" loading="lazy" />
+            <span class="style-card-check">&#10003;</span>
+          </div>
+          <div class="style-card-name" data-en="Southwestern">Southwestern</div>
+        </div>
+        <div class="style-card" data-style="Shabby Chic" data-name-ar="شابي شيك"
+          onclick="selectStyleCard('Shabby Chic')">
+          <div class="style-card-img">
+            <img src="assets/types/Shabby_Chic.jpg" alt="Shabby Chic" loading="lazy" />
+            <span class="style-card-check">&#10003;</span>
+          </div>
+          <div class="style-card-name" data-en="Shabby Chic">Shabby Chic</div>
+        </div>
+        <div class="style-card" data-style="Scandinavian" data-name-ar="اسكندنافي"
+          onclick="selectStyleCard('Scandinavian')">
+          <div class="style-card-img">
+            <img src="assets/types/Scandinavian.jpg" alt="Scandinavian" loading="lazy" />
+            <span class="style-card-check">&#10003;</span>
+          </div>
+          <div class="style-card-name" data-en="Scandinavian">Scandinavian</div>
+        </div>
+        <div class="style-card" data-style="Rustic" data-name-ar="ريفي خشبي" onclick="selectStyleCard('Rustic')">
+          <div class="style-card-img">
+            <img src="assets/types/Rustic.jpg" alt="Rustic" loading="lazy" />
+            <span class="style-card-check">&#10003;</span>
+          </div>
+          <div class="style-card-name" data-en="Rustic">Rustic</div>
+        </div>
+        <div class="style-card" data-style="Modern" data-name-ar="حديث" onclick="selectStyleCard('Modern')">
+          <div class="style-card-img">
+            <img src="assets/types/Modern.jpg" alt="Modern" loading="lazy" />
+            <span class="style-card-check">&#10003;</span>
+          </div>
+          <div class="style-card-name" data-en="Modern">Modern</div>
+        </div>
+        <div class="style-card" data-style="Victorian" data-name-ar="فيكتوري" onclick="selectStyleCard('Victorian')">
+          <div class="style-card-img">
+            <img src="assets/types/Victorian.jpg" alt="Victorian" loading="lazy" />
+            <span class="style-card-check">&#10003;</span>
+          </div>
+          <div class="style-card-name" data-en="Victorian">Victorian</div>
+        </div>
+        <div class="style-card" data-style="Tropical" data-name-ar="استوائي" onclick="selectStyleCard('Tropical')">
+          <div class="style-card-img">
+            <img src="assets/types/Tropical.jpg" alt="Tropical" loading="lazy" />
+            <span class="style-card-check">&#10003;</span>
+          </div>
+          <div class="style-card-name" data-en="Tropical">Tropical</div>
+        </div>
+        <div class="style-card" data-style="Transitional" data-name-ar="انتقالي"
+          onclick="selectStyleCard('Transitional')">
+          <div class="style-card-img">
+            <img src="assets/types/Transitional.jpg" alt="Transitional" loading="lazy" />
+            <span class="style-card-check">&#10003;</span>
+          </div>
+          <div class="style-card-name" data-en="Transitional">Transitional</div>
+        </div>
+        <div class="style-card" data-style="Traditional" data-name-ar="كلاسيكي"
+          onclick="selectStyleCard('Traditional')">
+          <div class="style-card-img">
+            <img src="assets/types/Traditional.jpg" alt="Traditional" loading="lazy" />
+            <span class="style-card-check">&#10003;</span>
+          </div>
+          <div class="style-card-name" data-en="Traditional">Traditional</div>
+        </div>
+        <div class="style-card style-card--other" data-style="Other" onclick="selectStyleCardOther()"
+          id="style-card-other">
+          <div class="style-card-img style-card-img--other">
+            <span class="style-card-plus">+</span>
+            <span class="style-card-check">&#10003;</span>
+          </div>
+          <div class="style-card-name" data-i18n="style_other">Other / custom</div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="form-actions style-actions-row">
+        <button type="button" class="btn-ghost" onclick="skipStyleAndContinue()" data-i18n="skip_style">
+          Skip style
+        </button>
+        <div class="style-actions-right">
+          <button type="button" class="btn-secondary" onclick="showSection('upload-images')" data-i18n="back_btn">
+            Back
+          </button>
+          <button type="button" class="btn-primary" id="btn-continue-style" onclick="confirmStyleAndContinue()">
+            Continue →
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== RESIDENTIAL FORM (Redesigned — 5 compact cards) ===== -->
+  <section id="form-residential" class="section">
+    <div class="page-inner form-page res-compact">
+      <!-- Residential form header: Back+Title LEFT, Progress RIGHT -->
+      <div class="style-page-header res-form-header">
+        <div class="style-page-left">
+          <button class="btn-back" onclick="goBackFromForm()">
+            <span class="back-arrow">←</span>
+            <span data-i18n="back_btn">Back</span>
+          </button>
+          <div class="form-title-block" style="margin:0;">
+            <div class="res-title-row">
+              <h2 data-i18n="res_form_title">Residential Design Details</h2>
+              <span class="form-type-tag res-type-badge"><span data-i18n="type_res">Residential</span></span>
+            </div>
+            <p data-i18n="res_form_sub">Tell ROEYA about the home space you want to design.</p>
+          </div>
+        </div>
+        <!-- Progress stepper (right / end) -->
+        <div class="upload-progress upload-progress--inline">
+          <div class="progress-step progress-step--done">
+            <span class="progress-dot"></span>
+            <span class="progress-label" data-i18n="prog_images">IMAGES</span>
+          </div>
+          <div class="progress-line progress-line--done"></div>
+          <div class="progress-step progress-step--done">
+            <span class="progress-dot"></span>
+            <span class="progress-label" data-i18n="prog_style">STYLE</span>
+          </div>
+          <div class="progress-line progress-line--done"></div>
+          <div class="progress-step progress-step--active">
+            <span class="progress-dot"></span>
+            <span class="progress-label" data-i18n="prog_details">DETAILS</span>
+          </div>
+        </div>
+      </div>
+
+      <form id="res-form" onsubmit="submitForm(event)">
+        <!-- Hidden auto-generated project name -->
+        <input type="hidden" name="projectName" id="res-auto-project-name" value="" />
+
+        <!-- ① SPACE DETAILS -->
+        <div class="form-card rc-card">
+          <h3 class="form-card-title" data-i18n="rc_space_title">Space Details</h3>
+          <div class="rc-grid-2">
+            <div class="field-group">
+              <label data-i18n="space_type">Space Type</label>
+              <select name="spaceType" required onchange="onResSpaceTypeChange(this)">
+                <option value="" data-i18n="select_placeholder">— Select —</option>
+                <option value="Bedroom" data-i18n="sp_bedroom">Bedroom</option>
+                <option value="Living Room" data-i18n="sp_living">Living Room</option>
+                <option value="Kitchen" data-i18n="sp_kitchen">Kitchen</option>
+                <option value="Bathroom" data-i18n="sp_bathroom">Bathroom</option>
+                <option value="Dining Room" data-i18n="sp_dining">Dining Room</option>
+                <option value="Kids Room" data-i18n="sp_kids">Kids Room</option>
+                <option value="Balcony" data-i18n="sp_balcony">Balcony</option>
+                <option value="Full Apartment" data-i18n="sp_apartment">Full Apartment</option>
+                <option value="Villa" data-i18n="sp_villa">Villa</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label data-i18n="condition_label">Current Condition</label>
+              <select name="condition">
+                <option value="" data-i18n="select_placeholder">— Select —</option>
+                <option value="Empty Space" data-i18n="cond_empty">Empty Space</option>
+                <option value="Renovation" data-i18n="cond_reno">Renovation</option>
+                <option value="Already Furnished" data-i18n="cond_furnished">Already Furnished</option>
+                <option value="Under Construction" data-i18n="cond_construction">Under Construction</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label data-i18n="rc_area_range">Approximate Area</label>
+              <select name="areaRange">
+                <option value="" data-i18n="select_placeholder">— Select —</option>
+                <option value="Under 10 m²">
+                  < 10 m²</option>
+                <option value="10–20 m²">10 – 20 m²</option>
+                <option value="20–40 m²">20 – 40 m²</option>
+                <option value="40–80 m²">40 – 80 m²</option>
+                <option value="80–150 m²">80 – 150 m²</option>
+                <option value="150+ m²">150+ m²</option>
+                <option value="Not sure" data-i18n="rc_not_sure">Not sure</option>
+              </select>
+            </div>
+            <!-- Furniture & Fixtures multi-select — shown after space type is chosen -->
+            <div id="res-space-furniture-wrap" class="field-group" style="display:none;">
+              <label data-i18n="rc_furniture_fixtures_label">Which furniture and fixtures would you like?</label>
+              <!-- Dropdown trigger -->
+              <div class="rc-ff-dropdown-wrap">
+                <button type="button" class="rc-ff-trigger" id="res-ff-trigger" onclick="resToggleFurnitureDropdown()"
+                  data-i18n="rc_furniture_fixtures_ph">
+                  Select items…
+                </button>
+                <div class="rc-ff-dropdown" id="res-ff-dropdown" style="display:none;">
+                  <div class="rc-ff-options" id="res-ff-options">
+                    <!-- JS-injected option checkboxes -->
+                  </div>
+                </div>
+              </div>
+              <!-- Selected chips row -->
+              <div class="rc-ff-chips" id="res-ff-chips"></div>
+              <!-- Action pills -->
+              <div class="rc-palette-actions" style="margin-top:8px;">
+                <button type="button" class="rc-pill rc-pill--suggest" onclick="resSuggestFurnitureInline()"
+                  data-i18n="rc_suggest_furniture">✦ Suggest for me</button>
+                <button type="button" class="rc-pill" onclick="resToggleFurnitureOtherInline()" data-i18n="rc_other">+
+                  Other</button>
+              </div>
+              <div id="res-ff-other-wrap" style="display:none; margin-top:6px;">
+                <input type="text" name="furnitureOther" class="rc-input-sm" placeholder="e.g. reading nook, shoe rack"
+                  data-i18n-placeholder="rc_furniture_other_ph" oninput="resUpdateFurnitureHidden()" />
+              </div>
+              <input type="hidden" name="furniture" id="res-furniture-hidden" value="" />
+            </div>
+          </div>
+
+          <!-- Wet areas: shown only for Full Apartment / Villa -->
+          <div id="res-wet-areas-wrap" style="display:none; margin-top:12px;">
+            <div class="field-group">
+              <label data-i18n="res_wet_areas_label">Included Spaces</label>
+              <div class="rc-chip-row" style="margin-top:4px;">
+                <label class="check-item"><input type="checkbox" name="includedSpaces" value="Kitchen" /><span
+                    data-i18n="res_includes_kitchen">Kitchen</span></label>
+                <label class="check-item"><input type="checkbox" name="includedSpaces" value="Bathroom" /><span
+                    data-i18n="res_includes_bathroom">Bathroom(s)</span></label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Optional expandable: exact dimensions, ceiling, occupants -->
+          <details class="rc-details" id="res-space-advanced">
+            <summary class="rc-details-toggle" data-i18n="rc_more_space_details">More space details (optional)</summary>
+            <div class="rc-details-body rc-grid-2" id="res-advanced-fields">
+              <div class="field-group">
+                <label data-i18n="area_label">Exact Area (m²)</label>
+                <input type="number" name="area" placeholder="e.g. 25" />
+              </div>
+              <div class="field-group">
+                <label data-i18n="dimensions_label">Dimensions</label>
+                <input type="text" name="dimensions" placeholder="e.g. 5m × 5m" />
+              </div>
+              <div class="field-group">
+                <label data-i18n="ceiling_label">Ceiling Height (m)</label>
+                <input type="number" step="0.1" name="ceilingHeight" placeholder="e.g. 2.8" />
+              </div>
+              <div class="field-group">
+                <label data-i18n="res_num_residents">Occupants</label>
+                <input type="number" name="numUsers" placeholder="e.g. 2" />
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- ② COLORS & MOOD -->
+        <div class="form-card rc-card">
+          <h3 class="form-card-title" data-i18n="rc_colors_mood_title">Colors &amp; Mood</h3>
+          <p class="rc-hint" style="margin-bottom:14px;" data-i18n="rc_colors_mood_sub">Choose a color palette, then
+            specify the mood you want in the space.</p>
+
+          <!-- Style summary banner -->
+          <div id="res-style-banner" class="res-style-banner" style="display:none;">
+            <div class="res-style-banner-info">
+              <span class="res-style-banner-source" id="res-style-banner-source"
+                data-i18n="res_style_banner_set">Selected style:</span>
+              <strong class="res-style-banner-text" id="res-style-banner-text"></strong>
+            </div>
+            <button type="button" class="btn-link-inline" onclick="resChangeStyle()"
+              data-i18n="res_style_banner_change">Change</button>
+          </div>
+
+          <!-- Color Palettes -->
+          <label class="rc-section-label" data-i18n="rc_color_palette_label">Color Palette</label>
+          <div class="rc-palette-layout">
+            <!-- Left: Preview Panel -->
+            <div class="rc-palette-preview">
+              <img id="res-palette-preview-img" src="" alt="" style="display:none;" />
+              <div id="res-palette-placeholder-bg" class="rc-palette-preview-placeholder">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="4" y="8" width="32" height="24" rx="3" stroke="#C4B9AC" stroke-width="1.5" fill="none" />
+                  <circle cx="13" cy="16" r="3" stroke="#C4B9AC" stroke-width="1.5" fill="none" />
+                  <path d="M4 26l8-7 6 6 5-4 9 9" stroke="#C4B9AC" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div id="res-palette-preview-badge" class="rc-palette-preview-badge">
+                <span data-i18n="rc_preview_badge_hint">Select a palette to show preview</span>
+              </div>
+              <div id="res-palette-preview-title" class="rc-palette-preview-title" data-i18n="rc_no_palette_yet">No
+                palette selected yet</div>
+              <p class="rc-palette-preview-desc" data-i18n="rc_preview_desc">Approximate preview — the designer
+                determines the final colors.</p>
+            </div>
+            <!-- Right: Palette Grid -->
+            <div>
+              <div class="rc-palette-grid" id="res-palette-grid">
+                <!-- JS-injected palette cards -->
+              </div>
+            </div>
+          </div>
+
+          <!-- "or" separator + free-text color input -->
+          <div class="rc-palette-or-row">
+            <span class="rc-palette-or-line"></span>
+            <span class="rc-palette-or-text" data-i18n="rc_or">or</span>
+            <span class="rc-palette-or-line"></span>
+          </div>
+          <input type="text" class="rc-color-desc-input" id="res-color-desc-input"
+            data-i18n-placeholder="rc_color_desc_ph" placeholder="Describe your own colors..." maxlength="200"
+            oninput="resOnColorDescInput(this.value)" />
+          <button type="button" class="rc-pill rc-pill--ref" id="res-use-ref-colors-btn" style="display:none;"
+            onclick="resSelectPalette('reference')" data-i18n="rc_use_ref_colors">Use reference image colors</button>
+          <input type="hidden" name="prefColors" id="res-pref-colors-hidden" value="" />
+
+          <!-- Mood -->
+          <label class="rc-section-label" style="margin-top:18px;" data-i18n="mood_label">Mood</label>
+          <div class="rc-btn-group" id="res-mood-group">
+            <button type="button" class="rc-toggle-btn" data-value="Calm" data-i18n="mood_calm">Calm</button>
+            <button type="button" class="rc-toggle-btn" data-value="Cozy" data-i18n="mood_cozy">Cozy</button>
+            <button type="button" class="rc-toggle-btn" data-value="Serene" data-i18n="mood_serene">Serene</button>
+            <button type="button" class="rc-toggle-btn" data-value="Luxury" data-i18n="mood_luxury">Luxury</button>
+            <button type="button" class="rc-toggle-btn" data-value="Romantic"
+              data-i18n="mood_romantic">Romantic</button>
+            <button type="button" class="rc-toggle-btn" data-value="Family-friendly"
+              data-i18n="mood_family">Family-friendly</button>
+            <button type="button" class="rc-toggle-btn" data-value="Energetic"
+              data-i18n="mood_energetic">Energetic</button>
+            <button type="button" class="rc-toggle-btn" data-value="Sophisticated"
+              data-i18n="mood_sophisticated">Sophisticated</button>
+          </div>
+          <input type="hidden" name="mood" id="res-mood-hidden" value="" />
+
+          <!-- Colors to Avoid -->
+          <details class="rc-details" style="margin-top:14px;">
+            <summary class="rc-details-toggle" data-i18n="rc_avoid_colors_toggle">Colors to avoid (optional)</summary>
+            <div class="rc-details-body">
+              <div class="rc-btn-group rc-btn-group--avoid" id="res-avoid-colors-group">
+                <button type="button" class="rc-toggle-btn" data-value="Red" data-i18n="color_red">Red</button>
+                <button type="button" class="rc-toggle-btn" data-value="Black" data-i18n="color_black">Black</button>
+                <button type="button" class="rc-toggle-btn" data-value="Neon" data-i18n="color_neon">Neon</button>
+                <button type="button" class="rc-toggle-btn" data-value="Pink" data-i18n="color_pink">Pink</button>
+                <button type="button" class="rc-toggle-btn" data-value="Orange" data-i18n="color_orange">Orange</button>
+                <button type="button" class="rc-toggle-btn" data-value="Purple" data-i18n="color_purple">Purple</button>
+                <button type="button" class="rc-toggle-btn" data-value="Yellow" data-i18n="color_yellow">Yellow</button>
+              </div>
+              <input type="hidden" name="avoidColors" id="res-avoid-colors-hidden" value="" />
+            </div>
+          </details>
+        </div>
+
+        <!-- ③ MATERIALS -->
+        <div class="form-card rc-card">
+          <h3 class="form-card-title" data-i18n="rc_materials_title">Materials</h3>
+
+          <label class="rc-section-label" data-i18n="materials_title">Materials</label>
+          <div class="rc-chip-wrap" id="res-materials-chips">
+            <label class="check-item"><input type="checkbox" name="materials" value="Wood" /><span
+                data-i18n="mat_wood">Wood</span></label>
+            <label class="check-item"><input type="checkbox" name="materials" value="Marble" /><span
+                data-i18n="mat_marble">Marble</span></label>
+            <label class="check-item"><input type="checkbox" name="materials" value="Glass" /><span
+                data-i18n="mat_glass">Glass</span></label>
+            <label class="check-item"><input type="checkbox" name="materials" value="Metal" /><span
+                data-i18n="mat_metal">Metal</span></label>
+            <label class="check-item"><input type="checkbox" name="materials" value="Concrete" /><span
+                data-i18n="mat_concrete">Concrete</span></label>
+            <label class="check-item"><input type="checkbox" name="materials" value="Fabric" /><span
+                data-i18n="mat_fabric">Fabric</span></label>
+            <label class="check-item"><input type="checkbox" name="materials" value="Leather" /><span
+                data-i18n="mat_leather">Leather</span></label>
+            <label class="check-item"><input type="checkbox" name="materials" value="Velvet" /><span
+                data-i18n="mat_velvet">Velvet</span></label>
+            <label class="check-item"><input type="checkbox" name="materials" value="Ceramic" /><span
+                data-i18n="mat_ceramic">Ceramic</span></label>
+            <label class="check-item"><input type="checkbox" name="materials" value="Natural Stone" /><span
+                data-i18n="mat_stone">Natural Stone</span></label>
+            <label class="check-item"><input type="checkbox" name="materials" value="Rattan" /><span
+                data-i18n="mat_rattan">Rattan</span></label>
+            <label class="check-item"><input type="checkbox" name="materials" value="Mirror" /><span
+                data-i18n="mat_mirror">Mirror</span></label>
+          </div>
+          <div class="rc-palette-actions" style="margin-top:8px;">
+            <button type="button" class="rc-pill rc-pill--suggest" onclick="resSuggestMaterials()"
+              data-i18n="rc_suggest_materials">✦ Suggest for me</button>
+          </div>
+        </div>
+
+        <!-- ④ LIGHTING -->
+        <div class="form-card rc-card" id="lighting-res">
+          <h3 class="form-card-title" data-i18n="lighting_title">Lighting</h3>
+          <div class="rc-grid-2">
+            <div class="field-group">
+              <label data-i18n="rc_light_tone">Lighting Tone</label>
+              <select name="lightTemp_res">
+                <option value="" data-i18n="select_placeholder">— Select —</option>
+                <option value="Warm Lighting" data-i18n="light_warm">Warm</option>
+                <option value="Neutral Lighting" data-i18n="light_neutral">Neutral</option>
+                <option value="Cool White Lighting" data-i18n="light_cool">Cool White</option>
+                <option value="Not sure" data-i18n="rc_not_sure">Not sure / Suggest</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label data-i18n="light_natural">Natural Light</label>
+              <select name="naturalLight_res">
+                <option value="" data-i18n="select_placeholder">— Select —</option>
+                <option value="Strong Natural Light" data-i18n="light_strong">Strong</option>
+                <option value="Medium Natural Light" data-i18n="light_medium">Medium</option>
+                <option value="Weak Natural Light" data-i18n="light_weak">Weak</option>
+                <option value="No Natural Light" data-i18n="light_none">None</option>
+                <option value="Not sure" data-i18n="rc_not_sure">Not sure</option>
+              </select>
+            </div>
+          </div>
+          <!-- Advanced lighting -->
+          <details class="rc-details" style="margin-top:12px;">
+            <summary class="rc-details-toggle" data-i18n="rc_advanced_lighting">Fixture preferences (optional)</summary>
+            <div class="rc-details-body">
+              <div class="field-group" style="margin-bottom:10px;">
+                <label data-i18n="light_purpose">Main Purpose</label>
+                <select name="lightPurpose_res">
+                  <option value="">— Select —</option>
+                  <option value="Functional Lighting" data-i18n="light_functional">Functional</option>
+                  <option value="Mood Lighting" data-i18n="light_mood">Mood</option>
+                  <option value="Decorative Lighting" data-i18n="light_decorative">Decorative</option>
+                  <option value="Relaxing Lighting" data-i18n="light_relaxing">Relaxing</option>
+                  <option value="Work-focused Lighting" data-i18n="light_work">Work-focused</option>
+                </select>
+              </div>
+              <label class="rc-section-label" data-i18n="light_fixtures">Fixtures</label>
+              <div class="rc-chip-wrap">
+                <label class="check-item"><input type="checkbox" name="fixtures_res" value="LED" /><span
+                    data-i18n="light_led">Hidden LED</span></label>
+                <label class="check-item"><input type="checkbox" name="fixtures_res" value="Spotlights" /><span
+                    data-i18n="light_spot">Spotlights</span></label>
+                <label class="check-item"><input type="checkbox" name="fixtures_res" value="Pendant" /><span
+                    data-i18n="light_pendant">Pendant</span></label>
+                <label class="check-item"><input type="checkbox" name="fixtures_res" value="Chandelier" /><span
+                    data-i18n="light_chandelier">Chandelier</span></label>
+                <label class="check-item"><input type="checkbox" name="fixtures_res" value="Sconce" /><span
+                    data-i18n="light_sconce">Wall Sconce</span></label>
+                <label class="check-item"><input type="checkbox" name="fixtures_res" value="Floor Lamp" /><span
+                    data-i18n="light_floor">Floor Lamp</span></label>
+                <label class="check-item"><input type="checkbox" name="fixtures_res" value="Table Lamp" /><span
+                    data-i18n="light_table">Table Lamp</span></label>
+                <label class="check-item"><input type="checkbox" name="fixtures_res" value="Track" /><span
+                    data-i18n="light_track">Track</span></label>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- ⑤ ADDITIONAL PREFERENCES -->
+        <div class="form-card rc-card">
+          <h3 class="form-card-title" data-i18n="rc_additional_prefs_title">Additional Preferences</h3>
+          <div class="rc-btn-group rc-btn-group--prefs" id="res-prefs-group">
+            <button type="button" class="rc-toggle-btn" data-value="Extra storage" data-i18n="rc_pref_storage">Extra
+              storage</button>
+            <button type="button" class="rc-toggle-btn" data-value="Keep existing furniture"
+              data-i18n="rc_pref_keep_furniture">Keep existing furniture</button>
+            <button type="button" class="rc-toggle-btn" data-value="Child-friendly"
+              data-i18n="rc_pref_child">Child-friendly</button>
+            <button type="button" class="rc-toggle-btn" data-value="Pet-friendly"
+              data-i18n="rc_pref_pet">Pet-friendly</button>
+            <button type="button" class="rc-toggle-btn" data-value="Smart home ready" data-i18n="rc_pref_smart">Smart
+              home ready</button>
+            <button type="button" class="rc-toggle-btn" data-value="Maximize natural light"
+              data-i18n="rc_pref_light">Maximize natural light</button>
+            <button type="button" class="rc-toggle-btn" data-value="Open layout" data-i18n="rc_pref_open">Open
+              layout</button>
+            <button type="button" class="rc-toggle-btn" data-value="TV/Entertainment area" data-i18n="rc_pref_tv">TV /
+              Entertainment area</button>
+          </div>
+          <input type="hidden" name="additionalPrefs" id="res-prefs-hidden" value="" />
+
+          <div class="field-group" style="margin-top:14px;">
+            <label data-i18n="rc_other_requests">Anything else? (optional)</label>
+            <input type="text" name="inspiration" class="rc-input-sm"
+              placeholder="e.g. hotel-style bedroom, Turkish series interiors"
+              data-i18n-placeholder="rc_other_requests_ph" />
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" onclick="goBackFromForm()">Back</button>
+          <button type="submit" class="btn-primary btn-generate" data-i18n="generate_btn">
+            ✦ Generate Design Concept
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== COMMERCIAL FORM (Redesigned — compact rc-card layout) ===== -->
+  <section id="form-commercial" class="section">
+    <div class="page-inner form-page res-compact">
+      <!-- Commercial form header: Back+Title LEFT, Progress RIGHT -->
+      <div class="style-page-header res-form-header">
+        <div class="style-page-left">
+          <button class="btn-back" onclick="goBackFromForm()">
+            <span class="back-arrow">←</span>
+            <span data-i18n="back_btn">Back</span>
+          </button>
+          <div class="form-title-block" style="margin:0;">
+            <div class="res-title-row">
+              <h2 data-i18n="com_form_title">Commercial Design Details</h2>
+              <span class="form-type-tag res-type-badge"><span data-i18n="type_com">Commercial</span></span>
+            </div>
+            <p data-i18n="com_form_sub">Tell ROEYA about your commercial space and brand requirements.</p>
+          </div>
+        </div>
+        <!-- Progress stepper -->
+        <div class="upload-progress upload-progress--inline">
+          <div class="progress-step progress-step--done">
+            <span class="progress-dot"></span>
+            <span class="progress-label" data-i18n="prog_images">IMAGES</span>
+          </div>
+          <div class="progress-line progress-line--done"></div>
+          <div class="progress-step progress-step--done">
+            <span class="progress-dot"></span>
+            <span class="progress-label" data-i18n="prog_style">STYLE</span>
+          </div>
+          <div class="progress-line progress-line--done"></div>
+          <div class="progress-step progress-step--active">
+            <span class="progress-dot"></span>
+            <span class="progress-label" data-i18n="prog_details">DETAILS</span>
+          </div>
+        </div>
+      </div>
+
+      <form id="com-form" onsubmit="submitForm(event)">
+        <!-- Hidden auto-generated project name -->
+        <input type="hidden" name="projectName" id="com-auto-project-name" value="" />
+
+        <!-- ① SPACE DETAILS -->
+        <div class="form-card rc-card">
+          <h3 class="form-card-title" data-i18n="rc_space_title">Space Details</h3>
+          <div class="rc-grid-2">
+            <div class="field-group">
+              <label data-i18n="business_type">Business / Space Type</label>
+              <select name="businessType" required onchange="onComSpaceTypeChange(this)">
+                <option value="" data-i18n="select_placeholder">— Select —</option>
+                <option value="Café" data-i18n="com_sp_cafe">Café</option>
+                <option value="Restaurant" data-i18n="com_sp_restaurant">Restaurant</option>
+                <option value="Retail / Clothing Store" data-i18n="com_sp_retail">Retail / Clothing Store</option>
+                <option value="Beauty Salon" data-i18n="com_sp_salon">Beauty Salon</option>
+                <option value="Clinic" data-i18n="com_sp_clinic">Clinic</option>
+                <option value="Showroom" data-i18n="com_sp_showroom">Showroom</option>
+                <option value="Pharmacy" data-i18n="com_sp_pharmacy">Pharmacy</option>
+                <option value="Bookstore" data-i18n="com_sp_bookstore">Bookstore</option>
+                <option value="Gym / Fitness" data-i18n="com_sp_gym">Gym / Fitness</option>
+                <option value="Other" data-i18n="com_sp_other">Other</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label data-i18n="condition_label">Current Condition</label>
+              <select name="condition">
+                <option value="" data-i18n="select_placeholder">— Select —</option>
+                <option value="Empty Space" data-i18n="cond_empty">Empty Space</option>
+                <option value="Renovation" data-i18n="cond_reno">Renovation</option>
+                <option value="Already Furnished" data-i18n="cond_furnished">Already Furnished</option>
+                <option value="Under Construction" data-i18n="cond_construction">Under Construction</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label data-i18n="rc_area_range">Approximate Area</label>
+              <select name="areaRange">
+                <option value="" data-i18n="select_placeholder">— Select —</option>
+                <option value="Under 30 m²">< 30 m²</option>
+                <option value="30–60 m²">30 – 60 m²</option>
+                <option value="60–120 m²">60 – 120 m²</option>
+                <option value="120–250 m²">120 – 250 m²</option>
+                <option value="250–500 m²">250 – 500 m²</option>
+                <option value="500+ m²">500+ m²</option>
+                <option value="Not sure" data-i18n="rc_not_sure">Not sure</option>
+              </select>
+            </div>
+
+            <!-- Equipment & Furniture multi-select — shown after space type is chosen -->
+            <div id="com-space-equipment-wrap" class="field-group" style="display:none;">
+              <label data-i18n="com_equipment_label">Key furniture &amp; equipment needed</label>
+              <div class="rc-ff-dropdown-wrap">
+                <button type="button" class="rc-ff-trigger" id="com-eq-trigger" onclick="comToggleEquipmentDropdown()"
+                  data-i18n="com_equipment_ph">
+                  Select items…
+                </button>
+                <div class="rc-ff-dropdown" id="com-eq-dropdown" style="display:none;">
+                  <div class="rc-ff-options" id="com-eq-options">
+                    <!-- JS-injected option checkboxes -->
+                  </div>
+                </div>
+              </div>
+              <!-- Selected chips row -->
+              <div class="rc-ff-chips" id="com-eq-chips"></div>
+              <!-- Action pills -->
+              <div class="rc-palette-actions" style="margin-top:8px;">
+                <button type="button" class="rc-pill rc-pill--suggest" onclick="comSuggestEquipment()"
+                  data-i18n="rc_suggest_furniture">✦ Suggest for me</button>
+                <button type="button" class="rc-pill" onclick="comToggleEquipmentOther()" data-i18n="rc_other">+
+                  Other</button>
+              </div>
+              <div id="com-eq-other-wrap" style="display:none; margin-top:6px;">
+                <input type="text" name="equipmentOther" class="rc-input-sm" placeholder="e.g. reception counter, kiosk"
+                  data-i18n-placeholder="com_equipment_other_ph" oninput="comUpdateEquipmentHidden()" />
+              </div>
+              <input type="hidden" name="furniture" id="com-equipment-hidden" value="" />
+            </div>
+          </div>
+
+          <!-- Required Zones — shown after space type chosen -->
+          <div id="com-zones-wrap" style="display:none; margin-top:12px;">
+            <div class="field-group">
+              <label data-i18n="zones_title">Required Zones</label>
+              <div class="rc-chip-row" id="com-zones-row" style="margin-top:4px;">
+                <!-- JS-injected zone checkboxes -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Optional expandable: exact dimensions, ceiling, capacity -->
+          <details class="rc-details" id="com-space-advanced">
+            <summary class="rc-details-toggle" data-i18n="rc_more_space_details">More space details (optional)</summary>
+            <div class="rc-details-body rc-grid-2">
+              <div class="field-group">
+                <label data-i18n="area_label">Exact Area (m²)</label>
+                <input type="number" name="area" placeholder="e.g. 80" />
+              </div>
+              <div class="field-group">
+                <label data-i18n="dimensions_label">Dimensions</label>
+                <input type="text" name="dimensions" placeholder="e.g. 10m × 8m" />
+              </div>
+              <div class="field-group">
+                <label data-i18n="ceiling_label">Ceiling Height (m)</label>
+                <input type="number" step="0.1" name="ceilingHeight" placeholder="e.g. 3.5" />
+              </div>
+              <div class="field-group">
+                <label data-i18n="com_capacity_label">Expected Capacity</label>
+                <input type="text" name="capacity" data-i18n-placeholder="com_capacity_ph"
+                  placeholder="e.g. 40 seats, 200 visitors/day" />
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- ② BRAND & COLORS / MOOD -->
+        <div class="form-card rc-card">
+          <h3 class="form-card-title" data-i18n="com_brand_colors_title">Brand &amp; Colors</h3>
+          <p class="rc-hint" style="margin-bottom:14px;" data-i18n="com_brand_colors_hint">
+            Brand colors anchor the design palette. Add preferred and avoided colors below to refine the direction.
+          </p>
+
+          <!-- Style summary banner -->
+          <div id="com-style-banner" class="res-style-banner" style="display:none;">
+            <div class="res-style-banner-info">
+              <span class="res-style-banner-source" id="com-style-banner-source"
+                data-i18n="res_style_banner_set">Selected style:</span>
+              <strong class="res-style-banner-text" id="com-style-banner-text"></strong>
+            </div>
+            <button type="button" class="btn-link-inline" onclick="comChangeStyle()"
+              data-i18n="res_style_banner_change">Change</button>
+          </div>
+
+          <!-- Brand name + target customers -->
+          <div class="rc-grid-2" style="margin-bottom:14px;">
+            <div class="field-group">
+              <label data-i18n="brand_name">Brand Name</label>
+              <input type="text" name="brandName" placeholder="e.g. Leva Coffee" />
+            </div>
+            <div class="field-group">
+              <label data-i18n="target_customers">Target Customers</label>
+              <input type="text" name="targetCustomers" placeholder="e.g. Young professionals, families" />
+            </div>
+          </div>
+
+          <!-- Color Palettes — same layout as residential -->
+          <label class="rc-section-label" data-i18n="rc_color_palette_label">Color Palette</label>
+          <div class="rc-palette-layout">
+            <!-- Left: Preview Panel -->
+            <div class="rc-palette-preview">
+              <img id="com-palette-preview-img" src="" alt="" style="display:none;" />
+              <div id="com-palette-placeholder-bg" class="rc-palette-preview-placeholder">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="4" y="8" width="32" height="24" rx="3" stroke="#C4B9AC" stroke-width="1.5" fill="none" />
+                  <circle cx="13" cy="16" r="3" stroke="#C4B9AC" stroke-width="1.5" fill="none" />
+                  <path d="M4 26l8-7 6 6 5-4 9 9" stroke="#C4B9AC" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div id="com-palette-preview-badge" class="rc-palette-preview-badge">
+                <span data-i18n="rc_preview_badge_hint">Select a palette to show preview</span>
+              </div>
+              <div id="com-palette-preview-title" class="rc-palette-preview-title" data-i18n="rc_no_palette_yet">No
+                palette selected yet</div>
+              <p class="rc-palette-preview-desc" data-i18n="rc_preview_desc">Approximate preview — the designer
+                determines the final colors.</p>
+            </div>
+            <!-- Right: Palette Grid -->
+            <div>
+              <div class="rc-palette-grid" id="com-palette-grid">
+                <!-- JS-injected palette cards -->
+              </div>
+            </div>
+          </div>
+
+          <!-- "or" separator + free-text color input -->
+          <div class="rc-palette-or-row">
+            <span class="rc-palette-or-line"></span>
+            <span class="rc-palette-or-text" data-i18n="rc_or">or</span>
+            <span class="rc-palette-or-line"></span>
+          </div>
+          <div class="rc-palette-actions">
+            <button type="button" class="rc-pill rc-pill--suggest" onclick="comSelectPalette('suggest')"
+              data-i18n="rc_suggest_colors">✦ Suggest for me</button>
+            <button type="button" class="rc-pill rc-pill--ref" id="com-use-ref-colors-btn" style="display:none;"
+              onclick="comSelectPalette('reference')" data-i18n="rc_use_ref_colors">Use reference image colors</button>
+            <button type="button" class="rc-pill rc-pill--ref" id="com-use-logo-colors-btn" style="display:none;"
+              onclick="comSelectPalette('logo')" data-i18n="com_use_logo_colors">Use brand logo colors</button>
+          </div>
+          <input type="text" class="rc-color-desc-input" id="com-color-desc-input"
+            data-i18n-placeholder="rc_color_desc_ph" placeholder="Describe your own colors…" maxlength="200"
+            oninput="comOnColorDescInput(this.value)" />
+          <input type="hidden" name="prefColors" id="com-pref-colors-hidden" value="" />
+
+          <!-- Brand Colors to Avoid -->
+          <label class="rc-section-label" style="margin-top:18px;" data-i18n="com_brand_colors_label">Brand Colors</label>
+          <input type="text" class="rc-color-desc-input" name="brandColors"
+            placeholder="e.g. Dark green, cream, gold" data-i18n-placeholder="com_brand_colors_ph" />
+
+          <!-- Mood -->
+          <label class="rc-section-label" style="margin-top:18px;" data-i18n="mood_label">Mood</label>
+          <div class="rc-btn-group" id="com-mood-group">
+            <button type="button" class="rc-toggle-btn" data-value="Energetic" data-i18n="mood_energetic">Energetic</button>
+            <button type="button" class="rc-toggle-btn" data-value="Premium" data-i18n="com_mood_premium">Premium</button>
+            <button type="button" class="rc-toggle-btn" data-value="Friendly" data-i18n="com_mood_friendly">Friendly</button>
+            <button type="button" class="rc-toggle-btn" data-value="Calm" data-i18n="mood_calm">Calm</button>
+            <button type="button" class="rc-toggle-btn" data-value="Youthful" data-i18n="com_mood_youthful">Youthful</button>
+            <button type="button" class="rc-toggle-btn" data-value="Sophisticated" data-i18n="mood_sophisticated">Sophisticated</button>
+            <button type="button" class="rc-toggle-btn" data-value="Professional" data-i18n="com_mood_professional">Professional</button>
+          </div>
+          <input type="hidden" name="mood" id="com-mood-hidden" value="" />
+
+          <!-- Colors to Avoid -->
+          <details class="rc-details" style="margin-top:14px;">
+            <summary class="rc-details-toggle" data-i18n="rc_avoid_colors_toggle">Colors to avoid (optional)</summary>
+            <div class="rc-details-body">
+              <div class="rc-btn-group rc-btn-group--avoid" id="com-avoid-colors-group">
+                <button type="button" class="rc-toggle-btn" data-value="Red" data-i18n="color_red">Red</button>
+                <button type="button" class="rc-toggle-btn" data-value="Black" data-i18n="color_black">Black</button>
+                <button type="button" class="rc-toggle-btn" data-value="Neon" data-i18n="color_neon">Neon</button>
+                <button type="button" class="rc-toggle-btn" data-value="Pink" data-i18n="color_pink">Pink</button>
+                <button type="button" class="rc-toggle-btn" data-value="Orange" data-i18n="color_orange">Orange</button>
+                <button type="button" class="rc-toggle-btn" data-value="Purple" data-i18n="color_purple">Purple</button>
+                <button type="button" class="rc-toggle-btn" data-value="Yellow" data-i18n="color_yellow">Yellow</button>
+              </div>
+              <input type="hidden" name="avoidColors" id="com-avoid-colors-hidden" value="" />
+            </div>
+          </details>
+        </div>
+
+        <!-- ③ MATERIALS -->
+        <div class="form-card rc-card">
+          <h3 class="form-card-title" data-i18n="rc_materials_title">Materials</h3>
+
+          <label class="rc-section-label" data-i18n="materials_title">Materials</label>
+          <div class="rc-chip-wrap" id="com-materials-chips">
+            <label class="check-item"><input type="checkbox" name="materials" value="Wood" /><span
+                data-i18n="mat_wood">Wood</span></label>
+            <label class="check-item"><input type="checkbox" name="materials" value="Marble" /><span
+                data-i18n="mat_marble">Marble</span></label>
+            <label class="check-item"><input type="checkbox" name="materials" value="Glass" /><span
+                data-i18n="mat_glass">Glass</span></label>
+            <label class="check-item"><input type="checkbox" name="materials" value="Metal" /><span
+                data-i18n="mat_metal">Metal</span></label>
+            <label class="check-item"><input type="checkbox" name="materials" value="Concrete" /><span
+                data-i18n="mat_concrete">Concrete</span></label>
+            <label class="check-item"><input type="checkbox" name="materials" value="Ceramic" /><span
+                data-i18n="mat_ceramic">Ceramic</span></label>
+            <label class="check-item"><input type="checkbox" name="materials" value="Leather" /><span
+                data-i18n="mat_leather">Leather</span></label>
+            <label class="check-item"><input type="checkbox" name="materials" value="Rattan" /><span
+                data-i18n="mat_rattan">Rattan</span></label>
+            <label class="check-item"><input type="checkbox" name="materials" value="Natural Stone" /><span
+                data-i18n="mat_stone">Natural Stone</span></label>
+            <label class="check-item"><input type="checkbox" name="materials" value="Mirror" /><span
+                data-i18n="mat_mirror">Mirror</span></label>
+          </div>
+          <div class="rc-palette-actions" style="margin-top:8px;">
+            <button type="button" class="rc-pill rc-pill--suggest" onclick="comSuggestMaterials()"
+              data-i18n="rc_suggest_materials">✦ Suggest for me</button>
+          </div>
+        </div>
+
+        <!-- ④ LIGHTING -->
+        <div class="form-card rc-card" id="lighting-com-card">
+          <h3 class="form-card-title" data-i18n="lighting_title">Lighting</h3>
+          <div class="rc-grid-2">
+            <div class="field-group">
+              <label data-i18n="rc_light_tone">Lighting Tone</label>
+              <select name="lightTemp_com">
+                <option value="" data-i18n="select_placeholder">— Select —</option>
+                <option value="Warm Lighting" data-i18n="light_warm">Warm</option>
+                <option value="Neutral Lighting" data-i18n="light_neutral">Neutral</option>
+                <option value="Cool White Lighting" data-i18n="light_cool">Cool White</option>
+                <option value="Not sure" data-i18n="rc_not_sure">Not sure / Suggest</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label data-i18n="light_natural">Natural Light</label>
+              <select name="naturalLight_com">
+                <option value="" data-i18n="select_placeholder">— Select —</option>
+                <option value="Strong Natural Light" data-i18n="light_strong">Strong</option>
+                <option value="Medium Natural Light" data-i18n="light_medium">Medium</option>
+                <option value="Weak Natural Light" data-i18n="light_weak">Weak</option>
+                <option value="No Natural Light" data-i18n="light_none">None</option>
+                <option value="Not sure" data-i18n="rc_not_sure">Not sure</option>
+              </select>
+            </div>
+          </div>
+          <!-- Advanced lighting -->
+          <details class="rc-details" style="margin-top:12px;">
+            <summary class="rc-details-toggle" data-i18n="rc_advanced_lighting">Fixture preferences (optional)</summary>
+            <div class="rc-details-body">
+              <div class="field-group" style="margin-bottom:10px;">
+                <label data-i18n="light_purpose">Main Purpose</label>
+                <select name="lightPurpose_com">
+                  <option value="">— Select —</option>
+                  <option value="Functional Lighting" data-i18n="light_functional">Functional</option>
+                  <option value="Mood Lighting" data-i18n="light_mood">Mood</option>
+                  <option value="Decorative Lighting" data-i18n="light_decorative">Decorative</option>
+                  <option value="Display Lighting" data-i18n="light_display">Display</option>
+                  <option value="Work-focused Lighting" data-i18n="light_work">Work-focused</option>
+                </select>
+              </div>
+              <label class="rc-section-label" data-i18n="light_fixtures">Fixtures</label>
+              <div class="rc-chip-wrap">
+                <label class="check-item"><input type="checkbox" name="fixtures_com" value="LED" /><span
+                    data-i18n="light_led">Hidden LED</span></label>
+                <label class="check-item"><input type="checkbox" name="fixtures_com" value="Spotlights" /><span
+                    data-i18n="light_spot">Spotlights</span></label>
+                <label class="check-item"><input type="checkbox" name="fixtures_com" value="Pendant" /><span
+                    data-i18n="light_pendant">Pendant</span></label>
+                <label class="check-item"><input type="checkbox" name="fixtures_com" value="Chandelier" /><span
+                    data-i18n="light_chandelier">Chandelier</span></label>
+                <label class="check-item"><input type="checkbox" name="fixtures_com" value="Sconce" /><span
+                    data-i18n="light_sconce">Wall Sconce</span></label>
+                <label class="check-item"><input type="checkbox" name="fixtures_com" value="Track" /><span
+                    data-i18n="light_track">Track</span></label>
+                <label class="check-item"><input type="checkbox" name="fixtures_com" value="Neon Sign" /><span
+                    data-i18n="com_light_neon_sign">Neon / LED Sign</span></label>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- ⑤ ADDITIONAL PREFERENCES -->
+        <div class="form-card rc-card">
+          <h3 class="form-card-title" data-i18n="rc_additional_prefs_title">Additional Preferences</h3>
+          <div class="rc-btn-group rc-btn-group--prefs" id="com-prefs-group">
+            <button type="button" class="rc-toggle-btn" data-value="Outdoor / Terrace area" data-i18n="com_pref_outdoor">Outdoor / Terrace area</button>
+            <button type="button" class="rc-toggle-btn" data-value="Drive-through window" data-i18n="com_pref_drive">Drive-through window</button>
+            <button type="button" class="rc-toggle-btn" data-value="Open kitchen / visible prep" data-i18n="com_pref_open_kitchen">Open kitchen / visible prep</button>
+            <button type="button" class="rc-toggle-btn" data-value="Private VIP section" data-i18n="com_pref_vip">Private VIP section</button>
+            <button type="button" class="rc-toggle-btn" data-value="Kids corner" data-i18n="com_pref_kids">Kids corner</button>
+            <button type="button" class="rc-toggle-btn" data-value="Maximize natural light" data-i18n="rc_pref_light">Maximize natural light</button>
+            <button type="button" class="rc-toggle-btn" data-value="Open layout" data-i18n="rc_pref_open">Open layout</button>
+            <button type="button" class="rc-toggle-btn" data-value="Extra storage" data-i18n="rc_pref_storage">Extra storage</button>
+            <button type="button" class="rc-toggle-btn" data-value="Photo / social media spot" data-i18n="com_pref_photo">Photo / social media spot</button>
+            <button type="button" class="rc-toggle-btn" data-value="Accessibility friendly" data-i18n="com_pref_access">Accessibility friendly</button>
+          </div>
+          <input type="hidden" name="additionalPrefs" id="com-prefs-hidden" value="" />
+
+          <div class="field-group" style="margin-top:14px;">
+            <label data-i18n="rc_other_requests">Anything else? (optional)</label>
+            <input type="text" name="inspiration" class="rc-input-sm"
+              placeholder="e.g. Tokyo café vibes, industrial chic, traditional Arabic touches"
+              data-i18n-placeholder="com_other_requests_ph" />
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" onclick="goBackFromForm()">Back</button>
+          <button type="submit" class="btn-primary btn-generate" data-i18n="generate_btn">
+            ✦ Generate Design Concept
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== ADMINISTRATIVE FORM (Redesigned — compact rc-card layout) ===== -->
+  <section id="form-administrative" class="section">
+    <div class="page-inner form-page res-compact">
+      <!-- Admin form header: Back+Title LEFT, Progress RIGHT -->
+      <div class="style-page-header res-form-header">
+        <div class="style-page-left">
+          <button class="btn-back" onclick="goBackFromForm()">
+            <span class="back-arrow">←</span>
+            <span data-i18n="back_btn">Back</span>
+          </button>
+          <div class="form-title-block" style="margin:0;">
+            <div class="res-title-row">
+              <h2 data-i18n="adm_form_title">Administrative Design Details</h2>
+              <span class="form-type-tag res-type-badge"><span data-i18n="type_adm">Administrative</span></span>
+            </div>
+            <p data-i18n="adm_form_sub">Tell ROEYA about your workspace requirements.</p>
+          </div>
+        </div>
+        <!-- Progress stepper -->
+        <div class="upload-progress upload-progress--inline">
+          <div class="progress-step progress-step--done">
+            <span class="progress-dot"></span>
+            <span class="progress-label" data-i18n="prog_images">IMAGES</span>
+          </div>
+          <div class="progress-line progress-line--done"></div>
+          <div class="progress-step progress-step--done">
+            <span class="progress-dot"></span>
+            <span class="progress-label" data-i18n="prog_style">STYLE</span>
+          </div>
+          <div class="progress-line progress-line--done"></div>
+          <div class="progress-step progress-step--active">
+            <span class="progress-dot"></span>
+            <span class="progress-label" data-i18n="prog_details">DETAILS</span>
+          </div>
+        </div>
+      </div>
+
+      <form id="adm-form" onsubmit="submitForm(event)">
+        <!-- Hidden auto-generated project name -->
+        <input type="hidden" name="projectName" id="adm-auto-project-name" value="" />
+
+        <!-- ① SPACE DETAILS -->
+        <div class="form-card rc-card">
+          <h3 class="form-card-title" data-i18n="rc_space_title">Space Details</h3>
+          <div class="rc-grid-2">
+            <div class="field-group">
+              <label data-i18n="adm_space_type_label">Office / Workspace Type</label>
+              <select name="spaceType" required onchange="onAdmSpaceTypeChange(this)">
+                <option value="" data-i18n="select_placeholder">— Select —</option>
+                <option value="Private Office" data-i18n="adm_sp_private">Private Office</option>
+                <option value="Open Workspace" data-i18n="adm_sp_open">Open Workspace</option>
+                <option value="Meeting Room" data-i18n="adm_sp_meeting">Meeting Room</option>
+                <option value="Reception Area" data-i18n="adm_sp_reception">Reception Area</option>
+                <option value="Manager Office" data-i18n="adm_sp_manager">Manager / Executive Office</option>
+                <option value="Training Room" data-i18n="adm_sp_training">Training Room</option>
+                <option value="Co-working Space" data-i18n="adm_sp_cowork">Co-working Space</option>
+                <option value="Full Office Floor" data-i18n="adm_sp_floor">Full Office Floor</option>
+                <option value="Other" data-i18n="adm_sp_other">Other</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label data-i18n="condition_label">Current Condition</label>
+              <select name="condition">
+                <option value="" data-i18n="select_placeholder">— Select —</option>
+                <option value="Empty Space" data-i18n="cond_empty">Empty Space</option>
+                <option value="Renovation" data-i18n="cond_reno">Renovation</option>
+                <option value="Already Furnished" data-i18n="cond_furnished">Already Furnished</option>
+                <option value="Under Construction" data-i18n="cond_construction">Under Construction</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label data-i18n="rc_area_range">Approximate Area</label>
+              <select name="areaRange">
+                <option value="" data-i18n="select_placeholder">— Select —</option>
+                <option value="Under 20 m²">&lt; 20 m²</option>
+                <option value="20–40 m²">20 – 40 m²</option>
+                <option value="40–80 m²">40 – 80 m²</option>
+                <option value="80–150 m²">80 – 150 m²</option>
+                <option value="150–300 m²">150 – 300 m²</option>
+                <option value="300+ m²">300+ m²</option>
+                <option value="Not sure" data-i18n="rc_not_sure">Not sure</option>
+              </select>
+            </div>
+            <!-- Dynamic capacity field -->
+            <div class="field-group" id="adm-capacity-wrap">
+              <label id="adm-capacity-label" data-i18n="adm_capacity_label">Number of Users</label>
+              <select name="capacity" id="adm-capacity-select">
+                <option value="" data-i18n="select_placeholder">— Select —</option>
+                <option value="1–5">1 – 5</option>
+                <option value="6–10">6 – 10</option>
+                <option value="11–20">11 – 20</option>
+                <option value="21–50">21 – 50</option>
+                <option value="51–100">51 – 100</option>
+                <option value="100+">100+</option>
+              </select>
+            </div>
+            <!-- Equipment multi-select — shown after space type is chosen -->
+            <div id="adm-space-equipment-wrap" class="field-group" style="display:none;">
+              <label data-i18n="adm_equipment_label">Furniture &amp; Equipment Needed</label>
+              <div class="rc-ff-dropdown-wrap">
+                <button type="button" class="rc-ff-trigger" id="adm-ff-trigger"
+                  onclick="admToggleEquipmentDropdown()" data-i18n="adm_equipment_ph">Select items…</button>
+                <div class="rc-ff-dropdown" id="adm-eq-dropdown" style="display:none;">
+                  <div class="rc-ff-options" id="adm-eq-options">
+                    <!-- JS-injected -->
+                  </div>
+                </div>
+              </div>
+              <div class="rc-ff-chips" id="adm-eq-chips"></div>
+              <div class="rc-palette-actions" style="margin-top:8px;">
+                <button type="button" class="rc-pill rc-pill--suggest" onclick="admSuggestEquipment()"
+                  data-i18n="rc_suggest_furniture">✦ Suggest for me</button>
+                <button type="button" class="rc-pill" onclick="admToggleEquipmentOther()"
+                  data-i18n="rc_other">+ Other</button>
+              </div>
+              <div id="adm-eq-other-wrap" style="display:none; margin-top:6px;">
+                <input type="text" name="equipmentOther" class="rc-input-sm"
+                  placeholder="e.g. acoustic pod, standing desk"
+                  data-i18n-placeholder="adm_equipment_other_ph"
+                  oninput="admUpdateEquipmentHidden()" />
+              </div>
+              <input type="hidden" name="furniture" id="adm-equipment-hidden" value="" />
+            </div>
+          </div>
+
+          <!-- Zones row — shown after space type is chosen -->
+          <div id="adm-zones-wrap" style="display:none; margin-top:12px;">
+            <div class="field-group">
+              <label data-i18n="adm_zones_label">Required Zones</label>
+              <div class="rc-chip-wrap" id="adm-zones-row"></div>
+            </div>
+          </div>
+
+          <!-- Company info -->
+          <div class="rc-grid-2" style="margin-top:14px;">
+            <div class="field-group">
+              <label data-i18n="company_label">Company / Organization</label>
+              <input type="text" name="company" placeholder="e.g. TechCorp LLC"
+                data-i18n-placeholder="adm_company_ph" />
+            </div>
+          </div>
+
+          <!-- Optional expandable: exact dimensions, ceiling -->
+          <details class="rc-details" id="adm-space-advanced">
+            <summary class="rc-details-toggle" data-i18n="rc_more_space_details">More space details (optional)</summary>
+            <div class="rc-details-body rc-grid-2">
+              <div class="field-group">
+                <label data-i18n="area_label">Exact Area (m²)</label>
+                <input type="number" name="area" placeholder="e.g. 80" />
+              </div>
+              <div class="field-group">
+                <label data-i18n="dimensions_label">Dimensions</label>
+                <input type="text" name="dimensions" placeholder="e.g. 8m × 10m" />
+              </div>
+              <div class="field-group">
+                <label data-i18n="ceiling_label">Ceiling Height (m)</label>
+                <input type="number" step="0.1" name="ceilingHeight" placeholder="e.g. 3.0" />
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- ② BRAND, COLORS & MOOD -->
+        <div class="form-card rc-card">
+          <h3 class="form-card-title" data-i18n="rc_colors_mood_title">Colors &amp; Mood</h3>
+          <p class="rc-hint" style="margin-bottom:14px;" data-i18n="adm_colors_mood_sub">Choose a palette that reflects your corporate identity, then set the workspace mood.</p>
+
+          <!-- Style summary banner -->
+          <div id="adm-style-banner" class="res-style-banner" style="display:none;">
+            <div class="res-style-banner-info">
+              <span class="res-style-banner-source" id="adm-style-banner-source"
+                data-i18n="res_style_banner_set">Selected style:</span>
+              <strong class="res-style-banner-text" id="adm-style-banner-text"></strong>
+            </div>
+            <button type="button" class="btn-link-inline" onclick="admChangeStyle()"
+              data-i18n="res_style_banner_change">Change</button>
+          </div>
+
+          <!-- Color Palettes -->
+          <label class="rc-section-label" data-i18n="rc_color_palette_label">Color Palette</label>
+          <div class="rc-palette-layout">
+            <!-- Left: Preview Panel -->
+            <div class="rc-palette-preview">
+              <img id="adm-palette-preview-img" src="" alt="" style="display:none;" />
+              <div id="adm-palette-placeholder-bg" class="rc-palette-preview-placeholder">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="4" y="8" width="32" height="24" rx="3" stroke="#C4B9AC" stroke-width="1.5" fill="none" />
+                  <circle cx="13" cy="16" r="3" stroke="#C4B9AC" stroke-width="1.5" fill="none" />
+                  <path d="M4 26l8-7 6 6 5-4 9 9" stroke="#C4B9AC" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div id="adm-palette-preview-badge" class="rc-palette-preview-badge">
+                <span data-i18n="rc_preview_badge_hint">Select a palette to show preview</span>
+              </div>
+              <div id="adm-palette-preview-title" class="rc-palette-preview-title" data-i18n="rc_no_palette_yet">No palette selected yet</div>
+              <p class="rc-palette-preview-desc" data-i18n="rc_preview_desc">Approximate preview — the designer determines the final colors.</p>
+            </div>
+            <!-- Right: Palette Grid -->
+            <div>
+              <div class="rc-palette-grid" id="adm-palette-grid">
+                <!-- JS-injected palette cards -->
+              </div>
+            </div>
+          </div>
+
+          <!-- "or" separator + free-text -->
+          <div class="rc-palette-or-row">
+            <span class="rc-palette-or-line"></span>
+            <span class="rc-palette-or-text" data-i18n="rc_or">or</span>
+            <span class="rc-palette-or-line"></span>
+          </div>
+          <input type="text" class="rc-color-desc-input" id="adm-color-desc-input"
+            data-i18n-placeholder="adm_color_desc_ph"
+            placeholder="Describe corporate colors or any preferences..."
+            maxlength="200" oninput="admOnColorDescInput(this.value)" />
+          <button type="button" class="rc-pill rc-pill--ref" id="adm-use-ref-colors-btn" style="display:none;"
+            onclick="admSelectPalette('reference')" data-i18n="rc_use_ref_colors">Use reference image colors</button>
+          <button type="button" class="rc-pill rc-pill--ref" id="adm-use-logo-colors-btn" style="display:none;"
+            onclick="admSelectPalette('logo')" data-i18n="adm_use_logo_colors">Use company logo colors</button>
+          <input type="hidden" name="prefColors" id="adm-pref-colors-hidden" value="" />
+
+          <!-- Mood -->
+          <label class="rc-section-label" style="margin-top:18px;" data-i18n="mood_label">Mood</label>
+          <div class="rc-btn-group" id="adm-mood-group">
+            <button type="button" class="rc-toggle-btn" data-value="Professional" data-i18n="adm_mood_professional">Professional</button>
+            <button type="button" class="rc-toggle-btn" data-value="Calm &amp; Focused" data-i18n="adm_mood_calm">Calm &amp; Focused</button>
+            <button type="button" class="rc-toggle-btn" data-value="Energetic" data-i18n="adm_mood_energetic">Energetic</button>
+            <button type="button" class="rc-toggle-btn" data-value="Inspiring" data-i18n="adm_mood_inspiring">Inspiring</button>
+            <button type="button" class="rc-toggle-btn" data-value="Premium" data-i18n="adm_mood_premium">Premium</button>
+            <button type="button" class="rc-toggle-btn" data-value="Collaborative" data-i18n="adm_mood_collaborative">Collaborative</button>
+          </div>
+          <input type="hidden" name="mood" id="adm-mood-hidden" value="" />
+
+          <!-- Colors to Avoid -->
+          <details class="rc-details" style="margin-top:14px;">
+            <summary class="rc-details-toggle" data-i18n="rc_avoid_colors_toggle">Colors to avoid (optional)</summary>
+            <div class="rc-details-body">
+              <div class="rc-btn-group rc-btn-group--avoid" id="adm-avoid-colors-group">
+                <button type="button" class="rc-toggle-btn" data-value="Red" data-i18n="color_red">Red</button>
+                <button type="button" class="rc-toggle-btn" data-value="Black" data-i18n="color_black">Black</button>
+                <button type="button" class="rc-toggle-btn" data-value="Neon" data-i18n="color_neon">Neon</button>
+                <button type="button" class="rc-toggle-btn" data-value="Pink" data-i18n="color_pink">Pink</button>
+                <button type="button" class="rc-toggle-btn" data-value="Orange" data-i18n="color_orange">Orange</button>
+                <button type="button" class="rc-toggle-btn" data-value="Purple" data-i18n="color_purple">Purple</button>
+                <button type="button" class="rc-toggle-btn" data-value="Yellow" data-i18n="color_yellow">Yellow</button>
+              </div>
+              <input type="hidden" name="avoidColors" id="adm-avoid-colors-hidden" value="" />
+            </div>
+          </details>
+        </div>
+
+        <!-- ③ MATERIALS -->
+        <div class="form-card rc-card">
+          <h3 class="form-card-title" data-i18n="rc_materials_title">Materials</h3>
+          <label class="rc-section-label" data-i18n="materials_title">Materials</label>
+          <div class="rc-chip-wrap" id="adm-materials-chips">
+            <label class="check-item"><input type="checkbox" name="materials" value="Wood" /><span data-i18n="mat_wood">Wood</span></label>
+            <label class="check-item"><input type="checkbox" name="materials" value="Marble" /><span data-i18n="mat_marble">Marble</span></label>
+            <label class="check-item"><input type="checkbox" name="materials" value="Glass" /><span data-i18n="mat_glass">Glass</span></label>
+            <label class="check-item"><input type="checkbox" name="materials" value="Metal" /><span data-i18n="mat_metal">Metal</span></label>
+            <label class="check-item"><input type="checkbox" name="materials" value="Concrete" /><span data-i18n="mat_concrete">Concrete</span></label>
+            <label class="check-item"><input type="checkbox" name="materials" value="Fabric" /><span data-i18n="mat_fabric">Fabric</span></label>
+            <label class="check-item"><input type="checkbox" name="materials" value="Leather" /><span data-i18n="mat_leather">Leather</span></label>
+            <label class="check-item"><input type="checkbox" name="materials" value="Acoustic Panels" /><span data-i18n="mat_acoustic">Acoustic Panels</span></label>
+            <label class="check-item"><input type="checkbox" name="materials" value="Carpet" /><span data-i18n="mat_carpet">Carpet</span></label>
+            <label class="check-item"><input type="checkbox" name="materials" value="Natural Stone" /><span data-i18n="mat_stone">Natural Stone</span></label>
+          </div>
+          <div class="rc-palette-actions" style="margin-top:8px;">
+            <button type="button" class="rc-pill rc-pill--suggest" onclick="admSuggestMaterials()"
+              data-i18n="rc_suggest_materials">✦ Suggest for me</button>
+          </div>
+        </div>
+
+        <!-- ④ LIGHTING -->
+        <div class="form-card rc-card" id="lighting-adm-card">
+          <h3 class="form-card-title" data-i18n="lighting_title">Lighting</h3>
+          <div class="rc-grid-2">
+            <div class="field-group">
+              <label data-i18n="rc_light_tone">Lighting Tone</label>
+              <select name="lightTemp_adm">
+                <option value="" data-i18n="select_placeholder">— Select —</option>
+                <option value="Warm Lighting" data-i18n="light_warm">Warm</option>
+                <option value="Neutral Lighting" data-i18n="light_neutral">Neutral</option>
+                <option value="Cool White Lighting" data-i18n="light_cool">Cool White</option>
+                <option value="Not sure" data-i18n="rc_not_sure">Not sure / Suggest</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label data-i18n="light_natural">Natural Light</label>
+              <select name="naturalLight_adm">
+                <option value="" data-i18n="select_placeholder">— Select —</option>
+                <option value="Strong Natural Light" data-i18n="light_strong">Strong</option>
+                <option value="Medium Natural Light" data-i18n="light_medium">Medium</option>
+                <option value="Weak Natural Light" data-i18n="light_weak">Weak</option>
+                <option value="No Natural Light" data-i18n="light_none">None</option>
+                <option value="Not sure" data-i18n="rc_not_sure">Not sure</option>
+              </select>
+            </div>
+          </div>
+          <!-- Advanced lighting -->
+          <details class="rc-details" style="margin-top:12px;">
+            <summary class="rc-details-toggle" data-i18n="rc_advanced_lighting">Fixture preferences (optional)</summary>
+            <div class="rc-details-body">
+              <div class="field-group" style="margin-bottom:10px;">
+                <label data-i18n="light_purpose">Main Purpose</label>
+                <select name="lightPurpose_adm">
+                  <option value="">— Select —</option>
+                  <option value="Functional Lighting" data-i18n="light_functional">Functional</option>
+                  <option value="Mood Lighting" data-i18n="light_mood">Mood</option>
+                  <option value="Decorative Lighting" data-i18n="light_decorative">Decorative</option>
+                  <option value="Work-focused Lighting" data-i18n="light_work">Work-focused</option>
+                  <option value="Presentation Lighting" data-i18n="adm_light_presentation">Presentation / AV</option>
+                </select>
+              </div>
+              <label class="rc-section-label" data-i18n="light_fixtures">Fixtures</label>
+              <div class="rc-chip-wrap">
+                <label class="check-item"><input type="checkbox" name="fixtures_adm" value="Hidden LED" /><span data-i18n="light_led">Hidden LED</span></label>
+                <label class="check-item"><input type="checkbox" name="fixtures_adm" value="Spotlights" /><span data-i18n="light_spot">Spotlights</span></label>
+                <label class="check-item"><input type="checkbox" name="fixtures_adm" value="Pendant" /><span data-i18n="light_pendant">Pendant</span></label>
+                <label class="check-item"><input type="checkbox" name="fixtures_adm" value="Linear LED" /><span data-i18n="adm_light_linear">Linear LED</span></label>
+                <label class="check-item"><input type="checkbox" name="fixtures_adm" value="Track" /><span data-i18n="light_track">Track</span></label>
+                <label class="check-item"><input type="checkbox" name="fixtures_adm" value="Table Lamp" /><span data-i18n="light_table">Table Lamp</span></label>
+                <label class="check-item"><input type="checkbox" name="fixtures_adm" value="Floor Lamp" /><span data-i18n="light_floor">Floor Lamp</span></label>
+                <label class="check-item"><input type="checkbox" name="fixtures_adm" value="Chandelier" /><span data-i18n="light_chandelier">Chandelier</span></label>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- ⑤ ADDITIONAL PREFERENCES -->
+        <div class="form-card rc-card">
+          <h3 class="form-card-title" data-i18n="rc_additional_prefs_title">Additional Preferences</h3>
+          <div class="rc-btn-group rc-btn-group--prefs" id="adm-prefs-group">
+            <button type="button" class="rc-toggle-btn" data-value="Private meeting pods" data-i18n="adm_pref_pods">Private meeting pods</button>
+            <button type="button" class="rc-toggle-btn" data-value="Open collaboration area" data-i18n="adm_pref_collab">Open collaboration area</button>
+            <button type="button" class="rc-toggle-btn" data-value="Sound-proofing" data-i18n="adm_pref_sound">Sound-proofing</button>
+            <button type="button" class="rc-toggle-btn" data-value="Branding / signage wall" data-i18n="adm_pref_branding">Branding / signage wall</button>
+            <button type="button" class="rc-toggle-btn" data-value="Prayer room" data-i18n="adm_pref_prayer">Prayer room</button>
+            <button type="button" class="rc-toggle-btn" data-value="Pantry / kitchenette" data-i18n="adm_pref_pantry">Pantry / kitchenette</button>
+            <button type="button" class="rc-toggle-btn" data-value="Standing desks" data-i18n="adm_pref_standing">Standing desks</button>
+            <button type="button" class="rc-toggle-btn" data-value="Maximize natural light" data-i18n="rc_pref_light">Maximize natural light</button>
+            <button type="button" class="rc-toggle-btn" data-value="Accessibility friendly" data-i18n="com_pref_access">Accessibility friendly</button>
+          </div>
+          <input type="hidden" name="additionalPrefs" id="adm-prefs-hidden" value="" />
+
+          <div class="field-group" style="margin-top:14px;">
+            <label data-i18n="rc_other_requests">Anything else? (optional)</label>
+            <input type="text" name="inspiration" class="rc-input-sm"
+              placeholder="e.g. biophilic design, industrial chic, Saudi heritage touches"
+              data-i18n-placeholder="adm_other_requests_ph" />
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" onclick="goBackFromForm()">Back</button>
+          <button type="submit" class="btn-primary btn-generate" data-i18n="generate_btn">
+            ✦ Generate Design Concept
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== HOSPITALITY FORM (Redesigned — compact rc-card layout) ===== -->
+  <section id="form-hospitality" class="section">
+    <div class="page-inner form-page res-compact">
+      <!-- Hospitality form header: Back+Title LEFT, Progress RIGHT -->
+      <div class="style-page-header res-form-header">
+        <div class="style-page-left">
+          <button class="btn-back" onclick="goBackFromForm()">
+            <span class="back-arrow">←</span>
+            <span data-i18n="back_btn">Back</span>
+          </button>
+          <div class="form-title-block" style="margin:0;">
+            <div class="res-title-row">
+              <h2 data-i18n="hos_form_title">Hospitality / Tourism Design Details</h2>
+              <span class="form-type-tag res-type-badge"><span data-i18n="type_hos">Hospitality</span></span>
+            </div>
+            <p data-i18n="hos_form_sub">Tell ROEYA about your hospitality space requirements.</p>
+          </div>
+        </div>
+        <!-- Progress stepper -->
+        <div class="upload-progress upload-progress--inline">
+          <div class="progress-step progress-step--done">
+            <span class="progress-dot"></span>
+            <span class="progress-label" data-i18n="prog_images">IMAGES</span>
+          </div>
+          <div class="progress-line progress-line--done"></div>
+          <div class="progress-step progress-step--done">
+            <span class="progress-dot"></span>
+            <span class="progress-label" data-i18n="prog_style">STYLE</span>
+          </div>
+          <div class="progress-line progress-line--done"></div>
+          <div class="progress-step progress-step--active">
+            <span class="progress-dot"></span>
+            <span class="progress-label" data-i18n="prog_details">DETAILS</span>
+          </div>
+        </div>
+      </div>
+
+      <form id="hos-form" onsubmit="submitForm(event)">
+        <!-- Hidden auto-generated project name -->
+        <input type="hidden" name="projectName" id="hos-auto-project-name" value="" />
+
+        <!-- ① SPACE DETAILS -->
+        <div class="form-card rc-card">
+          <h3 class="form-card-title" data-i18n="rc_space_title">Space Details</h3>
+          <div class="rc-grid-2">
+            <div class="field-group">
+              <label data-i18n="hos_space_type_label">Space Type</label>
+              <select name="spaceType" required onchange="onHosSpaceTypeChange(this)">
+                <option value="" data-i18n="select_placeholder">— Select —</option>
+                <option value="Hotel Room" data-i18n="hos_sp_hotel_room">Hotel Room</option>
+                <option value="Hotel Suite" data-i18n="hos_sp_suite">Hotel Suite</option>
+                <option value="Resort Villa" data-i18n="hos_sp_villa">Resort Villa</option>
+                <option value="Chalet" data-i18n="hos_sp_chalet">Chalet</option>
+                <option value="Lobby" data-i18n="hos_sp_lobby">Hotel Lobby</option>
+                <option value="Guest Lounge" data-i18n="hos_sp_lounge">Guest Lounge</option>
+                <option value="Restaurant / F&B" data-i18n="hos_sp_restaurant">Restaurant / F&amp;B Area</option>
+                <option value="Spa / Wellness" data-i18n="hos_sp_spa">Spa / Wellness Area</option>
+                <option value="Pool Area" data-i18n="hos_sp_pool">Pool Area</option>
+                <option value="Other" data-i18n="hos_sp_other">Other</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label data-i18n="condition_label">Current Condition</label>
+              <select name="condition">
+                <option value="" data-i18n="select_placeholder">— Select —</option>
+                <option value="Empty Space" data-i18n="cond_empty">Empty Space</option>
+                <option value="Renovation" data-i18n="cond_reno">Renovation</option>
+                <option value="Already Furnished" data-i18n="cond_furnished">Already Furnished</option>
+                <option value="Under Construction" data-i18n="cond_construction">Under Construction</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label data-i18n="rc_area_range">Approximate Area</label>
+              <select name="areaRange">
+                <option value="" data-i18n="select_placeholder">— Select —</option>
+                <option value="Under 20 m²">&lt; 20 m²</option>
+                <option value="20–40 m²">20 – 40 m²</option>
+                <option value="40–80 m²">40 – 80 m²</option>
+                <option value="80–150 m²">80 – 150 m²</option>
+                <option value="150–300 m²">150 – 300 m²</option>
+                <option value="300+ m²">300+ m²</option>
+                <option value="Not sure" data-i18n="rc_not_sure">Not sure</option>
+              </select>
+            </div>
+            <!-- Dynamic capacity — label adapts to space type -->
+            <div class="field-group" id="hos-capacity-wrap">
+              <label id="hos-capacity-label" data-i18n="hos_capacity_guests">Number of Guests</label>
+              <select name="capacity">
+                <option value="" data-i18n="select_placeholder">— Select —</option>
+                <option value="1–2">1 – 2</option>
+                <option value="3–6">3 – 6</option>
+                <option value="7–20">7 – 20</option>
+                <option value="21–50">21 – 50</option>
+                <option value="50–100">50 – 100</option>
+                <option value="100+">100+</option>
+              </select>
+            </div>
+
+            <!-- Property tier — compact 2-col inline -->
+            <div class="field-group">
+              <label data-i18n="hos_tier_label">Property Tier</label>
+              <select name="propertyTier">
+                <option value="" data-i18n="select_placeholder">— Select —</option>
+                <option value="Budget / Economy" data-i18n="hos_tier_budget">Budget / Economy</option>
+                <option value="Mid-range" data-i18n="hos_tier_mid">Mid-range</option>
+                <option value="Upscale" data-i18n="hos_tier_upscale">Upscale (4-star)</option>
+                <option value="Luxury" data-i18n="hos_tier_luxury">Luxury (5-star)</option>
+                <option value="Ultra Luxury" data-i18n="hos_tier_ultra">Ultra Luxury / Boutique</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label data-i18n="guest_type">Target Guest Type</label>
+              <select name="guestType">
+                <option value="" data-i18n="select_placeholder">— Select —</option>
+                <option value="Families" data-i18n="hos_guest_families">Families</option>
+                <option value="Couples" data-i18n="hos_guest_couples">Couples</option>
+                <option value="Business Travelers" data-i18n="guest_business">Business Travelers</option>
+                <option value="Tourists" data-i18n="hos_guest_tourists">Tourists</option>
+                <option value="Luxury Guests" data-i18n="guest_luxury">Luxury Guests</option>
+                <option value="Groups" data-i18n="hos_guest_groups">Groups / Events</option>
+              </select>
+            </div>
+
+            <!-- Fixtures multi-select — shown after space type is chosen -->
+            <div id="hos-space-fixtures-wrap" class="field-group" style="display:none;">
+              <label data-i18n="hos_fixtures_label">Furniture &amp; Fixtures Needed</label>
+              <div class="rc-ff-dropdown-wrap">
+                <button type="button" class="rc-ff-trigger" id="hos-ff-trigger"
+                  onclick="hosToggleFixturesDropdown()" data-i18n="hos_fixtures_ph">Select items…</button>
+                <div class="rc-ff-dropdown" id="hos-fx-dropdown" style="display:none;">
+                  <div class="rc-ff-options" id="hos-fx-options">
+                    <!-- JS-injected -->
+                  </div>
+                </div>
+              </div>
+              <div class="rc-ff-chips" id="hos-fx-chips"></div>
+              <div class="rc-palette-actions" style="margin-top:8px;">
+                <button type="button" class="rc-pill rc-pill--suggest" onclick="hosSuggestFixtures()"
+                  data-i18n="rc_suggest_furniture">✦ Suggest for me</button>
+                <button type="button" class="rc-pill" onclick="hosToggleFixturesOther()"
+                  data-i18n="rc_other">+ Other</button>
+              </div>
+              <div id="hos-fx-other-wrap" style="display:none; margin-top:6px;">
+                <input type="text" name="fixturesOther" class="rc-input-sm"
+                  placeholder="e.g. private plunge pool, outdoor terrace"
+                  data-i18n-placeholder="hos_fixtures_other_ph"
+                  oninput="hosUpdateFixturesHidden()" />
+              </div>
+              <input type="hidden" name="furniture" id="hos-fixtures-hidden" value="" />
+            </div>
+          </div>
+
+          <!-- Amenities row — shown after space type is chosen -->
+          <div id="hos-amenities-wrap" style="display:none; margin-top:12px;">
+            <div class="field-group">
+              <label data-i18n="hos_amenities_label">Key Amenities / Zones</label>
+              <div class="rc-chip-wrap" id="hos-amenities-row"></div>
+            </div>
+          </div>
+
+          <!-- Optional expandable: exact dimensions, ceiling -->
+          <details class="rc-details" id="hos-space-advanced">
+            <summary class="rc-details-toggle" data-i18n="rc_more_space_details">More space details (optional)</summary>
+            <div class="rc-details-body rc-grid-2">
+              <div class="field-group">
+                <label data-i18n="area_label">Exact Area (m²)</label>
+                <input type="number" name="area" placeholder="e.g. 55" />
+              </div>
+              <div class="field-group">
+                <label data-i18n="dimensions_label">Dimensions</label>
+                <input type="text" name="dimensions" placeholder="e.g. 7m × 8m" />
+              </div>
+              <div class="field-group">
+                <label data-i18n="ceiling_label">Ceiling Height (m)</label>
+                <input type="number" step="0.1" name="ceilingHeight" placeholder="e.g. 3.2" />
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- ② BRAND, COLORS & MOOD -->
+        <div class="form-card rc-card">
+          <h3 class="form-card-title" data-i18n="rc_colors_mood_title">Colors &amp; Mood</h3>
+          <p class="rc-hint" style="margin-bottom:14px;" data-i18n="hos_colors_mood_sub">Select a palette that sets the right atmosphere for your guests, then pick the mood.</p>
+
+          <!-- Style summary banner -->
+          <div id="hos-style-banner" class="res-style-banner" style="display:none;">
+            <div class="res-style-banner-info">
+              <span class="res-style-banner-source" id="hos-style-banner-source"
+                data-i18n="res_style_banner_set">Selected style:</span>
+              <strong class="res-style-banner-text" id="hos-style-banner-text"></strong>
+            </div>
+            <button type="button" class="btn-link-inline" onclick="hosChangeStyle()"
+              data-i18n="res_style_banner_change">Change</button>
+          </div>
+
+          <!-- Color Palettes -->
+          <label class="rc-section-label" data-i18n="rc_color_palette_label">Color Palette</label>
+          <div class="rc-palette-layout">
+            <!-- Left: Preview Panel -->
+            <div class="rc-palette-preview">
+              <img id="hos-palette-preview-img" src="" alt="" style="display:none;" />
+              <div id="hos-palette-placeholder-bg" class="rc-palette-preview-placeholder">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="4" y="8" width="32" height="24" rx="3" stroke="#C4B9AC" stroke-width="1.5" fill="none" />
+                  <circle cx="13" cy="16" r="3" stroke="#C4B9AC" stroke-width="1.5" fill="none" />
+                  <path d="M4 26l8-7 6 6 5-4 9 9" stroke="#C4B9AC" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div id="hos-palette-preview-badge" class="rc-palette-preview-badge">
+                <span data-i18n="rc_preview_badge_hint">Select a palette to show preview</span>
+              </div>
+              <div id="hos-palette-preview-title" class="rc-palette-preview-title" data-i18n="rc_no_palette_yet">No palette selected yet</div>
+              <p class="rc-palette-preview-desc" data-i18n="rc_preview_desc">Approximate preview — the designer determines the final colors.</p>
+            </div>
+            <!-- Right: Palette Grid -->
+            <div>
+              <div class="rc-palette-grid" id="hos-palette-grid">
+                <!-- JS-injected palette cards -->
+              </div>
+            </div>
+          </div>
+
+          <!-- "or" separator + free-text -->
+          <div class="rc-palette-or-row">
+            <span class="rc-palette-or-line"></span>
+            <span class="rc-palette-or-text" data-i18n="rc_or">or</span>
+            <span class="rc-palette-or-line"></span>
+          </div>
+          <input type="text" class="rc-color-desc-input" id="hos-color-desc-input"
+            data-i18n-placeholder="hos_color_desc_ph"
+            placeholder="Describe the atmosphere colors you envision..."
+            maxlength="200" oninput="hosOnColorDescInput(this.value)" />
+          <button type="button" class="rc-pill rc-pill--ref" id="hos-use-ref-colors-btn" style="display:none;"
+            onclick="hosSelectPalette('reference')" data-i18n="rc_use_ref_colors">Use reference image colors</button>
+          <button type="button" class="rc-pill rc-pill--ref" id="hos-use-logo-colors-btn" style="display:none;"
+            onclick="hosSelectPalette('logo')" data-i18n="hos_use_logo_colors">Use brand logo colors</button>
+          <input type="hidden" name="prefColors" id="hos-pref-colors-hidden" value="" />
+
+          <!-- Mood -->
+          <label class="rc-section-label" style="margin-top:18px;" data-i18n="mood_label">Mood</label>
+          <div class="rc-btn-group" id="hos-mood-group">
+            <button type="button" class="rc-toggle-btn" data-value="Romantic" data-i18n="hos_mood_romantic">Romantic</button>
+            <button type="button" class="rc-toggle-btn" data-value="Serene" data-i18n="hos_mood_serene">Serene</button>
+            <button type="button" class="rc-toggle-btn" data-value="Sophisticated" data-i18n="hos_mood_sophisticated">Sophisticated</button>
+            <button type="button" class="rc-toggle-btn" data-value="Energetic" data-i18n="hos_mood_energetic">Energetic</button>
+            <button type="button" class="rc-toggle-btn" data-value="Rustic &amp; Warm" data-i18n="hos_mood_rustic_warm">Rustic &amp; Warm</button>
+            <button type="button" class="rc-toggle-btn" data-value="Playful" data-i18n="hos_mood_playful">Playful</button>
+            <button type="button" class="rc-toggle-btn" data-value="Luxurious" data-i18n="hos_mood_luxurious">Luxurious</button>
+            <button type="button" class="rc-toggle-btn" data-value="Tropical" data-i18n="hos_mood_tropical">Tropical</button>
+          </div>
+          <input type="hidden" name="mood" id="hos-mood-hidden" value="" />
+
+          <!-- Colors to Avoid -->
+          <details class="rc-details" style="margin-top:14px;">
+            <summary class="rc-details-toggle" data-i18n="rc_avoid_colors_toggle">Colors to avoid (optional)</summary>
+            <div class="rc-details-body">
+              <div class="rc-btn-group rc-btn-group--avoid" id="hos-avoid-colors-group">
+                <button type="button" class="rc-toggle-btn" data-value="Red" data-i18n="color_red">Red</button>
+                <button type="button" class="rc-toggle-btn" data-value="Black" data-i18n="color_black">Black</button>
+                <button type="button" class="rc-toggle-btn" data-value="Neon" data-i18n="color_neon">Neon</button>
+                <button type="button" class="rc-toggle-btn" data-value="Pink" data-i18n="color_pink">Pink</button>
+                <button type="button" class="rc-toggle-btn" data-value="Orange" data-i18n="color_orange">Orange</button>
+                <button type="button" class="rc-toggle-btn" data-value="Purple" data-i18n="color_purple">Purple</button>
+                <button type="button" class="rc-toggle-btn" data-value="Yellow" data-i18n="color_yellow">Yellow</button>
+              </div>
+              <input type="hidden" name="avoidColors" id="hos-avoid-colors-hidden" value="" />
+            </div>
+          </details>
+        </div>
+
+        <!-- ③ MATERIALS -->
+        <div class="form-card rc-card">
+          <h3 class="form-card-title" data-i18n="rc_materials_title">Materials</h3>
+          <label class="rc-section-label" data-i18n="materials_title">Materials</label>
+          <div class="rc-chip-wrap" id="hos-materials-chips">
+            <label class="check-item"><input type="checkbox" name="materials" value="Wood" /><span data-i18n="mat_wood">Wood</span></label>
+            <label class="check-item"><input type="checkbox" name="materials" value="Marble" /><span data-i18n="mat_marble">Marble</span></label>
+            <label class="check-item"><input type="checkbox" name="materials" value="Natural Stone" /><span data-i18n="mat_stone">Natural Stone</span></label>
+            <label class="check-item"><input type="checkbox" name="materials" value="Fabric" /><span data-i18n="mat_fabric">Fabric</span></label>
+            <label class="check-item"><input type="checkbox" name="materials" value="Velvet" /><span data-i18n="mat_velvet">Velvet</span></label>
+            <label class="check-item"><input type="checkbox" name="materials" value="Rattan" /><span data-i18n="mat_rattan">Rattan</span></label>
+            <label class="check-item"><input type="checkbox" name="materials" value="Ceramic" /><span data-i18n="mat_ceramic">Ceramic</span></label>
+            <label class="check-item"><input type="checkbox" name="materials" value="Mirror" /><span data-i18n="mat_mirror">Mirror</span></label>
+            <label class="check-item"><input type="checkbox" name="materials" value="Leather" /><span data-i18n="mat_leather">Leather</span></label>
+            <label class="check-item"><input type="checkbox" name="materials" value="Brass / Gold" /><span data-i18n="hos_mat_brass">Brass / Gold</span></label>
+          </div>
+          <div class="rc-palette-actions" style="margin-top:8px;">
+            <button type="button" class="rc-pill rc-pill--suggest" onclick="hosSuggestMaterials()"
+              data-i18n="rc_suggest_materials">✦ Suggest for me</button>
+          </div>
+        </div>
+
+        <!-- ④ LIGHTING -->
+        <div class="form-card rc-card" id="lighting-hos-card">
+          <h3 class="form-card-title" data-i18n="lighting_title">Lighting</h3>
+          <div class="rc-grid-2">
+            <div class="field-group">
+              <label data-i18n="rc_light_tone">Lighting Tone</label>
+              <select name="lightTemp_hos">
+                <option value="" data-i18n="select_placeholder">— Select —</option>
+                <option value="Warm Lighting" data-i18n="light_warm">Warm</option>
+                <option value="Neutral Lighting" data-i18n="light_neutral">Neutral</option>
+                <option value="Cool White Lighting" data-i18n="light_cool">Cool White</option>
+                <option value="Not sure" data-i18n="rc_not_sure">Not sure / Suggest</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label data-i18n="light_natural">Natural Light</label>
+              <select name="naturalLight_hos">
+                <option value="" data-i18n="select_placeholder">— Select —</option>
+                <option value="Strong Natural Light" data-i18n="light_strong">Strong</option>
+                <option value="Medium Natural Light" data-i18n="light_medium">Medium</option>
+                <option value="Weak Natural Light" data-i18n="light_weak">Weak</option>
+                <option value="No Natural Light" data-i18n="light_none">None</option>
+                <option value="Not sure" data-i18n="rc_not_sure">Not sure</option>
+              </select>
+            </div>
+          </div>
+          <!-- Advanced lighting -->
+          <details class="rc-details" style="margin-top:12px;">
+            <summary class="rc-details-toggle" data-i18n="rc_advanced_lighting">Fixture preferences (optional)</summary>
+            <div class="rc-details-body">
+              <div class="field-group" style="margin-bottom:10px;">
+                <label data-i18n="light_purpose">Main Purpose</label>
+                <select name="lightPurpose_hos">
+                  <option value="">— Select —</option>
+                  <option value="Mood Lighting" data-i18n="light_mood">Mood</option>
+                  <option value="Relaxing Lighting" data-i18n="light_relaxing">Relaxing</option>
+                  <option value="Functional Lighting" data-i18n="light_functional">Functional</option>
+                  <option value="Decorative Lighting" data-i18n="light_decorative">Decorative</option>
+                  <option value="Dining / Ambient Lighting" data-i18n="hos_light_dining">Dining / Ambient</option>
+                </select>
+              </div>
+              <label class="rc-section-label" data-i18n="light_fixtures">Fixtures</label>
+              <div class="rc-chip-wrap">
+                <label class="check-item"><input type="checkbox" name="fixtures_hos" value="Hidden LED" /><span data-i18n="light_led">Hidden LED</span></label>
+                <label class="check-item"><input type="checkbox" name="fixtures_hos" value="Pendant" /><span data-i18n="light_pendant">Pendant</span></label>
+                <label class="check-item"><input type="checkbox" name="fixtures_hos" value="Chandelier" /><span data-i18n="light_chandelier">Chandelier</span></label>
+                <label class="check-item"><input type="checkbox" name="fixtures_hos" value="Spotlights" /><span data-i18n="light_spot">Spotlights</span></label>
+                <label class="check-item"><input type="checkbox" name="fixtures_hos" value="Wall Sconce" /><span data-i18n="light_sconce">Wall Sconce</span></label>
+                <label class="check-item"><input type="checkbox" name="fixtures_hos" value="Floor Lamp" /><span data-i18n="light_floor">Floor Lamp</span></label>
+                <label class="check-item"><input type="checkbox" name="fixtures_hos" value="Table Lamp" /><span data-i18n="light_table">Table Lamp</span></label>
+                <label class="check-item"><input type="checkbox" name="fixtures_hos" value="Outdoor / Pool Lighting" /><span data-i18n="hos_light_outdoor">Outdoor / Pool</span></label>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- ⑤ ADDITIONAL PREFERENCES -->
+        <div class="form-card rc-card">
+          <h3 class="form-card-title" data-i18n="rc_additional_prefs_title">Additional Preferences</h3>
+          <div class="rc-btn-group rc-btn-group--prefs" id="hos-prefs-group">
+            <button type="button" class="rc-toggle-btn" data-value="Private balcony / terrace" data-i18n="hos_pref_balcony">Private balcony / terrace</button>
+            <button type="button" class="rc-toggle-btn" data-value="Jacuzzi / hot tub" data-i18n="hos_pref_jacuzzi">Jacuzzi / hot tub</button>
+            <button type="button" class="rc-toggle-btn" data-value="Ocean / view window" data-i18n="hos_pref_view">Ocean / view window</button>
+            <button type="button" class="rc-toggle-btn" data-value="Prayer area" data-i18n="hos_pref_prayer">Prayer area</button>
+            <button type="button" class="rc-toggle-btn" data-value="In-room dining setup" data-i18n="hos_pref_dining">In-room dining setup</button>
+            <button type="button" class="rc-toggle-btn" data-value="Wellness / fitness area" data-i18n="hos_pref_wellness">Wellness / fitness area</button>
+            <button type="button" class="rc-toggle-btn" data-value="Family-friendly layout" data-i18n="hos_pref_family">Family-friendly layout</button>
+            <button type="button" class="rc-toggle-btn" data-value="Accessibility friendly" data-i18n="com_pref_access">Accessibility friendly</button>
+            <button type="button" class="rc-toggle-btn" data-value="Maximize natural light" data-i18n="rc_pref_light">Maximize natural light</button>
+          </div>
+          <input type="hidden" name="additionalPrefs" id="hos-prefs-hidden" value="" />
+
+          <div class="field-group" style="margin-top:14px;">
+            <label data-i18n="rc_other_requests">Anything else? (optional)</label>
+            <input type="text" name="inspiration" class="rc-input-sm"
+              placeholder="e.g. overwater bungalow feel, Saudi heritage touches, boutique Moroccan riad"
+              data-i18n-placeholder="hos_other_requests_ph" />
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" onclick="goBackFromForm()">Back</button>
+          <button type="submit" class="btn-primary btn-generate" data-i18n="generate_btn">
+            ✦ Generate Design Concept
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== RESULTS SECTION ===== -->
+  <section id="results" class="section">
+    <div class="page-inner results-page">
+      <div class="results-header">
+        <p class="section-eyebrow" data-i18n="results_eyebrow">
+          Design Concept Ready
+        </p>
+        <h2 class="section-title" data-i18n="results_title">
+          Generated Design Concept
+        </h2>
+        <div class="results-actions-top">
+          <button class="btn-secondary" onclick="editRequirements()" data-i18n="edit_btn">
+            Edit Requirements
+          </button>
+          <button class="btn-primary" onclick="showSection('project-types')" data-i18n="new_design_btn">
+            + Start New Design
+          </button>
+        </div>
+      </div>
+
+      <div class="results-main">
+        <!-- Suggested Image -->
+        <div class="result-image-card">
+          <div class="result-img-wrap">
+            <img src="assets/images/result-placeholder.jpg" alt="Suggested interior design result" onerror="
+                  this.style.display = 'none';
+                  this.nextElementSibling.style.display = 'flex';
+                " />
+            <div class="result-img-placeholder">
+              <div class="placeholder-shapes">
+                <div class="shape s1"></div>
+                <div class="shape s2"></div>
+                <div class="shape s3"></div>
+              </div>
+              <div class="result-img-label">
+                <span>✦</span>
+                <p data-i18n="result_img_label">Suggested AI Design Image</p>
+                <small data-i18n="result_img_note">Image generation will appear here after API
+                  integration.</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary Card -->
+        <div class="result-summary-card">
+          <h3 class="result-card-title" data-i18n="design_summary">
+            Design Summary
+          </h3>
+          <div class="summary-rows">
+            <div class="summary-row">
+              <span class="sum-key" data-i18n="sum_type">Project Type</span><span class="sum-val"
+                id="res-type">Residential Bedroom</span>
+            </div>
+            <div class="summary-row">
+              <span class="sum-key" data-i18n="sum_style">Style Direction</span><span class="sum-val">Modern
+                Japandi</span>
+            </div>
+            <div class="summary-row">
+              <span class="sum-key" data-i18n="sum_mood">Mood</span><span class="sum-val" data-i18n="sum_mood_val">Calm,
+                warm, functional</span>
+            </div>
+            <div class="summary-row">
+              <span class="sum-key" data-i18n="sum_palette">Color Palette</span>
+              <span class="sum-val palette-val">
+                <span class="dot" style="background: #e8dccb"></span>
+                <span class="dot" style="background: #fffbf3"></span>
+                <span class="dot" style="background: #8b5e3c"></span>
+                <span class="dot" style="background: #6b7a5c"></span>
+                <span class="palette-names">Beige, Off-white, Warm wood, Olive</span>
+              </span>
+            </div>
+            <div class="summary-row">
+              <span class="sum-key" data-i18n="sum_materials">Materials</span><span class="sum-val"
+                data-i18n="sum_materials_val">Natural wood · Linen · Matte ceramic</span>
+            </div>
+            <div class="summary-row">
+              <span class="sum-key" data-i18n="sum_lighting">Lighting</span><span class="sum-val"
+                data-i18n="sum_lighting_val">Warm hidden LED + Pendant lights</span>
+            </div>
+            <div class="summary-row">
+              <span class="sum-key" data-i18n="sum_furniture">Furniture</span><span class="sum-val"
+                data-i18n="sum_furniture_val">One bed · Compact desk · Large wardrobe</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detail Cards -->
+      <div class="result-details-grid">
+        <div class="detail-card">
+          <h4 data-i18n="res_brief_title">Design Brief</h4>
+          <p data-i18n="res_brief_body">
+            The space will be designed with a calm modern direction, focusing
+            on functionality, visual harmony, warm lighting, and materials
+            that match the client's lifestyle and preferences.
+          </p>
+        </div>
+        <div class="detail-card">
+          <h4 data-i18n="res_palette_title">Color Palette</h4>
+          <div class="palette-swatches">
+            <div class="swatch" style="background: #e8dccb">
+              <span>Beige</span>
+            </div>
+            <div class="swatch" style="background: #fffbf3">
+              <span>Off-white</span>
+            </div>
+            <div class="swatch" style="background: #c4a07d">
+              <span>Warm wood</span>
+            </div>
+            <div class="swatch" style="background: #6b7a5c">
+              <span>Olive</span>
+            </div>
+            <div class="swatch" style="background: #1e3a5f">
+              <span>Navy acc.</span>
+            </div>
+          </div>
+        </div>
+        <div class="detail-card">
+          <h4 data-i18n="res_materials_title">Materials</h4>
+          <ul class="detail-list" data-i18n="res_materials_list">
+            <li>Natural oak wood for flooring and built-ins</li>
+            <li>Linen fabric for upholstery and curtains</li>
+            <li>Matte ceramic tiles for wet areas</li>
+            <li>Brushed brass hardware accents</li>
+          </ul>
+        </div>
+        <div class="detail-card">
+          <h4 data-i18n="res_furniture_title">Furniture Suggestions</h4>
+          <ul class="detail-list" data-i18n="res_furniture_list">
+            <li>Low-profile platform bed in natural oak</li>
+            <li>Compact floating desk near the window</li>
+            <li>Integrated wardrobe with matte handles</li>
+            <li>Single accent armchair in linen</li>
+          </ul>
+        </div>
+        <div class="detail-card">
+          <h4 data-i18n="res_lighting_title">Lighting Suggestions</h4>
+          <ul class="detail-list" data-i18n="res_lighting_list">
+            <li>Warm hidden LED coves along ceiling perimeter</li>
+            <li>Single pendant light above the bedside</li>
+            <li>Subtle floor lamp in reading corner</li>
+            <li>Warm 2700K temperature throughout</li>
+          </ul>
+        </div>
+        <div class="detail-card prompt-card">
+          <h4 data-i18n="res_prompt_title">Image Generation Prompt</h4>
+          <p class="prompt-text" id="prompt-text" data-i18n="res_prompt_body">
+            Create a realistic interior design render of a calm Japandi-style
+            bedroom. Natural oak wood flooring, linen curtains, warm hidden
+            LED ceiling coves, a low platform bed, compact floating desk near
+            the window, integrated wardrobe with brushed brass handles. Color
+            palette: beige, off-white, warm wood tones, olive green accents.
+            Soft warm 2700K lighting. Photorealistic, professional interior
+            photography style.
+          </p>
+          <button class="btn-copy" id="copy-btn" onclick="copyPrompt()">
+            <span data-i18n="copy_btn">Copy Prompt</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Actions -->
+      <div class="results-actions-bottom">
+        <button class="btn-secondary" onclick="editRequirements()" data-i18n="edit_btn">
+          Edit Requirements
+        </button>
+        <button class="btn-ghost" onclick="
+              alert('PDF download will be available after full integration.')
+            " data-i18n="pdf_btn">
+          Download Concept PDF
+        </button>
+        <button class="btn-primary" onclick="showSection('project-types')" data-i18n="new_design_btn">
+          + Start New Design
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <span class="logo-en">ROEYA</span>
+        <span class="logo-divider">|</span>
+        <span class="logo-ar">رؤيــة</span>
+        <p data-i18n="footer_tagline">
+          AI-powered interior design assistant for creative professionals.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="#" onclick="showSection('home')" data-i18n="nav_home">Home</a>
+        <a href="#" onclick="showSection('how-it-works')" data-i18n="nav_how">How It Works</a>
+        <a href="#" onclick="showSection('project-types')" data-i18n="nav_start">Start Design</a>
+      </div>
+      <div class="footer-copy">
+        <p data-i18n="footer_copy">
+          © 2025 ROEYA. Built for interior designers, decor engineers &
+          architects.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

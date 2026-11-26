@@ -1,0 +1,31 @@
+# ============================================================
+# Roeya (رؤيــة) — Deep Learning Environment
+# Python 3.11.x  |  TensorFlow 2.16 (GPU-ready)
+# ============================================================
+
+# --- Core Deep Learning ---
+tensorflow==2.16.2
+
+# --- Image Processing ---
+Pillow==10.4.0
+opencv-python==4.10.0.84
+
+# --- Data & Numerics ---
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.14.1
+
+# --- Visualization ---
+matplotlib==3.9.2
+seaborn==0.13.2
+
+# --- Jupyter Environment ---
+jupyter==1.1.1
+notebook==7.2.2
+ipykernel==6.29.5
+ipywidgets==8.1.5
+
+# --- Utilities ---
+tqdm==4.66.5
+scikit-learn==1.5.2
+

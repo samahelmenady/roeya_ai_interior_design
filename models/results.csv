@@ -1,0 +1,2 @@
+run_name,active_improvements,backbone,resolution,val_accuracy,test_accuracy,macro_f1,macro_precision,macro_recall,phase1_epochs,phase2_epochs,total_time_min,batch_size,phase1_lr,phase2_lr,label_smoothing,mixup,advanced_aug,timestamp
+Exp_B3_DeepHead_LabelSmooth,B3_DeepHead_LabelSmooth,EfficientNet-B3,360x360,0.8566,0.3599,0.3632,0.3718,0.3608,25,20,1220.6,16,0.0003,1e-05,0.1,False,False,2026-11-05 10:30
