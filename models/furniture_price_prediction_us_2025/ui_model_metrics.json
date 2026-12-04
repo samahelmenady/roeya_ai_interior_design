@@ -1,0 +1,18 @@
+{
+  "MAE": 6220.52,
+  "RMSE": 11666.71,
+  "R2": 0.742,
+  "features": [
+    "dim_max",
+    "dim_min",
+    "dim_product",
+    "n_dims",
+    "is_combo",
+    "top_category",
+    "sub_category",
+    "product_range",
+    "bed_size",
+    "primary_material",
+    "color_spec"
+  ]
+}

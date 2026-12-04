@@ -1,0 +1,10 @@
+Model,CV MAE,CV RMSE,CV R2,Time (s)
+CatBoost_d8_i600 (All 24 feats),4584.43,8692.06,0.8105,302.4
+CatBoost_d7_i400_Log (All 24 feats),4600.04,9393.29,0.7792,153.4
+Ablation 3: All 24 UI feats (XGB+GroupTE),4653.03,8474.72,0.8204,9.3
+XGBoost_GroupTE_d8 (All 24 feats),4706.53,8532.01,0.8182,8.5
+Stacking_GroupTE (XGB+LGBM+RF -> Ridge),4761.0,8518.66,0.8184,49.5
+LightGBM_GroupTE (All 24 feats),4784.59,8783.44,0.8079,5.1
+RandomForest_GroupTE (All 24 feats),4872.8,8785.47,0.8074,5.9
+Ablation 2: +Hierarchy/Mats/Finish (XGB+GroupTE),5259.83,9475.25,0.7774,8.3
+Ablation 1: Baseline 12 feats (XGB+GroupTE),6137.05,10846.19,0.7079,6.6

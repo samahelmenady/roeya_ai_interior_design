@@ -1,29 +1,64 @@
-# Secrets
-backend/.env
+# Secrets & Environment Files
 .env
+backend/.env
+*.env.local
+!.env.example
+*.pem
+*.key
+credentials*.json
 
-# Python
+# Python & Testing
 venv/
 .venv/
+env/
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
 *.egg-info/
 dist/
+build/
 .pytest_cache/
 
-# Large Datasets, Caches & Model Checkpoints (excluded from GitHub)
+# Node & Deployment Caches
+node_modules/
+.vercel/
+
+# IDE & Editors
+.idea/
+.vscode/
+
+# Logs & Temporary Files
+*.log
+*.tmp
+*.bak
+tmp/
+
+# Jupyter & Training Caches
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+catboost_info/
+**/catboost_info/
+runs/
+wandb/
+
+# Large Datasets, Product Images & Downloaded Archives
 data/
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.jsonl
+
+# Generated Outputs
+outputs/
+generated_images/
+
+# Legacy Archives & Large Model Checkpoints
+archive/
 models/dl/
 models/experiments/
-models/best_style_classifier/*.safetensors
-models/best_style_classifier/*.bin
-models/best_style_classifier/*.onnx
-models/hf_style_classifier/*.safetensors
-models/hf_style_classifier/*.bin
-models/hf_style_classifier/*.onnx
 models/checkpoints/
 models/llm_cache/
-runs/
 *.keras
 *.h5
 *.safetensors
@@ -32,12 +67,8 @@ runs/
 *.pth
 *.onnx
 *.npz
-models/*.zip
 
-# IDE
-.idea/
-.vscode/
-
-# OS
+# OS Files
 .DS_Store
 Thumbs.db
+desktop.ini

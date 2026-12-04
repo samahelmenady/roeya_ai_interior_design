@@ -1,0 +1,179 @@
+{
+  "target": "price_egp",
+  "postprocess": "clip_non_negative (np.maximum(pred, 0))",
+  "numerical_features": {
+    "category_depth": {
+      "dtype": "int64",
+      "min": 1.0,
+      "max": 8.0,
+      "median": 6.0
+    },
+    "dim_max": {
+      "dtype": "float64",
+      "min": 1.0,
+      "max": 394.0,
+      "median": 39.0
+    },
+    "dim_min": {
+      "dtype": "float64",
+      "min": 1.0,
+      "max": 394.0,
+      "median": 16.0
+    },
+    "dim_product": {
+      "dtype": "float64",
+      "min": 1.0,
+      "max": 698796.0,
+      "median": 13035.0
+    },
+    "n_dims": {
+      "dtype": "int64",
+      "min": 0.0,
+      "max": 3.0,
+      "median": 2.0
+    },
+    "n_materials": {
+      "dtype": "int64",
+      "min": 0.0,
+      "max": 45.0,
+      "median": 6.0
+    },
+    "title_len": {
+      "dtype": "int64",
+      "min": 11.0,
+      "max": 146.0,
+      "median": 66.0
+    },
+    "desc_len": {
+      "dtype": "int64",
+      "min": 17.0,
+      "max": 421.0,
+      "median": 276.0
+    },
+    "is_combo": {
+      "dtype": "int32",
+      "min": 0.0,
+      "max": 1.0,
+      "median": 1.0
+    }
+  },
+  "categorical_features": {
+    "top_category": {
+      "dtype": "string",
+      "n_unique": 22,
+      "sample_values": [
+        "Baby & kids",
+        "Bathroom: furniture, supplies & more",
+        "Beds & mattresses",
+        "Desk & desk chairs",
+        "Flooring, rugs & mats",
+        "Home decor & accessories",
+        "Home electronics",
+        "Home improvement",
+        "Home textiles",
+        "Kitchen, appliances & supplies",
+        "Kitchenware & tableware",
+        "Laundry & cleaning",
+        "Lighting",
+        "Other",
+        "Outdoor",
+        "Pet accessories",
+        "Plants & planters",
+        "Smart home",
+        "Sofas & armchairs",
+        "Storage & organization",
+        "Storage containers, organizers & baskets",
+        "Tables & chairs"
+      ]
+    },
+    "sub_category": {
+      "dtype": "string",
+      "n_unique": 145,
+      "sample_values": [
+        "Accent tables",
+        "Air purifiers & filters",
+        "Appliances",
+        "Armchairs & accent chairs",
+        "Armoires & wardrobes",
+        "Baby",
+        "Bags",
+        "Bakeware & accessories",
+        "Bar furniture",
+        "Bathroom Carts",
+        "Bathroom accessories & organizers",
+        "Bathroom countertop & drawer organizers",
+        "Bathroom countertops",
+        "Bathroom faucets & sink taps",
+        "Bathroom lighting",
+        "Bathroom mirrors",
+        "Bathroom shelves",
+        "Bathroom shelving units",
+        "Bathroom sinks",
+        "Bathroom stools & benches",
+        "Bathroom systems",
+        "Bathroom textiles",
+        "Bathroom vanities",
+        "Bathroom wall cabinets",
+        "Bed frame covers",
+        "Bed legs",
+        "Bed slats",
+        "Bedding & bedding sets",
+        "Bedroom furniture sets",
+        "Beds"
+      ]
+    },
+    "product_range": {
+      "dtype": "string",
+      "n_unique": 2159,
+      "sample_values": [
+        "ABILD\u00c5",
+        "ACKJA",
+        "ADDE",
+        "ADILS",
+        "ADLAD",
+        "AFTONSPARV",
+        "AGAM",
+        "AGEN",
+        "AGUNNARYD",
+        "AINA",
+        "AJ\u00d6SS",
+        "AKTERSKARP",
+        "AKTERSPRING",
+        "AKTERTOFTER",
+        "ALEX",
+        "ALEX/L\u00c5NGFJ\u00c4LL",
+        "ALFTA",
+        "ALLM\u00c4NBILDAD",
+        "ALMAR\u00d6D",
+        "ALMA\u00c5N",
+        "ALOCASIA",
+        "ALOE",
+        "ALPVIDE",
+        "ALSEDA",
+        "ALSTERN",
+        "ALTAPPEN",
+        "AMBRAR\u00d6NN",
+        "ANANAS",
+        "ANFALLARE",
+        "ANKARSPEL"
+      ]
+    },
+    "bed_size": {
+      "dtype": "string",
+      "n_unique": 6,
+      "sample_values": [
+        "crib",
+        "full",
+        "king",
+        "none",
+        "queen",
+        "twin"
+      ]
+    }
+  },
+  "text_features": [
+    "clean_title",
+    "materials_text",
+    "description"
+  ]
+}

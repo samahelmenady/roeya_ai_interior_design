@@ -1,0 +1,16 @@
+{
+  "dataset": "ikea_us_products_2025_ui_compatible_v3",
+  "best_model": "CatBoost_d8_i900_24_UI_features",
+  "independent_holdout": {
+    "n_samples": 3737,
+    "MAE": 4321.56,
+    "RMSE": 8853.18,
+    "R2": 0.8241
+  },
+  "dev_benchmark": {
+    "n_samples": 6264,
+    "MAE": 4873.74,
+    "RMSE": 9767.64,
+    "R2": 0.8192
+  }
+}

@@ -1,4 +1,10 @@
+.env
 backend/.env
 *.pyc
 __pycache__/
 .vscode/
+archive/
+notebooks/
+data/
+tests/
+backend/tests/

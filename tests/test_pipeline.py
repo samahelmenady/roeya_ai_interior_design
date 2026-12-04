@@ -57,12 +57,14 @@ def _make_dummy_image_bytes(color=(120, 150, 180)) -> bytes:
 
 
 class TestNotebooksAndStudyConfig(unittest.TestCase):
-    def test_all_nine_notebooks_exist_with_valid_json_and_ast(self):
+    def test_two_kaggle_notebooks_exist_with_valid_json_and_ast(self):
         nbs = sorted((ROOT_DIR / "notebooks").glob("*.ipynb"))
-        expected_prefixes = ("01_", "02_", "03_", "04_", "05_", "06_", "07_", "08_", "09_")
-        self.assertEqual(len(nbs), 9)
-        for nb_path, pref in zip(nbs, expected_prefixes):
-            self.assertTrue(nb_path.name.startswith(pref), f"Unexpected notebook order/name: {nb_path.name}")
+        expected_names = [
+            "ROEYA_Kaggle_Complete_Model_Benchmark.ipynb",
+            "ROEYA_Kaggle_SigLIP2_Merged_Top3_Optimization.ipynb",
+        ]
+        self.assertEqual([p.name for p in nbs], expected_names)
+        for nb_path in nbs:
             nb = json.loads(nb_path.read_text(encoding="utf-8"))
             self.assertEqual(nb["nbformat"], 4)
             code_cells = [c for c in nb["cells"] if c["cell_type"] == "code"]
@@ -70,7 +72,7 @@ class TestNotebooksAndStudyConfig(unittest.TestCase):
             for cell in code_cells:
                 ast.parse("".join(cell["source"]))
             full_src = "\n".join("".join(c["source"]) for c in code_cells)
-            self.assertIn("USE_GOOGLE_DRIVE = False", full_src, f"Drive must be optional & off by default in {nb_path.name}")
+            self.assertNotIn("/content/drive", full_src, f"Colab Drive path found in {nb_path.name}")
             self.assertNotIn("E:\\roya", full_src, f"Hardcoded local path found in {nb_path.name}")
             self.assertNotIn("E:/roya", full_src, f"Hardcoded local path found in {nb_path.name}")
 

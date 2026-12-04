@@ -1,0 +1,19 @@
+{
+  "dataset": "ikea_us_products_2025",
+  "best_model": "XGBoost",
+  "cv_5fold_group": {
+    "Model Name": "XGBoost",
+    "MAE": 3724.02,
+    "MSE": 44628438.94,
+    "RMSE": 6668.95,
+    "R2": 0.8906,
+    "Training Time (s)": 40.86
+  },
+  "test_overall": {
+    "n_samples": 6264,
+    "MAE": 3984.38,
+    "MSE": 69092461.75,
+    "RMSE": 8312.19,
+    "R2": 0.869
+  }
+}

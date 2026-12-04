@@ -10,7 +10,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 
 <body>
@@ -31,6 +31,9 @@
         </li>
         <li>
           <a href="#" onclick="showSection('results')" data-i18n="nav_results">Results</a>
+        </li>
+        <li>
+          <a href="#" onclick="showSection('furniture-estimator')" data-i18n="nav_estimator">Price Estimator</a>
         </li>
       </ul>
       <div class="nav-actions">
@@ -420,133 +423,15 @@
         </div>
       </div>
 
-      <!-- 19 Dataset Styles Grid with Online Images -->
+      <!-- 9 Core Interior Design Styles (3x3 Grid) -->
       <div class="styles-grid" id="styles-grid">
-        <div class="style-card" data-style="Eclectic" data-name-ar="انتقائي" onclick="selectStyleCard('Eclectic')">
+        <div class="style-card" data-style="Traditional" data-name-ar="كلاسيكي"
+          onclick="selectStyleCard('Traditional')">
           <div class="style-card-img">
-            <img src="assets/types/Eclectic.jpg" alt="Eclectic" loading="lazy" />
+            <img src="assets/types/Traditional.jpg" alt="Traditional" loading="lazy" />
             <span class="style-card-check">&#10003;</span>
           </div>
-          <div class="style-card-name" data-en="Eclectic">Eclectic</div>
-        </div>
-        <div class="style-card" data-style="Craftsman" data-name-ar="كرافتسمان" onclick="selectStyleCard('Craftsman')">
-          <div class="style-card-img">
-            <img src="assets/types/Craftsman.jpg" alt="Craftsman" loading="lazy" />
-            <span class="style-card-check">&#10003;</span>
-          </div>
-          <div class="style-card-name" data-en="Craftsman">Craftsman</div>
-        </div>
-        <div class="style-card" data-style="Contemporary" data-name-ar="معاصر"
-          onclick="selectStyleCard('Contemporary')">
-          <div class="style-card-img">
-            <img src="assets/types/Contemporary.jpg" alt="Contemporary" loading="lazy" />
-            <span class="style-card-check">&#10003;</span>
-          </div>
-          <div class="style-card-name" data-en="Contemporary">Contemporary</div>
-        </div>
-        <div class="style-card" data-style="Coastal" data-name-ar="ساحلي" onclick="selectStyleCard('Coastal')">
-          <div class="style-card-img">
-            <img src="assets/types/Coastal.jpg" alt="Coastal" loading="lazy" />
-            <span class="style-card-check">&#10003;</span>
-          </div>
-          <div class="style-card-name" data-en="Coastal">Coastal</div>
-        </div>
-        <div class="style-card" data-style="Asian" data-name-ar="آسيوي" onclick="selectStyleCard('Asian')">
-          <div class="style-card-img">
-            <img src="assets/types/Asian.jpg" alt="Asian" loading="lazy" />
-            <span class="style-card-check">&#10003;</span>
-          </div>
-          <div class="style-card-name" data-en="Asian">Asian</div>
-        </div>
-        <div class="style-card" data-style="Mid-Century Modern" data-name-ar="منتصف القرن"
-          onclick="selectStyleCard('Mid-Century Modern')">
-          <div class="style-card-img">
-            <img src="assets/types/Mid-Century_Modern.jpg" alt="Mid-Century Modern" loading="lazy" />
-            <span class="style-card-check">&#10003;</span>
-          </div>
-          <div class="style-card-name" data-en="Mid-Century Modern">Mid-Century Modern</div>
-        </div>
-        <div class="style-card" data-style="Mediterranean" data-name-ar="متوسطي"
-          onclick="selectStyleCard('Mediterranean')">
-          <div class="style-card-img">
-            <img src="assets/types/Mediterranean.jpg" alt="Mediterranean" loading="lazy" />
-            <span class="style-card-check">&#10003;</span>
-          </div>
-          <div class="style-card-name" data-en="Mediterranean">Mediterranean</div>
-        </div>
-        <div class="style-card" data-style="Industrial" data-name-ar="صناعي" onclick="selectStyleCard('Industrial')">
-          <div class="style-card-img">
-            <img src="assets/types/Industrial.jpg" alt="Industrial" loading="lazy" />
-            <span class="style-card-check">&#10003;</span>
-          </div>
-          <div class="style-card-name" data-en="Industrial">Industrial</div>
-        </div>
-        <div class="style-card" data-style="French Country" data-name-ar="فرنسي ريفي"
-          onclick="selectStyleCard('French Country')">
-          <div class="style-card-img">
-            <img src="assets/types/French_Country.jpg" alt="French Country" loading="lazy" />
-            <span class="style-card-check">&#10003;</span>
-          </div>
-          <div class="style-card-name" data-en="French Country">French Country</div>
-        </div>
-        <div class="style-card" data-style="Farmhouse" data-name-ar="ريفي" onclick="selectStyleCard('Farmhouse')">
-          <div class="style-card-img">
-            <img src="assets/types/Farmhouse.jpg" alt="Farmhouse" loading="lazy" />
-            <span class="style-card-check">&#10003;</span>
-          </div>
-          <div class="style-card-name" data-en="Farmhouse">Farmhouse</div>
-        </div>
-        <div class="style-card" data-style="Southwestern" data-name-ar="جنوب غربي"
-          onclick="selectStyleCard('Southwestern')">
-          <div class="style-card-img">
-            <img src="assets/types/Southwestern.jpg" alt="Southwestern" loading="lazy" />
-            <span class="style-card-check">&#10003;</span>
-          </div>
-          <div class="style-card-name" data-en="Southwestern">Southwestern</div>
-        </div>
-        <div class="style-card" data-style="Shabby Chic" data-name-ar="شابي شيك"
-          onclick="selectStyleCard('Shabby Chic')">
-          <div class="style-card-img">
-            <img src="assets/types/Shabby_Chic.jpg" alt="Shabby Chic" loading="lazy" />
-            <span class="style-card-check">&#10003;</span>
-          </div>
-          <div class="style-card-name" data-en="Shabby Chic">Shabby Chic</div>
-        </div>
-        <div class="style-card" data-style="Scandinavian" data-name-ar="اسكندنافي"
-          onclick="selectStyleCard('Scandinavian')">
-          <div class="style-card-img">
-            <img src="assets/types/Scandinavian.jpg" alt="Scandinavian" loading="lazy" />
-            <span class="style-card-check">&#10003;</span>
-          </div>
-          <div class="style-card-name" data-en="Scandinavian">Scandinavian</div>
-        </div>
-        <div class="style-card" data-style="Rustic" data-name-ar="ريفي خشبي" onclick="selectStyleCard('Rustic')">
-          <div class="style-card-img">
-            <img src="assets/types/Rustic.jpg" alt="Rustic" loading="lazy" />
-            <span class="style-card-check">&#10003;</span>
-          </div>
-          <div class="style-card-name" data-en="Rustic">Rustic</div>
-        </div>
-        <div class="style-card" data-style="Modern" data-name-ar="حديث" onclick="selectStyleCard('Modern')">
-          <div class="style-card-img">
-            <img src="assets/types/Modern.jpg" alt="Modern" loading="lazy" />
-            <span class="style-card-check">&#10003;</span>
-          </div>
-          <div class="style-card-name" data-en="Modern">Modern</div>
-        </div>
-        <div class="style-card" data-style="Victorian" data-name-ar="فيكتوري" onclick="selectStyleCard('Victorian')">
-          <div class="style-card-img">
-            <img src="assets/types/Victorian.jpg" alt="Victorian" loading="lazy" />
-            <span class="style-card-check">&#10003;</span>
-          </div>
-          <div class="style-card-name" data-en="Victorian">Victorian</div>
-        </div>
-        <div class="style-card" data-style="Tropical" data-name-ar="استوائي" onclick="selectStyleCard('Tropical')">
-          <div class="style-card-img">
-            <img src="assets/types/Tropical.jpg" alt="Tropical" loading="lazy" />
-            <span class="style-card-check">&#10003;</span>
-          </div>
-          <div class="style-card-name" data-en="Tropical">Tropical</div>
+          <div class="style-card-name" data-en="Traditional">Traditional</div>
         </div>
         <div class="style-card" data-style="Transitional" data-name-ar="انتقالي"
           onclick="selectStyleCard('Transitional')">
@@ -556,21 +441,65 @@
           </div>
           <div class="style-card-name" data-en="Transitional">Transitional</div>
         </div>
-        <div class="style-card" data-style="Traditional" data-name-ar="كلاسيكي"
-          onclick="selectStyleCard('Traditional')">
+        <div class="style-card" data-style="Scandinavian" data-name-ar="اسكندنافي"
+          onclick="selectStyleCard('Scandinavian')">
           <div class="style-card-img">
-            <img src="assets/types/Traditional.jpg" alt="Traditional" loading="lazy" />
+            <img src="assets/types/Scandinavian.jpg" alt="Scandinavian" loading="lazy" />
             <span class="style-card-check">&#10003;</span>
           </div>
-          <div class="style-card-name" data-en="Traditional">Traditional</div>
+          <div class="style-card-name" data-en="Scandinavian">Scandinavian</div>
         </div>
-        <div class="style-card style-card--other" data-style="Other" onclick="selectStyleCardOther()"
-          id="style-card-other">
-          <div class="style-card-img style-card-img--other">
-            <span class="style-card-plus">+</span>
+        <div class="style-card" data-style="Modern" data-name-ar="حديث" onclick="selectStyleCard('Modern')">
+          <div class="style-card-img">
+            <img src="assets/types/Modern.jpg" alt="Modern" loading="lazy" />
             <span class="style-card-check">&#10003;</span>
           </div>
-          <div class="style-card-name" data-i18n="style_other">Other / custom</div>
+          <div class="style-card-name" data-en="Modern">Modern</div>
+        </div>
+        <div class="style-card" data-style="Industrial" data-name-ar="صناعي" onclick="selectStyleCard('Industrial')">
+          <div class="style-card-img">
+            <img src="assets/types/Industrial.jpg" alt="Industrial" loading="lazy" />
+            <span class="style-card-check">&#10003;</span>
+          </div>
+          <div class="style-card-name" data-en="Industrial">Industrial</div>
+        </div>
+        <div class="style-card" data-style="Coastal" data-name-ar="ساحلي" onclick="selectStyleCard('Coastal')">
+          <div class="style-card-img">
+            <img src="assets/types/Coastal.jpg" alt="Coastal" loading="lazy" />
+            <span class="style-card-check">&#10003;</span>
+          </div>
+          <div class="style-card-name" data-en="Coastal">Coastal</div>
+        </div>
+        <div class="style-card" data-style="Contemporary" data-name-ar="معاصر"
+          onclick="selectStyleCard('Contemporary')">
+          <div class="style-card-img">
+            <img src="assets/types/Contemporary.jpg" alt="Contemporary" loading="lazy" />
+            <span class="style-card-check">&#10003;</span>
+          </div>
+          <div class="style-card-name" data-en="Contemporary">Contemporary</div>
+        </div>
+        <div class="style-card" data-style="Mediterranean" data-name-ar="متوسطي"
+          onclick="selectStyleCard('Mediterranean')">
+          <div class="style-card-img">
+            <img src="assets/types/Mediterranean.jpg" alt="Mediterranean" loading="lazy" />
+            <span class="style-card-check">&#10003;</span>
+          </div>
+          <div class="style-card-name" data-en="Mediterranean">Mediterranean</div>
+        </div>
+      </div>
+
+      <!-- Full-width Other / Custom Style Option -->
+      <div class="style-other-container" id="style-other-container">
+        <div class="style-card style-card--other" data-style="Other" onclick="selectStyleCardOther()"
+          id="style-card-other" role="button" tabindex="0">
+          <div class="style-other-left">
+            <span class="style-card-plus">+</span>
+            <div class="style-other-text">
+              <div class="style-card-name" data-i18n="style_other">Other / Custom Style</div>
+              <div class="style-other-sub" data-i18n="style_other_sub">Write your own preferred interior design style</div>
+            </div>
+          </div>
+          <span class="style-card-check">&#10003;</span>
         </div>
       </div>
 
@@ -2131,179 +2060,339 @@
 
   <!-- ===== RESULTS SECTION ===== -->
   <section id="results" class="section">
-    <div class="page-inner results-page">
-      <div class="results-header">
-        <p class="section-eyebrow" data-i18n="results_eyebrow">
-          Design Concept Ready
-        </p>
-        <h2 class="section-title" data-i18n="results_title">
-          Generated Design Concept
-        </h2>
-        <div class="results-actions-top">
-          <button class="btn-secondary" onclick="editRequirements()" data-i18n="edit_btn">
-            Edit Requirements
+    <div class="res-wrap">
+      <div class="res-title">
+        <div>
+          <h1 id="res-title-h1" data-res-t="h1">Living room</h1>
+          <p id="res-title-sub" data-res-t="sub">Your design concept is ready to present</p>
+        </div>
+        <div class="res-actions">
+          <button type="button" class="res-btn" onclick="editRequirements()">
+            <svg class="res-i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4"/></svg>
+            <span data-res-t="edit">Edit requirements</span>
           </button>
-          <button class="btn-primary" onclick="showSection('project-types')" data-i18n="new_design_btn">
-            + Start New Design
+          <button type="button" class="res-btn" onclick="exportResultsPdf()">
+            <svg class="res-i" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h6"/></svg>
+            <span data-res-t="pdf">Export PDF</span>
+          </button>
+          <button type="button" class="res-btn primary" onclick="showSection('project-types')">
+            <svg class="res-i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            <span data-res-t="fresh">Start new design</span>
           </button>
         </div>
       </div>
 
-      <div class="results-main">
-        <!-- Suggested Image -->
-        <div class="result-image-card">
-          <div class="result-img-wrap">
-            <img src="assets/images/result-placeholder.jpg" alt="Suggested interior design result" onerror="
-                  this.style.display = 'none';
-                  this.nextElementSibling.style.display = 'flex';
-                " />
-            <div class="result-img-placeholder">
-              <div class="placeholder-shapes">
-                <div class="shape s1"></div>
-                <div class="shape s2"></div>
-                <div class="shape s3"></div>
-              </div>
-              <div class="result-img-label">
-                <span>✦</span>
-                <p data-i18n="result_img_label">Suggested AI Design Image</p>
-                <small data-i18n="result_img_note">Image generation will appear here after API
-                  integration.</small>
+      <div class="res-hero">
+        <div class="res-stage">
+          <div class="res-frame" id="res-frame">
+            <img id="res-room-img" src="assets/results-showcase.jpg" alt="Suggested interior design result" tabindex="0" />
+            <div class="res-img-placeholder" id="res-img-placeholder" hidden>
+              <div class="res-placeholder-inner">
+                <span class="res-placeholder-star">✦</span>
+                <p id="res-placeholder-title" data-i18n="result_img_label">Suggested AI Design Image</p>
+                <small id="res-placeholder-note" data-i18n="result_img_note">Image generation will appear here after API integration.</small>
               </div>
             </div>
+            <div class="res-busy" id="res-busy" role="status">
+              <span data-res-t="busy">Generating a new version…</span>
+              <div class="res-bar"></div>
+            </div>
+          </div>
+          <div class="res-tools">
+            <div class="res-group">
+              <button type="button" class="res-btn" id="res-btn-zoom" onclick="openResultZoom()">
+                <svg class="res-i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+                <span data-res-t="big">Enlarge</span>
+              </button>
+              <button type="button" class="res-btn" id="btn-regenerate-img" onclick="handleResultsRegenerate()">
+                <svg class="res-i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/></svg>
+                <span data-res-t="regen">Regenerate</span>
+              </button>
+              <button type="button" class="res-btn" id="btn-download-img" onclick="downloadGeneratedImage()">
+                <svg class="res-i" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+                <span data-res-t="dl">Download image</span>
+              </button>
+            </div>
           </div>
         </div>
+        <aside class="res-spec">
+          <h2 data-res-t="summary">Design summary</h2>
+          <dl id="res-spec-dl">
+            <div class="res-row">
+              <dt data-res-t="kType">Project</dt>
+              <dd id="res-type">Residential living room</dd>
+            </div>
+            <div class="res-row">
+              <dt data-res-t="kStyle">Style</dt>
+              <dd id="res-style">Modern Japandi</dd>
+            </div>
+            <div class="res-row">
+              <dt data-res-t="kMood">Mood</dt>
+              <dd id="res-mood">Calm, warm, functional</dd>
+            </div>
+            <div class="res-row">
+              <dt data-res-t="kColors">Colors</dt>
+              <dd>
+                <a href="#res-colors-block" id="res-colors-link" aria-label="Color palette">
+                  <span class="res-dots" id="res-colors-dots"></span>
+                </a>
+              </dd>
+            </div>
+            <div class="res-row" id="res-row-layout" hidden>
+              <dt data-res-t="kLayout">Layout</dt>
+              <dd id="res-layout"></dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
 
-        <!-- Summary Card -->
-        <div class="result-summary-card">
-          <h3 class="result-card-title" data-i18n="design_summary">
-            Design Summary
-          </h3>
-          <div class="summary-rows">
-            <div class="summary-row">
-              <span class="sum-key" data-i18n="sum_type">Project Type</span><span class="sum-val"
-                id="res-type">Residential Bedroom</span>
-            </div>
-            <div class="summary-row">
-              <span class="sum-key" data-i18n="sum_style">Style Direction</span><span class="sum-val">Modern
-                Japandi</span>
-            </div>
-            <div class="summary-row">
-              <span class="sum-key" data-i18n="sum_mood">Mood</span><span class="sum-val" data-i18n="sum_mood_val">Calm,
-                warm, functional</span>
-            </div>
-            <div class="summary-row">
-              <span class="sum-key" data-i18n="sum_palette">Color Palette</span>
-              <span class="sum-val palette-val">
-                <span class="dot" style="background: #e8dccb"></span>
-                <span class="dot" style="background: #fffbf3"></span>
-                <span class="dot" style="background: #8b5e3c"></span>
-                <span class="dot" style="background: #6b7a5c"></span>
-                <span class="palette-names">Beige, Off-white, Warm wood, Olive</span>
-              </span>
-            </div>
-            <div class="summary-row">
-              <span class="sum-key" data-i18n="sum_materials">Materials</span><span class="sum-val"
-                data-i18n="sum_materials_val">Natural wood · Linen · Matte ceramic</span>
-            </div>
-            <div class="summary-row">
-              <span class="sum-key" data-i18n="sum_lighting">Lighting</span><span class="sum-val"
-                data-i18n="sum_lighting_val">Warm hidden LED + Pendant lights</span>
-            </div>
-            <div class="summary-row">
-              <span class="sum-key" data-i18n="sum_furniture">Furniture</span><span class="sum-val"
-                data-i18n="sum_furniture_val">One bed · Compact desk · Large wardrobe</span>
-            </div>
-          </div>
+      <div class="res-block res-concept">
+        <h2 data-res-t="concept">Design concept</h2>
+        <div>
+          <blockquote id="res-quote"></blockquote>
+          <p class="res-more" id="res-concept-more" hidden></p>
+          <p class="res-more" id="res-note" hidden></p>
         </div>
       </div>
 
-      <!-- Detail Cards -->
-      <div class="result-details-grid">
-        <div class="detail-card">
-          <h4 data-i18n="res_brief_title">Design Brief</h4>
-          <p data-i18n="res_brief_body">
-            The space will be designed with a calm modern direction, focusing
-            on functionality, visual harmony, warm lighting, and materials
-            that match the client's lifestyle and preferences.
-          </p>
+      <div class="res-block" id="res-colors-block">
+        <div class="res-head">
+          <h2 data-res-t="colors">Color palette</h2>
+          <p data-res-t="colorsHint">Each color's width reflects its suggested share of the room. Select a color to copy its code.</p>
         </div>
-        <div class="detail-card">
-          <h4 data-i18n="res_palette_title">Color Palette</h4>
-          <div class="palette-swatches">
-            <div class="swatch" style="background: #e8dccb">
-              <span>Beige</span>
-            </div>
-            <div class="swatch" style="background: #fffbf3">
-              <span>Off-white</span>
-            </div>
-            <div class="swatch" style="background: #c4a07d">
-              <span>Warm wood</span>
-            </div>
-            <div class="swatch" style="background: #6b7a5c">
-              <span>Olive</span>
-            </div>
-            <div class="swatch" style="background: #1e3a5f">
-              <span>Navy acc.</span>
-            </div>
+        <div class="res-palette" id="res-palette"></div>
+      </div>
+    </div>
+
+    <div class="res-band">
+      <div class="res-wrap res-trio">
+        <div id="res-materials-col">
+          <h2 data-res-t="materials">Recommended materials</h2>
+          <ul class="res-list" id="res-mats"></ul>
+        </div>
+        <div id="res-furniture-col">
+          <h2 data-res-t="furniture">Furniture</h2>
+          <ul class="res-list" id="res-furn"></ul>
+        </div>
+        <div id="res-lighting-col">
+          <h2 data-res-t="lighting">Lighting</h2>
+          <ul class="res-list" id="res-lights"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="res-wrap">
+      <details id="res-pd">
+        <summary>
+          <div>
+            <h2 data-res-t="prompt">Image generation prompt</h2>
+            <p data-res-t="promptHint">The text used to create this visualization</p>
           </div>
-        </div>
-        <div class="detail-card">
-          <h4 data-i18n="res_materials_title">Materials</h4>
-          <ul class="detail-list" data-i18n="res_materials_list">
-            <li>Natural oak wood for flooring and built-ins</li>
-            <li>Linen fabric for upholstery and curtains</li>
-            <li>Matte ceramic tiles for wet areas</li>
-            <li>Brushed brass hardware accents</li>
-          </ul>
-        </div>
-        <div class="detail-card">
-          <h4 data-i18n="res_furniture_title">Furniture Suggestions</h4>
-          <ul class="detail-list" data-i18n="res_furniture_list">
-            <li>Low-profile platform bed in natural oak</li>
-            <li>Compact floating desk near the window</li>
-            <li>Integrated wardrobe with matte handles</li>
-            <li>Single accent armchair in linen</li>
-          </ul>
-        </div>
-        <div class="detail-card">
-          <h4 data-i18n="res_lighting_title">Lighting Suggestions</h4>
-          <ul class="detail-list" data-i18n="res_lighting_list">
-            <li>Warm hidden LED coves along ceiling perimeter</li>
-            <li>Single pendant light above the bedside</li>
-            <li>Subtle floor lamp in reading corner</li>
-            <li>Warm 2700K temperature throughout</li>
-          </ul>
-        </div>
-        <div class="detail-card prompt-card">
-          <h4 data-i18n="res_prompt_title">Image Generation Prompt</h4>
-          <p class="prompt-text" id="prompt-text" data-i18n="res_prompt_body">
-            Create a realistic interior design render of a calm Japandi-style
-            bedroom. Natural oak wood flooring, linen curtains, warm hidden
-            LED ceiling coves, a low platform bed, compact floating desk near
-            the window, integrated wardrobe with brushed brass handles. Color
-            palette: beige, off-white, warm wood tones, olive green accents.
-            Soft warm 2700K lighting. Photorealistic, professional interior
-            photography style.
-          </p>
-          <button class="btn-copy" id="copy-btn" onclick="copyPrompt()">
-            <span data-i18n="copy_btn">Copy Prompt</span>
+          <svg class="res-i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <div class="res-prompt">
+          <p id="prompt-text"></p>
+          <button type="button" class="res-btn primary" id="copy-btn" onclick="copyPrompt()">
+            <svg class="res-i" viewBox="0 0 24 24"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg>
+            <span data-res-t="copy">Copy prompt</span>
           </button>
         </div>
-      </div>
+      </details>
+    </div>
 
-      <!-- Bottom Actions -->
-      <div class="results-actions-bottom">
-        <button class="btn-secondary" onclick="editRequirements()" data-i18n="edit_btn">
-          Edit Requirements
-        </button>
-        <button class="btn-ghost" onclick="
-              alert('PDF download will be available after full integration.')
-            " data-i18n="pdf_btn">
-          Download Concept PDF
-        </button>
-        <button class="btn-primary" onclick="showSection('project-types')" data-i18n="new_design_btn">
-          + Start New Design
-        </button>
+    <dialog class="res-zoom" id="res-zoom">
+      <form method="dialog">
+        <img id="res-zimg" alt="" />
+        <button class="res-btn" data-res-t="close">Close</button>
+      </form>
+    </dialog>
+  </section>
+
+  <!-- ===== FURNITURE PRICE ESTIMATOR SECTION ===== -->
+  <section id="furniture-estimator" class="section">
+    <div class="fe-atelier-wrap">
+      <div class="fe-layout" id="fe-layout">
+        <!-- Main Content Area (switches between Workspace and All Results) -->
+        <div class="fe-main-col">
+          <!-- VIEW 1: Main Workspace (Categories + Specs + Estimate + Top Matches) -->
+          <div id="fe-view-workspace" class="fe-view">
+            <div class="fe-header-row">
+              <div class="fe-intro">
+                <span class="fe-tag" data-fe-i18n="tag">✦ ML-POWERED ESTIMATE</span>
+                <h1 class="fe-title" data-fe-i18n="title">Furniture Price Estimator</h1>
+                <p class="fe-sub" data-fe-i18n="sub">Pick a category, refine the specifications, and get an estimated price in Egyptian pounds alongside real IKEA catalog matches.</p>
+              </div>
+              <button type="button" class="fe-sidebar-toggle" id="fe-sidebar-toggle" aria-expanded="true" aria-controls="fe-list">
+                <span class="fe-hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="fe-toggle-label" data-fe-i18n="planner_title">Furniture Planner</span>
+                <span class="fe-count-tag" id="fe-toggle-count">0</span>
+              </button>
+            </div>
+
+            <div id="fe-cats-status" class="fe-hint" hidden>Loading categories...</div>
+            <div class="fe-cats" id="fe-cats"></div>
+
+            <div class="fe-card" id="fe-spec" hidden>
+              <div class="fe-card-title" id="fe-spec-title">Specifications</div>
+              <div class="fe-grid" id="fe-sel">
+                <div id="fe-search-wrap" class="fe-field">
+                  <label for="fe-search" data-fe-i18n="lbl_search">Search Types (Arabic / English)</label>
+                  <input type="search" id="fe-search" placeholder="Search subcategory or furniture type...">
+                </div>
+                <div class="fe-field">
+                  <label for="fe-sub" data-fe-i18n="lbl_sub">Subcategory</label>
+                  <select id="fe-sub" disabled><option value="">Select…</option></select>
+                </div>
+                <div id="fe-ftype-wrap" class="fe-field" hidden>
+                  <label for="fe-ftype" data-fe-i18n="lbl_ftype">Furniture Type</label>
+                  <select id="fe-ftype" disabled><option value="">Any Type</option></select>
+                </div>
+                <div id="fe-mat-wrap" class="fe-field">
+                  <label for="fe-mat" data-fe-i18n="lbl_mat">Material</label>
+                  <select id="fe-mat" disabled><option value="">Any Material</option></select>
+                </div>
+                <div id="fe-uph-wrap" class="fe-field" hidden>
+                  <label for="fe-uph" data-fe-i18n="lbl_uph">Upholstery</label>
+                  <select id="fe-uph"><option value="">Any Upholstery</option></select>
+                </div>
+                <div class="fe-field">
+                  <label for="fe-col" data-fe-i18n="lbl_col">Color</label>
+                  <select id="fe-col" disabled><option value="">Any Color</option></select>
+                </div>
+                <div id="fe-bed-wrap" class="fe-field" hidden>
+                  <label for="fe-bed" data-fe-i18n="lbl_bed">Bed Size</label>
+                  <select id="fe-bed"><option value="none">Standard / None</option></select>
+                </div>
+                <div id="fe-seats-wrap" class="fe-field" hidden>
+                  <label for="fe-seats" data-fe-i18n="lbl_seats">Number of Seats</label>
+                  <select id="fe-seats"><option value="">Any</option></select>
+                </div>
+                <div class="fe-field">
+                  <label for="fe-qty" data-fe-i18n="lbl_qty">Quantity</label>
+                  <select id="fe-qty">
+                    <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+                    <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+                    <option value="8">8</option><option value="10">10</option>
+                  </select>
+                </div>
+                <div id="fe-dims-wrap" class="fe-field">
+                  <label for="fe-w" data-fe-i18n="lbl_dims">Dimensions (W × D × H in inches, Optional)</label>
+                  <div class="fe-dims-row">
+                    <input type="number" id="fe-w" min="1" max="400" placeholder="W">
+                    <input type="number" id="fe-d" min="1" max="400" placeholder="D">
+                    <input type="number" id="fe-h" min="1" max="400" placeholder="H">
+                  </div>
+                </div>
+              </div>
+
+              <details class="fe-advanced" id="fe-adv">
+                <summary data-fe-i18n="more_options">More Options (Optional)</summary>
+                <div class="fe-grid fe-adv-grid">
+                  <div id="fe-range-wrap" class="fe-field">
+                    <label for="fe-range" data-fe-i18n="lbl_range">Product Series (Optional)</label>
+                    <select id="fe-range" disabled><option value="">Any Series</option></select>
+                  </div>
+                  <div id="fe-cfg-wrap" class="fe-field" hidden>
+                    <label for="fe-cfg" data-fe-i18n="lbl_cfg">Configuration</label>
+                    <select id="fe-cfg"><option value="">Standard</option></select>
+                  </div>
+                  <div id="fe-firm-wrap" class="fe-field" hidden>
+                    <label for="fe-firm" data-fe-i18n="lbl_firm">Mattress Firmness</label>
+                    <select id="fe-firm"><option value="none">Any Firmness</option></select>
+                  </div>
+                  <div id="fe-drawers-wrap" class="fe-field" hidden>
+                    <label for="fe-drawers" data-fe-i18n="lbl_drawers">Drawers</label>
+                    <select id="fe-drawers"><option value="">Any</option></select>
+                  </div>
+                  <div id="fe-storage-wrap" class="fe-field" hidden>
+                    <label for="fe-storage" data-fe-i18n="lbl_storage">Storage</label>
+                    <select id="fe-storage">
+                      <option value="">Any</option>
+                      <option value="1">With Storage</option>
+                    </select>
+                  </div>
+                </div>
+              </details>
+
+              <div class="fe-actions-bar">
+                <button class="fe-btn fe-btn-primary" id="fe-est" disabled data-fe-i18n="btn_est">Estimate Price</button>
+                <span class="fe-error" id="fe-error" hidden></span>
+              </div>
+            </div>
+
+            <!-- Estimate Banner + Matching Products -->
+            <div id="fe-res" hidden class="fe-results-block">
+              <div class="fe-card fe-estimate-banner">
+                <div class="fe-estimate-info">
+                  <div class="fe-hint" id="fe-rng" data-fe-i18n="est_label">Estimated Price (ML Model — IKEA US Catalog converted to EGP, not guaranteed retail price)</div>
+                  <div class="fe-price" id="fe-pr"></div>
+                </div>
+                <button class="fe-btn fe-btn-primary" id="fe-add" data-fe-i18n="btn_add_est">+ Add Estimated Item to Planner</button>
+              </div>
+
+              <div class="fe-rec-header">
+                <h2 class="fe-rec-heading" data-fe-i18n="rec_heading">Matching Products (Actual Prices)</h2>
+                <p class="fe-hint" id="fe-rec-note"></p>
+              </div>
+
+              <div class="fe-prods" id="fe-prods"></div>
+
+              <div class="fe-rec-actions" id="fe-rec-actions" hidden>
+                <button class="fe-btn fe-btn-primary" id="fe-load-more" hidden data-fe-i18n="btn_load_more">Load More</button>
+                <span class="fe-total-count-label" id="fe-total-count-label"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- VIEW 2: Dedicated All Results View -->
+          <div id="fe-view-results" class="fe-view" hidden>
+            <div class="fe-all-header">
+              <div>
+                <h2 class="fe-all-title" id="fe-all-title">Results</h2>
+                <button type="button" class="fe-back-link" id="fe-back-workspace" data-fe-i18n="back_to_est">← Back to Estimator</button>
+              </div>
+              <div class="fe-field fe-sort-field">
+                <label for="fe-sort" data-fe-i18n="lbl_sort">Sort by</label>
+                <select id="fe-sort">
+                  <option value="match" data-fe-i18n="sort_match">Best Match</option>
+                  <option value="price_asc" data-fe-i18n="sort_price_asc">Price: Low to High</option>
+                  <option value="price_desc" data-fe-i18n="sort_price_desc">Price: High to Low</option>
+                  <option value="closest_price" data-fe-i18n="sort_closest">Closest to Estimate</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="fe-chips-row" id="fe-active-chips"></div>
+            <div class="fe-prods" id="fe-all-prods"></div>
+            <div class="fe-pagination" id="fe-pagination"></div>
+          </div>
+        </div>
+
+        <!-- Persistent Furniture Planner Sidebar -->
+        <aside class="fe-card fe-sidebar" id="fe-list">
+          <div class="fe-sidebar-head">
+            <div class="fe-sidebar-head-title">
+              <h2 data-fe-i18n="planner_title">Furniture Planner</h2>
+              <span class="fe-count-tag" id="fe-planner-count">0</span>
+            </div>
+            <button type="button" class="fe-sidebar-close" id="fe-sidebar-close" aria-label="Toggle Planner">
+              <span class="fe-hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
+            </button>
+          </div>
+          <ul id="fe-ul" class="fe-ul"></ul>
+          <p class="fe-hint fe-empty-msg" id="fe-empty" data-fe-i18n="planner_empty">No items added yet.</p>
+          <div class="fe-totals-box">
+            <div class="fe-total">
+              <span data-fe-i18n="tot_est">Estimated Total</span>
+              <b id="fe-tot-est">0 EGP</b>
+            </div>
+            <div class="fe-total fe-total-actual">
+              <span data-fe-i18n="tot_act">Catalog Products Total</span>
+              <b id="fe-tot-act">0 EGP</b>
+            </div>
+          </div>
+          <button class="fe-btn fe-btn-primary fe-btn-full" id="fe-reset" data-fe-i18n="btn_reset">Reset</button>
+        </aside>
       </div>
     </div>
   </section>
@@ -2335,7 +2424,9 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="script.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/furniture_estimator.js"></script>
 </body>
 
 </html>
