@@ -21,11 +21,68 @@
 
 ---
 
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/readme/1.png" alt="ROEYA Landing Hero" width="100%" />
+      <br /><sub><b>1. Landing Page (Arabic RTL)</b></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/readme/2.png" alt="How ROEYA Works" width="100%" />
+      <br /><sub><b>2. Workflow Overview</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/readme/3.png" alt="Project Type Selection" width="100%" />
+      <br /><sub><b>3. Project Type Selection</b></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/readme/4.png" alt="Multimodal Image Uploads" width="100%" />
+      <br /><sub><b>4. Reference Image Uploads</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/readme/5.png" alt="Design Style Selection (4x2 Grid)" width="100%" />
+      <br /><sub><b>5. Design Style Selection (8 Styles + Custom)</b></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/readme/6.png" alt="Color Palette & Brand Identity" width="100%" />
+      <br /><sub><b>6. Color Palette &amp; Brand Identity</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/readme/7.png" alt="Olive & Cream Palette Preview" width="100%" />
+      <br /><sub><b>7. Live Palette Preview</b></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/readme/8.png" alt="Editorial Design Results Showcase" width="100%" />
+      <br /><sub><b>8. Editorial Design Results View (Static Showcase Preview)</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/readme/9.png" alt="Furniture Price Estimator Categories & Planner" width="100%" />
+      <br /><sub><b>9. Furniture Estimator (12 Categories &amp; Room Planner)</b></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/readme/10.png" alt="Furniture Price Prediction & Catalog Recommendations" width="100%" />
+      <br /><sub><b>10. EGP Price Prediction &amp; Catalog Recommendations</b></sub>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## Key Features
 
 - **Bilingual SPA (EN / AR):** Instant switching between English (LTR) and Arabic (RTL) across forms, results, and the furniture estimator without page reloads.
 - **Four Tailored Project Workflows:** Dedicated requirement forms for **Residential**, **Commercial**, **Administrative**, and **Hospitality** spaces.
-- **9 Curated Design Styles + Custom Direction:** Interactive visual style selection with an option to specify custom styles.
+- **8 Curated Design Styles + Custom Direction:** Interactive visual style selection with an option to specify custom styles.
 - **Multimodal Image Uploads:** Optional **Space Photo** (geometry preservation), **Style Reference** (visual language extraction), and **Brand Logo** (up to 10 MB; JPEG, PNG, WebP, GIF, and SVG for logos).
 - **Resilient 3-Stage AI Design Pipeline:** Combines Gemini Vision analysis, Gemini structured concept generation (with deterministic fallback that preserves all user inputs and visual analysis signals), and Cloudflare Workers AI (`FLUX.2`) image rendering.
 - **Editorial Results Workspace:** Interactive proportional HEX color palette (click-to-copy), 3-column Materials / Furniture / Lighting breakdown, image zoom modal, regenerate & download controls, copyable generation prompt, and print-to-PDF export.
@@ -295,63 +352,6 @@ python -m pytest backend/tests -v -k "not live"
 
 - **Verified Result:** `74 passed, 5 deselected` (covering request validation, prompt building, Arabic-to-English translations, Cloudflare multipart payload & error routing, Gemini fallback behavior, furniture ML predictions, and catalog recommendations).
 - **Live API Tests (`5` tests in `backend/tests/test_cloudflare_service.py`):** Excluded by `-k "not live"` to avoid consuming free Cloudflare Neurons (`10,000/day`). Run manually with `python -m pytest backend/tests/test_cloudflare_service.py -k "live"` when quota is available (flows 2–4+ also require `ROEYA_TEST_SPACE_PHOTO`, `ROEYA_TEST_STYLE_REF`, and `ROEYA_TEST_BRAND_LOGO` base64 data URIs).
-
----
-
-## Screenshots
-
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="assets/readme/1.png" alt="ROEYA Landing Hero" width="100%" />
-      <br /><sub><b>1. Landing Page (Arabic RTL)</b></sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="assets/readme/2.png" alt="How ROEYA Works" width="100%" />
-      <br /><sub><b>2. Workflow Overview</b></sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <img src="assets/readme/3.png" alt="Project Type Selection" width="100%" />
-      <br /><sub><b>3. Project Type Selection</b></sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="assets/readme/4.png" alt="Multimodal Image Uploads" width="100%" />
-      <br /><sub><b>4. Reference Image Uploads</b></sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <img src="assets/readme/5.png" alt="Design Style Selection (4x2 Grid)" width="100%" />
-      <br /><sub><b>5. Design Style Selection (8 Styles + Custom)</b></sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="assets/readme/6.png" alt="Color Palette & Brand Identity" width="100%" />
-      <br /><sub><b>6. Color Palette &amp; Brand Identity</b></sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <img src="assets/readme/7.png" alt="Olive & Cream Palette Preview" width="100%" />
-      <br /><sub><b>7. Live Palette Preview</b></sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="assets/readme/8.png" alt="Editorial Design Results Showcase" width="100%" />
-      <br /><sub><b>8. Editorial Design Results View (Static Showcase Preview)</b></sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <img src="assets/readme/9.png" alt="Furniture Price Estimator Categories & Planner" width="100%" />
-      <br /><sub><b>9. Furniture Estimator (12 Categories &amp; Room Planner)</b></sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="assets/readme/10.png" alt="Furniture Price Prediction & Catalog Recommendations" width="100%" />
-      <br /><sub><b>10. EGP Price Prediction &amp; Catalog Recommendations</b></sub>
-    </td>
-  </tr>
-</table>
 
 ---
 
