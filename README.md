@@ -47,8 +47,7 @@
   - **Averaged Ensemble (`chosen_model`):** **`0.758`** test accuracy (`0.753` val accuracy, `8,200,354` params, confidence threshold `0.50`)
 - **Search Index Export (`pipeline/build_visual_search_index.py`):** Extracts dual-branch penultimate embeddings projected with `TruncatedSVD` (`512` dimensions) into `output_dl/model_search.tflite` and `output_dl/catalog_embeddings.npz`.
 
-<details>
-<summary>Interface Screenshots (Click to expand)</summary>
+## Interface Preview
 
 | Home & Bilingual Hero | Design Studio | Concept Output |
 |---|---|---|
@@ -56,7 +55,7 @@
 | **12 Furniture Categories** | **Price Estimation & Suggestions** | **Arabic RTL Layout** |
 | ![Categories](assets/readme/8.png) | ![Results](assets/readme/9.png) | ![Arabic](assets/readme/10.png) |
 
-</details>
+---
 
 ---
 
@@ -85,9 +84,7 @@ Roya01/
 │   └── furniture_price_prediction_ui/  # Production 24-feature CatBoost model & metrics JSON/CSV
 ├── notebooks_ml/                       # 3-phase ML comparison notebooks (01–03) & metrics in artifacts/
 ├── notebook_dl/                        # Transfer-learning DL notebook (Notebook_DL.ipynb)
-├── output_dl/                          # class_names.json (TFLite/Keras/NPZ weights kept local, git-ignored)
 ├── pipeline/                           # Catalog builder, visual search index builder & training scripts
-├── benchmarks/image_generation/        # Cloudflare FLUX.2 generation benchmark scripts & assets
 ├── .env.example                        # Environment variable template
 └── requirements.txt                    # Root requirements (runtime + pytest + notebooks)
 ```
