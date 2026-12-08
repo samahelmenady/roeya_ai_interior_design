@@ -34,7 +34,7 @@
 
 | Track | Notebooks | Model / Scope | Verified Holdout Metrics |
 |---|---|---|---|
-| **Production UI Pipeline** *(active)* | [`notebooks/01_furniture_data_preparation.ipynb`](notebooks/01_furniture_data_preparation.ipynb) → [`04_ui_compatible_model.ipynb`](notebooks/04_ui_compatible_model.ipynb) | 24 UI-compatible features (`CatBoost_d8_i900_24_UI_features` saved to [`models/furniture_price_prediction_ui/best_model.joblib`](models/furniture_price_prediction_ui/best_model.joblib)) | `n = 3,737` · **R² = `0.8241`** · **MAE = `4,321.56 EGP`** · **RMSE = `8,853.18 EGP`** |
+| **Production UI Model** *(active)* | Trained UI pipeline *(local)* | 24 UI-compatible features (`CatBoost_d8_i900_24_UI_features` saved to [`models/furniture_price_prediction_ui/best_model.joblib`](models/furniture_price_prediction_ui/best_model.joblib)) | `n = 3,737` · **R² = `0.8241`** · **MAE = `4,321.56 EGP`** · **RMSE = `8,853.18 EGP`** |
 | **Modular 3-Phase Benchmark** | [`notebooks_ml/01_data_preparation.ipynb`](notebooks_ml/01_data_preparation.ipynb) → [`03_optimization_evaluation.ipynb`](notebooks_ml/03_optimization_evaluation.ipynb) | CPU GroupKFold comparison (`AdaBoost`, `GradientBoosting`, `XGBoost`, `CatBoost`, `Stacking + Ridge`) | Best (`CatBoost Original`): **R² = `0.8157`** · **MAE = `5,053.45 EGP`** · **RMSE = `9,860.91 EGP`** |
 
 ### 2. Deep Learning — Visual Furniture Classifier & Search
@@ -83,7 +83,6 @@ Roya01/
 │   └── assets/                         # Category imagery, palettes, style references
 ├── models/
 │   └── furniture_price_prediction_ui/  # Production 24-feature CatBoost model & metrics JSON/CSV
-├── notebooks/                          # Production UI ML pipeline notebooks (01–04)
 ├── notebooks_ml/                       # 3-phase ML comparison notebooks (01–03) & metrics in artifacts/
 ├── notebook_dl/                        # Transfer-learning DL notebook (Notebook_DL.ipynb)
 ├── output_dl/                          # class_names.json (TFLite/Keras/NPZ weights kept local, git-ignored)

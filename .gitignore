@@ -77,5 +77,6 @@ notebooks_ml/artifacts/**/*.parquet
 Thumbs.db
 desktop.ini
 
-# Documentation
+# Documentation & Legacy Local Notebooks
 docs/
+notebooks/
