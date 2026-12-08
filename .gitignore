@@ -59,7 +59,10 @@ models/dl/
 models/experiments/
 models/checkpoints/
 models/llm_cache/
+notebooks_ml/artifacts/**/*.joblib
+notebooks_ml/artifacts/**/*.parquet
 *.keras
+*.tflite
 *.h5
 *.safetensors
 *.bin
@@ -67,6 +70,7 @@ models/llm_cache/
 *.pth
 *.onnx
 *.npz
+*.parquet
 
 # OS Files
 .DS_Store

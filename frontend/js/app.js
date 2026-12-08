@@ -1490,11 +1490,14 @@ function showSection(id) {
     admInitPalettes();
     admAutoProjectName();
   }
-  // Refresh the style banner whenever the hospitality form is re-entered
+  // Refresh hospitality style banner
   if (id === 'form-hospitality') {
     updateHosStyleBanner();
     hosInitPalettes();
     hosAutoProjectName();
+  }
+  if (id === 'furniture-estimator' && typeof window.feFitViewport === 'function') {
+    requestAnimationFrame(() => window.feFitViewport());
   }
 }
 
@@ -2806,6 +2809,9 @@ function applyLanguage() {
   // Update style page continue button if active
   if (typeof updateContinueButtonStyle === "function") {
     updateContinueButtonStyle(window._roeyaSelectedStyle);
+  }
+  if (typeof window.applyFeLanguage === "function") {
+    window.applyFeLanguage();
   }
 }
 

@@ -11,10 +11,14 @@ import numpy as np
 import pandas as pd
 
 from backend.core.config import DATA_IKEA_DIR
+from backend.features.furniture.grouping import (
+    deduplicate_image_list,
+    enrich_catalog_grouping,
+)
 
 CATALOG_PATH = os.path.join(DATA_IKEA_DIR, "processed", "furniture_catalog.parquet")
-
 CLEANED_PATH = os.path.join(DATA_IKEA_DIR, "cleaned", "ikea_us_cleaned.parquet")
+IMAGES_ROOT = os.path.join(DATA_IKEA_DIR, "images")
 
 UI_CATEGORIES: list[dict[str, str]] = [
     {"id": "sofas_armchairs", "name": "Sofas & Armchairs"},
@@ -259,9 +263,41 @@ def _detect_config(title: str) -> str:
     return ", ".join(configs[:3]) if configs else "standard"
 
 
+def resolve_image_url(primary_image: str) -> str:
+    """Return local Flask-served image path if file exists, else empty string."""
+    rel = str(primary_image or "").lstrip("/")
+    if not rel:
+        return ""
+    full_path = os.path.join(IMAGES_ROOT, rel)
+    if os.path.exists(full_path):
+        return f"/furniture/images/{rel}"
+    return ""
+
+
+def _build_dimensions_display(row: pd.Series) -> str:
+    dims_str = str(row.get("dimensions_str") or "").strip()
+    if dims_str:
+        return dims_str
+    bed_sz = str(row.get("bed_size") or "none").strip()
+    if bed_sz != "none":
+        return bed_sz.title()
+    return "Standard"
+
+
+def _build_specs_summary(row: pd.Series, dims_display: str) -> str:
+    parts = [str(row["primary_material"])]
+    if row.get("color_spec"):
+        parts.append(str(row["color_spec"]))
+    if dims_display != "Standard":
+        parts.append(dims_display)
+    if int(row.get("n_seats") or 0) > 0:
+        parts.append(f"{int(row['n_seats'])}-seat")
+    return " · ".join(parts)
+
+
 @lru_cache(maxsize=1)
-def load_furniture_catalog() -> pd.DataFrame:
-    """Load and index the cleaned IKEA US 2025 catalog once."""
+def load_full_catalog() -> pd.DataFrame:
+    """Load and enrich the entire cleaned IKEA US 2025 dataset (all 30,418 products)."""
     if not os.path.exists(CATALOG_PATH):
         raise FileNotFoundError(f"Catalog file not found: {CATALOG_PATH}")
 
@@ -269,15 +305,20 @@ def load_furniture_catalog() -> pd.DataFrame:
     df["product_id"] = df["product_id"].astype(str)
 
     if os.path.exists(CLEANED_PATH):
-        clean_trees = pd.read_parquet(CLEANED_PATH, columns=["product_id", "category_tree", "category_depth"])
-        clean_trees["product_id"] = clean_trees["product_id"].astype(str)
-        clean_trees["furniture_type"] = clean_trees["category_tree"].apply(
+        clean_cols = ["product_id", "category_tree", "category_depth", "category_path", "good_to_know_text", "care_text"]
+        missing_in_cat = [c for c in clean_cols if c != "product_id" and c not in df.columns]
+        if missing_in_cat:
+            clean_extra = pd.read_parquet(CLEANED_PATH, columns=["product_id"] + missing_in_cat)
+            clean_extra["product_id"] = clean_extra["product_id"].astype(str)
+            df = df.merge(clean_extra, on="product_id", how="left")
+
+    if "category_tree" in df.columns:
+        df["furniture_type"] = df["category_tree"].apply(
             lambda t: str(t[3]) if hasattr(t, "__len__") and len(t) > 3 else None
         )
-        clean_trees["cat_level_5"] = clean_trees["category_tree"].apply(
+        df["cat_level_5"] = df["category_tree"].apply(
             lambda t: str(t[4]) if hasattr(t, "__len__") and len(t) > 4 else "Same"
         )
-        df = df.merge(clean_trees[["product_id", "furniture_type", "cat_level_5", "category_depth"]], on="product_id", how="left")
         df["furniture_type"] = df["furniture_type"].fillna("Same").astype(str)
         df["cat_level_5"] = df["cat_level_5"].fillna("Same").astype(str)
         df["category_depth"] = df["category_depth"].fillna(6).astype(int)
@@ -286,12 +327,27 @@ def load_furniture_catalog() -> pd.DataFrame:
         df["cat_level_5"] = "Same"
         df["category_depth"] = 6
 
+    for text_col in ("good_to_know_text", "care_text", "category_path", "description", "materials_text"):
+        if text_col not in df.columns:
+            df[text_col] = ""
+        df[text_col] = df[text_col].fillna("").astype(str)
+
+    if "product_group_id" not in df.columns or "product_base_name" not in df.columns or "variant_label" not in df.columns:
+        df = enrich_catalog_grouping(df)
+    else:
+        df["product_group_id"] = df["product_group_id"].astype(str)
+        df["product_base_name"] = df["product_base_name"].astype(str)
+        df["variant_label"] = df["variant_label"].astype(str)
+        if "variant_count" not in df.columns:
+            counts = df["product_group_id"].value_counts()
+            df["variant_count"] = df["product_group_id"].map(counts).astype(int)
+
     df["ui_category_id"] = df.apply(_map_ui_category, axis=1)
-    df = df[df["ui_category_id"].notna()].copy()
-    df["ui_category_name"] = df["ui_category_id"].map(UI_CATEGORY_NAMES)
-    df["product_range"] = df["clean_title"].apply(
-        lambda t: str(t).split()[0] if isinstance(t, str) and t.split() else "UNKNOWN"
-    )
+    df["ui_category_name"] = df["ui_category_id"].map(UI_CATEGORY_NAMES).fillna("")
+    if "product_range" not in df.columns:
+        df["product_range"] = df["clean_title"].apply(
+            lambda t: str(t).split()[0] if isinstance(t, str) and t.split() else "UNKNOWN"
+        )
     df["color_spec"] = df["clean_title"].apply(_extract_color_spec)
     mats_2 = df["materials_text"].apply(_extract_two_materials)
     df["primary_material"] = [m[0] for m in mats_2]
@@ -321,6 +377,123 @@ def load_furniture_catalog() -> pd.DataFrame:
     df["configuration"] = df["clean_title"].apply(_detect_config)
 
     return df.reset_index(drop=True)
+
+
+@lru_cache(maxsize=1)
+def load_furniture_catalog() -> pd.DataFrame:
+    """Load and index the UI-mapped IKEA US 2025 furniture catalog once."""
+    full = load_full_catalog()
+    return full[full["ui_category_id"].notna()].reset_index(drop=True)
+
+
+def get_product_details(identifier: str) -> dict[str, Any]:
+    """Return full details, all variants, and all gallery images strictly for one product group."""
+    ident = str(identifier or "").strip()
+    if not ident:
+        raise ValueError("Product identifier is required.")
+
+    full_df = load_full_catalog()
+    matched = full_df[full_df["product_id"] == ident]
+    selected_product_id: str | None = None
+    if not matched.empty:
+        selected_product_id = str(matched.iloc[0]["product_id"])
+        group_id = str(matched.iloc[0]["product_group_id"])
+    else:
+        matched_group = full_df[full_df["product_group_id"] == ident]
+        if matched_group.empty:
+            raise KeyError(f"Product '{ident}' not found.")
+        group_id = ident
+        selected_product_id = str(matched_group.iloc[0]["product_id"])
+
+    group_df = full_df[full_df["product_group_id"] == group_id].drop_duplicates(subset=["product_id"]).copy()
+    group_df = group_df.sort_values(
+        by=["price_egp", "variant_label", "product_id"],
+        ascending=[True, True, True],
+    )
+
+    variants: list[dict[str, Any]] = []
+    gallery_images: list[dict[str, Any]] = []
+    seen_gallery_urls: set[str] = set()
+
+    for _, row in group_df.iterrows():
+        pid = str(row["product_id"])
+        dims_display = _build_dimensions_display(row)
+        specs_summary = _build_specs_summary(row, dims_display)
+
+        raw_imgs = list(row["image_urls"]) if hasattr(row.get("image_urls"), "__len__") and not isinstance(row.get("image_urls"), str) else []
+        if row.get("primary_image"):
+            raw_imgs = [row["primary_image"]] + raw_imgs
+        resolved_imgs = [resolve_image_url(p) for p in deduplicate_image_list(raw_imgs)]
+        resolved_imgs = [u for u in resolved_imgs if u]
+        primary_url = resolved_imgs[0] if resolved_imgs else ""
+
+        color_val = str(row["color_spec"]) if row.get("color_spec") else ""
+        variant_label = str(row.get("variant_label") or color_val or "Standard")
+
+        variant_item = {
+            "product_id": pid,
+            "product_group_id": group_id,
+            "name": str(row["clean_title"]),
+            "product_base_name": str(row["product_base_name"]),
+            "variant_label": variant_label,
+            "color": color_val,
+            "dimensions": dims_display,
+            "material": str(row["primary_material"]),
+            "secondary_material": str(row["secondary_material"]),
+            "upholstery_material": str(row["upholstery_material"]),
+            "finish_type": str(row["finish_type"]),
+            "bed_size": str(row["bed_size"]),
+            "mattress_firmness": str(row["mattress_firmness"]),
+            "configuration": str(row["configuration"]),
+            "n_seats": int(row["n_seats"]),
+            "n_doors": int(row["n_doors"]),
+            "n_drawers": int(row["n_drawers"]),
+            "n_shelves": int(row["n_shelves"]),
+            "n_pieces": int(row["n_pieces"]),
+            "has_storage": bool(int(row["has_storage"])),
+            "price_egp": round(float(row["price_egp"]), 2),
+            "price_usd": round(float(row["price"]), 2),
+            "image_url": primary_url,
+            "images": resolved_imgs,
+            "product_url": str(row["source_url"]),
+            "description": str(row["description"]),
+            "materials_text": str(row["materials_text"]),
+            "good_to_know": str(row["good_to_know_text"]),
+            "care_instructions": str(row["care_text"]),
+            "top_category": str(row["top_category"]),
+            "category": str(row["sub_category"]),
+            "leaf_category": str(row["leaf_category"]),
+            "furniture_type": str(row["furniture_type"]),
+            "ui_category_id": str(row["ui_category_id"] or ""),
+            "ui_category_name": str(row["ui_category_name"] or ""),
+            "category_path": str(row["category_path"]),
+            "product_range": str(row["product_range"]),
+            "specifications": specs_summary,
+        }
+        variants.append(variant_item)
+
+        for img_url in resolved_imgs:
+            if img_url not in seen_gallery_urls:
+                seen_gallery_urls.add(img_url)
+                gallery_images.append({
+                    "image_url": img_url,
+                    "variant_product_id": pid,
+                    "variant_label": variant_label,
+                    "color": color_val,
+                    "price_egp": variant_item["price_egp"],
+                })
+
+    selected = next((v for v in variants if v["product_id"] == selected_product_id), variants[0])
+
+    return {
+        "product_group_id": group_id,
+        "selected_product_id": selected["product_id"],
+        "product_base_name": selected["product_base_name"],
+        "variant_count": len(variants),
+        "selected_variant": selected,
+        "variants": variants,
+        "images": gallery_images,
+    }
 
 
 def get_categories() -> list[dict[str, Any]]:

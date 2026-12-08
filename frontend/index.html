@@ -8,9 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=20261209" />
 </head>
 
 <body>
@@ -43,6 +43,43 @@
         <button class="btn-cta" onclick="showSection('project-types')" data-i18n="cta_btn">
           Start New Design
         </button>
+        <div class="nav-planner-wrap" id="nav-planner-wrap">
+          <button type="button" class="nav-planner-btn" id="fe-sidebar-toggle" aria-expanded="false" aria-controls="fe-list">
+            <span class="nav-user-avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+            </span>
+            <span class="fe-toggle-label" data-fe-i18n="planner_title">Furniture Planner</span>
+            <span class="fe-count-tag" id="fe-toggle-count">0</span>
+            <svg class="nav-planner-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+          <aside class="fe-card nav-planner-dropdown" id="fe-list" hidden>
+            <div class="fe-sidebar-head">
+              <div class="fe-sidebar-head-title">
+                <h2 data-fe-i18n="planner_title">Furniture Planner</h2>
+                <span class="fe-count-tag" id="fe-planner-count">0</span>
+              </div>
+              <button type="button" class="fe-sidebar-close" id="fe-sidebar-close" aria-label="Close Planner">×</button>
+            </div>
+            <ul id="fe-ul" class="fe-ul"></ul>
+            <p class="fe-hint fe-empty-msg" id="fe-empty" data-fe-i18n="planner_empty">No items added yet.</p>
+            <div class="fe-totals-box">
+              <div class="fe-total">
+                <span data-fe-i18n="tot_est">Estimated Total</span>
+                <b id="fe-tot-est">0 EGP</b>
+              </div>
+              <div class="fe-total fe-total-actual">
+                <span data-fe-i18n="tot_act">Catalog Products Total</span>
+                <b id="fe-tot-act">0 EGP</b>
+              </div>
+            </div>
+            <button class="fe-btn fe-btn-primary fe-btn-full" id="fe-reset" data-fe-i18n="btn_reset">Reset</button>
+          </aside>
+        </div>
         <button class="nav-burger" id="nav-burger" onclick="toggleMobileMenu()">
           <span></span><span></span><span></span>
         </button>
@@ -2211,188 +2248,337 @@
   <!-- ===== FURNITURE PRICE ESTIMATOR SECTION ===== -->
   <section id="furniture-estimator" class="section">
     <div class="fe-atelier-wrap">
-      <div class="fe-layout" id="fe-layout">
-        <!-- Main Content Area (switches between Workspace and All Results) -->
-        <div class="fe-main-col">
-          <!-- VIEW 1: Main Workspace (Categories + Specs + Estimate + Top Matches) -->
-          <div id="fe-view-workspace" class="fe-view">
-            <div class="fe-header-row">
-              <div class="fe-intro">
-                <span class="fe-tag" data-fe-i18n="tag">✦ ML-POWERED ESTIMATE</span>
-                <h1 class="fe-title" data-fe-i18n="title">Furniture Price Estimator</h1>
-                <p class="fe-sub" data-fe-i18n="sub">Pick a category, refine the specifications, and get an estimated price in Egyptian pounds alongside real IKEA catalog matches.</p>
-              </div>
-              <button type="button" class="fe-sidebar-toggle" id="fe-sidebar-toggle" aria-expanded="true" aria-controls="fe-list">
-                <span class="fe-hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
-                <span class="fe-toggle-label" data-fe-i18n="planner_title">Furniture Planner</span>
-                <span class="fe-count-tag" id="fe-toggle-count">0</span>
-              </button>
+      <!-- Page Title + Tabs (Specifications / Search by Image) -->
+      <div class="fe-header-row">
+        <div class="fe-intro">
+          <div class="fe-tag" id="fe-page-tag" data-fe-i18n="tag">✦ Machine Learning Price Estimate</div>
+          <h1 class="fe-title" data-fe-i18n="title">Furniture Price Estimator</h1>
+          <p class="fe-sub" data-fe-i18n="sub">Pick a category, refine the specifications, and get an estimated price in Egyptian pounds alongside real IKEA catalog matches.</p>
+        </div>
+        <div class="fe-tabs" role="tablist" aria-label="Estimator Mode">
+          <button type="button" role="tab" aria-selected="true" class="fe-tab act" id="fe-tab-specs">
+            <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 6h16M4 12h16M4 18h16M9 4v4M15 10v4M8 16v4"></path>
+            </svg>
+            <span data-fe-i18n="tab_specs">Specifications</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" class="fe-tab" id="fe-tab-vs">
+            <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 8h4l2-3h6l2 3h4v12H3z"></path>
+              <circle cx="12" cy="13" r="3.5"></circle>
+            </svg>
+            <span data-fe-i18n="vs_btn_open">Search by Image</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1: Specifications + 12 Categories + Estimate & Suggested Products -->
+      <div id="fe-v1" class="fe-tab-panel">
+        <div class="fe-main" id="fe-main">
+          <!-- Left Sidebar: Specifications -->
+          <aside class="fe-box fe-spec-sidebar" id="fe-spec" aria-label="Specifications">
+            <div class="fe-spec-head">
+              <h2 class="fe-card-title" id="fe-spec-title" data-fe-i18n="specs_default_title">Specifications</h2>
+              <button type="button" class="fe-sidebar-close fe-spec-close" id="fe-spec-close" aria-label="Hide specifications">×</button>
             </div>
-
-            <div id="fe-cats-status" class="fe-hint" hidden>Loading categories...</div>
-            <div class="fe-cats" id="fe-cats"></div>
-
-            <div class="fe-card" id="fe-spec" hidden>
-              <div class="fe-card-title" id="fe-spec-title">Specifications</div>
-              <div class="fe-grid" id="fe-sel">
-                <div id="fe-search-wrap" class="fe-field">
-                  <label for="fe-search" data-fe-i18n="lbl_search">Search Types (Arabic / English)</label>
-                  <input type="search" id="fe-search" placeholder="Search subcategory or furniture type...">
-                </div>
-                <div class="fe-field">
-                  <label for="fe-sub" data-fe-i18n="lbl_sub">Subcategory</label>
-                  <select id="fe-sub" disabled><option value="">Select…</option></select>
-                </div>
-                <div id="fe-ftype-wrap" class="fe-field" hidden>
-                  <label for="fe-ftype" data-fe-i18n="lbl_ftype">Furniture Type</label>
-                  <select id="fe-ftype" disabled><option value="">Any Type</option></select>
-                </div>
-                <div id="fe-mat-wrap" class="fe-field">
-                  <label for="fe-mat" data-fe-i18n="lbl_mat">Material</label>
+            <div class="fe-spec-scroll">
+              <div id="fe-filters-loading" class="fe-status-inline" hidden data-fe-i18n="loading_filters">Loading specifications...</div>
+              <div class="fe-f" id="fe-sel">
+                <label id="fe-search-wrap" class="all">
+                  <span data-fe-i18n="lbl_search">Search Types (Arabic / English)</span>
+                  <input type="search" id="fe-search" placeholder="Search subcategory or furniture type…">
+                </label>
+                <label>
+                  <span data-fe-i18n="lbl_sub">Subcategory</span>
+                  <select id="fe-sub" disabled><option value="">All Subcategories</option></select>
+                </label>
+                <label id="fe-ftype-wrap" hidden>
+                  <span data-fe-i18n="lbl_ftype">Furniture Type</span>
+                  <select id="fe-ftype" disabled><option value="">Any Furniture Type</option></select>
+                </label>
+                <label id="fe-mat-wrap">
+                  <span data-fe-i18n="lbl_mat">Material</span>
                   <select id="fe-mat" disabled><option value="">Any Material</option></select>
-                </div>
-                <div id="fe-uph-wrap" class="fe-field" hidden>
-                  <label for="fe-uph" data-fe-i18n="lbl_uph">Upholstery</label>
+                </label>
+                <label id="fe-uph-wrap" hidden>
+                  <span data-fe-i18n="lbl_uph">Upholstery</span>
                   <select id="fe-uph"><option value="">Any Upholstery</option></select>
-                </div>
-                <div class="fe-field">
-                  <label for="fe-col" data-fe-i18n="lbl_col">Color</label>
+                </label>
+                <label>
+                  <span data-fe-i18n="lbl_col">Color</span>
                   <select id="fe-col" disabled><option value="">Any Color</option></select>
-                </div>
-                <div id="fe-bed-wrap" class="fe-field" hidden>
-                  <label for="fe-bed" data-fe-i18n="lbl_bed">Bed Size</label>
-                  <select id="fe-bed"><option value="none">Standard / None</option></select>
-                </div>
-                <div id="fe-seats-wrap" class="fe-field" hidden>
-                  <label for="fe-seats" data-fe-i18n="lbl_seats">Number of Seats</label>
-                  <select id="fe-seats"><option value="">Any</option></select>
-                </div>
-                <div class="fe-field">
-                  <label for="fe-qty" data-fe-i18n="lbl_qty">Quantity</label>
+                </label>
+                <label id="fe-bed-wrap" hidden>
+                  <span data-fe-i18n="lbl_bed">Bed Size</span>
+                  <select id="fe-bed"><option value="none">Any Bed Size</option></select>
+                </label>
+                <label id="fe-seats-wrap" hidden>
+                  <span data-fe-i18n="lbl_seats">Number of Seats</span>
+                  <select id="fe-seats"><option value="">Any Seats</option></select>
+                </label>
+                <label>
+                  <span data-fe-i18n="lbl_qty">Quantity</span>
                   <select id="fe-qty">
                     <option value="1">1</option><option value="2">2</option><option value="3">3</option>
                     <option value="4">4</option><option value="5">5</option><option value="6">6</option>
                     <option value="8">8</option><option value="10">10</option>
                   </select>
-                </div>
-                <div id="fe-dims-wrap" class="fe-field">
-                  <label for="fe-w" data-fe-i18n="lbl_dims">Dimensions (W × D × H in inches, Optional)</label>
+                </label>
+                <div id="fe-dims-wrap" class="all fe-dims-block">
+                  <span class="fe-field-label" data-fe-i18n="lbl_dims">Dimensions (W × D × H in inches, Optional)</span>
                   <div class="fe-dims-row">
-                    <input type="number" id="fe-w" min="1" max="400" placeholder="W">
-                    <input type="number" id="fe-d" min="1" max="400" placeholder="D">
-                    <input type="number" id="fe-h" min="1" max="400" placeholder="H">
+                    <input type="number" id="fe-w" min="1" max="1000" step="0.5" aria-label="Width" placeholder="W">
+                    <input type="number" id="fe-d" min="1" max="1000" step="0.5" aria-label="Depth" placeholder="D">
+                    <input type="number" id="fe-h" min="1" max="1000" step="0.5" aria-label="Height" placeholder="H">
                   </div>
                 </div>
-              </div>
-
-              <details class="fe-advanced" id="fe-adv">
-                <summary data-fe-i18n="more_options">More Options (Optional)</summary>
-                <div class="fe-grid fe-adv-grid">
-                  <div id="fe-range-wrap" class="fe-field">
-                    <label for="fe-range" data-fe-i18n="lbl_range">Product Series (Optional)</label>
-                    <select id="fe-range" disabled><option value="">Any Series</option></select>
+                <details class="fe-advanced all" id="fe-adv">
+                  <summary data-fe-i18n="more_options">▸ More Options (Optional)</summary>
+                  <div class="fe-f fe-adv-grid">
+                    <label id="fe-range-wrap">
+                      <span data-fe-i18n="lbl_range">Product Series (Optional)</span>
+                      <select id="fe-range" disabled><option value="">Any Series</option></select>
+                    </label>
+                    <label id="fe-cfg-wrap" hidden>
+                      <span data-fe-i18n="lbl_cfg">Configuration</span>
+                      <select id="fe-cfg"><option value="">Standard</option></select>
+                    </label>
+                    <label id="fe-firm-wrap" hidden>
+                      <span data-fe-i18n="lbl_firm">Mattress Firmness</span>
+                      <select id="fe-firm"><option value="none">Any Firmness</option></select>
+                    </label>
+                    <label id="fe-drawers-wrap" hidden>
+                      <span data-fe-i18n="lbl_drawers">Drawers</span>
+                      <select id="fe-drawers"><option value="">Any Drawers</option></select>
+                    </label>
+                    <label id="fe-storage-wrap" hidden>
+                      <span data-fe-i18n="lbl_storage">Storage</span>
+                      <select id="fe-storage">
+                        <option value="">Any</option>
+                        <option value="1">With Storage</option>
+                      </select>
+                    </label>
                   </div>
-                  <div id="fe-cfg-wrap" class="fe-field" hidden>
-                    <label for="fe-cfg" data-fe-i18n="lbl_cfg">Configuration</label>
-                    <select id="fe-cfg"><option value="">Standard</option></select>
-                  </div>
-                  <div id="fe-firm-wrap" class="fe-field" hidden>
-                    <label for="fe-firm" data-fe-i18n="lbl_firm">Mattress Firmness</label>
-                    <select id="fe-firm"><option value="none">Any Firmness</option></select>
-                  </div>
-                  <div id="fe-drawers-wrap" class="fe-field" hidden>
-                    <label for="fe-drawers" data-fe-i18n="lbl_drawers">Drawers</label>
-                    <select id="fe-drawers"><option value="">Any</option></select>
-                  </div>
-                  <div id="fe-storage-wrap" class="fe-field" hidden>
-                    <label for="fe-storage" data-fe-i18n="lbl_storage">Storage</label>
-                    <select id="fe-storage">
-                      <option value="">Any</option>
-                      <option value="1">With Storage</option>
-                    </select>
-                  </div>
-                </div>
-              </details>
-
-              <div class="fe-actions-bar">
-                <button class="fe-btn fe-btn-primary" id="fe-est" disabled data-fe-i18n="btn_est">Estimate Price</button>
-                <span class="fe-error" id="fe-error" hidden></span>
+                </details>
               </div>
             </div>
+          </aside>
 
-            <!-- Estimate Banner + Matching Products -->
-            <div id="fe-res" hidden class="fe-results-block">
-              <div class="fe-card fe-estimate-banner">
-                <div class="fe-estimate-info">
-                  <div class="fe-hint" id="fe-rng" data-fe-i18n="est_label">Estimated Price (ML Model — IKEA US Catalog converted to EGP, not guaranteed retail price)</div>
-                  <div class="fe-price" id="fe-pr"></div>
-                </div>
-                <button class="fe-btn fe-btn-primary" id="fe-add" data-fe-i18n="btn_add_est">+ Add Estimated Item to Planner</button>
-              </div>
-
-              <div class="fe-rec-header">
-                <h2 class="fe-rec-heading" data-fe-i18n="rec_heading">Matching Products (Actual Prices)</h2>
-                <p class="fe-hint" id="fe-rec-note"></p>
-              </div>
-
-              <div class="fe-prods" id="fe-prods"></div>
-
-              <div class="fe-rec-actions" id="fe-rec-actions" hidden>
-                <button class="fe-btn fe-btn-primary" id="fe-load-more" hidden data-fe-i18n="btn_load_more">Load More</button>
-                <span class="fe-total-count-label" id="fe-total-count-label"></span>
-              </div>
+          <!-- Right Stage: Choose Category (12 high-res tiles) + Trigger Bar -->
+          <div class="fe-cat-stage">
+            <div class="fe-stage-head">
+              <h2 class="fe-stage-title" data-fe-i18n="choose_cat">Choose a category</h2>
+              <button type="button" class="fe-spec-reopen-btn" id="fe-spec-reopen" hidden data-fe-i18n="spec_toggle_show">Show Specifications</button>
             </div>
-          </div>
-
-          <!-- VIEW 2: Dedicated All Results View -->
-          <div id="fe-view-results" class="fe-view" hidden>
-            <div class="fe-all-header">
-              <div>
-                <h2 class="fe-all-title" id="fe-all-title">Results</h2>
-                <button type="button" class="fe-back-link" id="fe-back-workspace" data-fe-i18n="back_to_est">← Back to Estimator</button>
-              </div>
-              <div class="fe-field fe-sort-field">
-                <label for="fe-sort" data-fe-i18n="lbl_sort">Sort by</label>
-                <select id="fe-sort">
-                  <option value="match" data-fe-i18n="sort_match">Best Match</option>
-                  <option value="price_asc" data-fe-i18n="sort_price_asc">Price: Low to High</option>
-                  <option value="price_desc" data-fe-i18n="sort_price_desc">Price: High to Low</option>
-                  <option value="closest_price" data-fe-i18n="sort_closest">Closest to Estimate</option>
-                </select>
-              </div>
+            <div id="fe-cats-status" class="fe-status-box" hidden>
+              <span id="fe-cats-status-text">Loading categories...</span>
+              <button type="button" class="fe-btn fe-btn-ghost fe-btn-sm" id="fe-cats-retry" hidden data-fe-i18n="btn_retry">Retry</button>
             </div>
+            <div class="fe-cats" id="fe-cats"></div>
 
-            <div class="fe-chips-row" id="fe-active-chips"></div>
-            <div class="fe-prods" id="fe-all-prods"></div>
-            <div class="fe-pagination" id="fe-pagination"></div>
+            <div class="fe-bar" id="fe-predict-bar">
+              <div class="fe-bar-left">
+                <b id="fe-selected-lbl" aria-live="polite">Selected: —</b>
+                <span class="fe-error" id="fe-error" role="alert" hidden></span>
+              </div>
+              <button type="button" class="fe-btn fe-btn-primary fe-predict-trigger-btn" id="fe-est" disabled data-fe-i18n="btn_est">Estimate Price</button>
+            </div>
           </div>
         </div>
 
-        <!-- Persistent Furniture Planner Sidebar -->
-        <aside class="fe-card fe-sidebar" id="fe-list">
-          <div class="fe-sidebar-head">
-            <div class="fe-sidebar-head-title">
-              <h2 data-fe-i18n="planner_title">Furniture Planner</h2>
-              <span class="fe-count-tag" id="fe-planner-count">0</span>
+        <!-- Loading indicator while estimating -->
+        <div id="fe-est-loading" class="fe-loading-card fe-box" hidden aria-live="polite">
+          <div class="fe-spinner" aria-hidden="true"></div>
+          <span data-fe-i18n="est_loading_msg">Calculating ML price prediction and finding real catalog matches...</span>
+        </div>
+
+        <!-- Revealed ONLY after clicking Estimate Price -->
+        <div id="fe-res" hidden class="fe-results-block">
+          <section class="fe-est" id="fe-est-banner" aria-live="polite">
+            <div class="fe-est-copy">
+              <h2 data-fe-i18n="est_banner_title">Machine Learning Price Prediction</h2>
+              <div class="fe-est-price" id="fe-pr"></div>
+              <p class="fe-est-note" id="fe-rng" data-fe-i18n="price_note">Estimated from IKEA US 2025 catalog prices converted to EGP (1 USD = 54.50 EGP). Machine Learning model estimate, not a guaranteed retail price.</p>
             </div>
-            <button type="button" class="fe-sidebar-close" id="fe-sidebar-close" aria-label="Toggle Planner">
-              <span class="fe-hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
-            </button>
+            <div class="fe-est-img" id="fe-est-img-wrap">
+              <img id="fe-est-cat-img" src="" alt="" loading="lazy">
+            </div>
+          </section>
+
+          <section class="fe-rec-section" id="fe-rec-section">
+            <h2 class="fe-rec-heading" data-fe-i18n="rec_heading">Suggested Real Products (Actual Catalog Prices)</h2>
+            <p class="fe-rec-sub" id="fe-rec-note"></p>
+            <div class="fe-prods" id="fe-prods"></div>
+            <div class="fe-rec-actions" id="fe-rec-actions" hidden>
+              <button type="button" class="fe-btn fe-btn-primary" id="fe-load-more" hidden data-fe-i18n="btn_load_more">Load More</button>
+              <span class="fe-total-count-label" id="fe-total-count-label"></span>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- TAB 2: Deep Learning Search by Image -->
+      <div id="fe-v2" class="fe-tab-panel" hidden>
+        <div class="fe-v2-main" id="fe-v2-main">
+          <div class="fe-v2-upload-stage" id="fe-v2-upload-stage">
+            <section class="fe-box fe-vs-card">
+              <input type="file" id="fe-vs-file" accept="image/jpeg,image/png,image/webp" hidden>
+              <button type="button" class="fe-vs-dz" id="fe-vs-dropzone">
+                <span class="fe-vs-dz-empty" id="fe-vs-drop-empty">
+                  <i>
+                    <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>
+                    </svg>
+                  </i>
+                  <b data-fe-i18n="vs_drop_label">Click or drag &amp; drop a furniture photo here</b>
+                  <span class="fe-vs-dz-hint" data-fe-i18n="vs_drop_hint">JPG, PNG, or WebP (max 10 MB)</span>
+                </span>
+                <span class="fe-vs-dz-preview" id="fe-vs-preview" hidden>
+                  <img id="fe-vs-preview-img" src="" alt="Selected furniture photo">
+                  <span class="fe-vs-dz-filename" id="fe-vs-filename"></span>
+                </span>
+              </button>
+
+              <div class="fe-vs-side">
+                <div>
+                  <h2 data-fe-i18n="vs_title">Visual Search (AI Image Recognition)</h2>
+                  <p class="fe-vs-sub" data-fe-i18n="vs_sub">Upload a furniture photo — our Deep Learning model classifies its category and finds visually similar IKEA products.</p>
+                </div>
+                <ol class="fe-vs-steps">
+                  <li>
+                    <span>1</span>
+                    <div>
+                      <b data-fe-i18n="vs_step1_t">Upload a photo</b>
+                      <p data-fe-i18n="vs_step1_d">Choose a furniture picture from your device.</p>
+                    </div>
+                  </li>
+                  <li>
+                    <span>2</span>
+                    <div>
+                      <b data-fe-i18n="vs_step2_t">Category classification</b>
+                      <p data-fe-i18n="vs_step2_d">The Deep Learning model identifies the category.</p>
+                    </div>
+                  </li>
+                  <li>
+                    <span>3</span>
+                    <div>
+                      <b data-fe-i18n="vs_step3_t">Similar products</b>
+                      <p data-fe-i18n="vs_step3_d">Visually similar IKEA products appear below.</p>
+                    </div>
+                  </li>
+                </ol>
+                <div class="fe-error fe-vs-error-banner" id="fe-vs-error" role="alert" hidden></div>
+                <div class="fe-vs-actions">
+                  <button type="button" class="fe-btn fe-btn-primary fe-vs-run-btn" id="fe-vs-run" disabled data-fe-i18n="vs_run_btn">Analyze &amp; Find Similar</button>
+                  <button type="button" class="fe-btn fe-vs-clear-btn" id="fe-vs-clear" data-fe-i18n="vs_clear_btn">Clear Search</button>
+                </div>
+              </div>
+            </section>
           </div>
-          <ul id="fe-ul" class="fe-ul"></ul>
-          <p class="fe-hint fe-empty-msg" id="fe-empty" data-fe-i18n="planner_empty">No items added yet.</p>
-          <div class="fe-totals-box">
-            <div class="fe-total">
-              <span data-fe-i18n="tot_est">Estimated Total</span>
-              <b id="fe-tot-est">0 EGP</b>
-            </div>
-            <div class="fe-total fe-total-actual">
-              <span data-fe-i18n="tot_act">Catalog Products Total</span>
-              <b id="fe-tot-act">0 EGP</b>
-            </div>
+
+          <div id="fe-vs-loading" class="fe-loading-card fe-box" hidden aria-live="polite">
+            <div class="fe-spinner" aria-hidden="true"></div>
+            <span data-fe-i18n="vs_loading_msg">Classifying furniture image and searching visual catalog embeddings...</span>
           </div>
-          <button class="fe-btn fe-btn-primary fe-btn-full" id="fe-reset" data-fe-i18n="btn_reset">Reset</button>
-        </aside>
+
+          <!-- Results revealed ONLY after clicking Analyze & Find Similar -->
+          <div class="fe-v2-out" id="fe-vs-results" hidden>
+            <div class="fe-box fe-vs-detected-banner" id="fe-vs-class-bar" aria-live="polite">
+              <div class="fe-vs-detected-top">
+                <div>
+                  <div class="fe-vs-detected-kicker" data-fe-i18n="vs_detected_kicker">Deep Learning classification</div>
+                  <b class="fe-vs-detected-name" id="fe-vs-detected-pill">—</b>
+                </div>
+                <div class="fe-vs-top-chips" id="fe-vs-top-chips"></div>
+              </div>
+              <div class="fe-vs-low-conf" id="fe-vs-low-conf" hidden data-fe-i18n="vs_low_conf">Low confidence — showing closest matches across top predicted categories</div>
+            </div>
+
+            <section class="fe-vs-prods-section">
+              <h2 class="fe-rec-heading" data-fe-i18n="vs_similar_heading">Similar IKEA products</h2>
+              <p class="fe-rec-sub" id="fe-vs-rec-note" data-fe-i18n="vs_similar_sub">Visually similar catalog products matched to your photo:</p>
+              <div class="fe-prods" id="fe-vs-prods"></div>
+              <div class="fe-rec-actions" id="fe-vs-rec-actions" hidden>
+                <button type="button" class="fe-btn fe-btn-primary" id="fe-vs-load-more" hidden data-fe-i18n="btn_load_more">Load More</button>
+                <span class="fe-total-count-label" id="fe-vs-total-label"></span>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRODUCT DETAILS PAGE ===== -->
+  <section id="product-details" class="section">
+    <div class="pd-wrap">
+      <div class="pd-crumb">
+        <div class="pd-crumb-left">
+          <button type="button" class="fe-btn fe-btn-ghost fe-btn-sm pd-back-btn" id="pd-back-btn" data-fe-i18n="pd_back">← Back to Results</button>
+          <ol class="pd-crumb-list" id="pd-breadcrumb"></ol>
+        </div>
+        <a href="#pd-similar" class="pd-jump-similar" id="pd-jump-similar" hidden data-fe-i18n="pd_see_similar">See similar products ↓</a>
+      </div>
+
+      <div id="pd-loading" class="fe-box pd-state-card" hidden>
+        <div class="fe-spinner" aria-hidden="true"></div>
+        <span data-fe-i18n="pd_loading">Loading product details...</span>
+      </div>
+      <div id="pd-error" class="fe-box pd-state-card fe-error" hidden></div>
+
+      <div id="pd-content" hidden>
+        <div class="pd-prod">
+          <!-- Left Sticky Editorial Gallery -->
+          <section class="pd-gal" aria-label="Product images">
+            <div class="pd-ths" id="pd-thumb-strip"></div>
+            <div class="pd-stage" id="pd-stage" tabindex="0">
+              <span class="pd-stage-tag" id="pd-stage-tag" hidden></span>
+              <button type="button" class="pd-arw l" id="pd-img-prev" aria-label="Previous image">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+              </button>
+              <button type="button" class="pd-arw r" id="pd-img-next" aria-label="Next image">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+              </button>
+              <div class="pd-chair">
+                <img id="pd-main-img" alt="" />
+              </div>
+              <span class="pd-img-counter" id="pd-img-counter"></span>
+            </div>
+          </section>
+
+          <!-- Right Editorial Product Information -->
+          <section class="pd-info">
+            <div>
+              <span class="pd-cat-tag" id="pd-cat-tag"></span>
+              <h1 class="pd-title" id="pd-title"></h1>
+              <p class="pd-sub" id="pd-variant-pill"></p>
+            </div>
+
+            <div class="pd-pricebox">
+              <div class="pd-price" id="pd-price"></div>
+              <div class="pd-ref" id="pd-price-usd"></div>
+            </div>
+
+            <div class="pd-buy">
+              <button type="button" class="pd-buy-btn pd-btn-pri" id="pd-add-planner" data-fe-i18n="add_prod">+ Add to Planner</button>
+              <a href="#" target="_blank" rel="noopener noreferrer" class="pd-buy-btn pd-btn-ghost" id="pd-ikea-link" data-fe-i18n="view_prod">View ↗</a>
+            </div>
+
+            <div class="pd-feat" id="pd-feat" hidden></div>
+
+            <div id="pd-details-content" class="pd-details-content"></div>
+          </section>
+        </div>
+
+        <!-- Real Similar Products Grid (5 per row + Show more) -->
+        <section class="pd-sim" id="pd-similar" hidden>
+          <h2 class="pd-sim-heading" data-fe-i18n="pd_sim_heading">Similar products</h2>
+          <div id="pd-sim-loading" class="pd-sim-loading" hidden data-fe-i18n="pd_sim_loading">Finding similar products...</div>
+          <div class="pd-sim-grid" id="pd-sim-grid"></div>
+          <div class="pd-sim-more" id="pd-sim-more-wrap" hidden>
+            <button type="button" class="fe-btn fe-btn-ghost pd-sim-more-btn" id="pd-sim-more" data-fe-i18n="btn_load_more">Load More</button>
+          </div>
+        </section>
       </div>
     </div>
   </section>
@@ -2426,7 +2612,7 @@
 
   <script src="js/api.js"></script>
   <script src="js/app.js"></script>
-  <script src="js/furniture_estimator.js"></script>
+  <script src="js/furniture_estimator.js?v=20261209"></script>
 </body>
 
 </html>

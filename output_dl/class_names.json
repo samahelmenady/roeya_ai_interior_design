@@ -1,0 +1,50 @@
+{
+  "class_ids": [
+    "sofas_armchairs",
+    "beds_mattresses",
+    "tables_chairs_outdoor",
+    "cabinets_storage",
+    "office_furniture",
+    "kids_furniture",
+    "lighting",
+    "rugs_textiles",
+    "home_decor"
+  ],
+  "backend_categories": {
+    "sofas_armchairs": [
+      "sofas_armchairs"
+    ],
+    "beds_mattresses": [
+      "beds_mattresses"
+    ],
+    "tables_chairs_outdoor": [
+      "tables_chairs",
+      "outdoor_furniture"
+    ],
+    "cabinets_storage": [
+      "storage_organization",
+      "kitchen_furniture",
+      "bathroom_furniture"
+    ],
+    "office_furniture": [
+      "office_furniture"
+    ],
+    "kids_furniture": [
+      "kids_furniture"
+    ],
+    "lighting": [
+      "lighting"
+    ],
+    "rugs_textiles": [
+      "rugs_textiles"
+    ],
+    "home_decor": [
+      "home_decor"
+    ]
+  },
+  "img_size": 160,
+  "input": "float32 RGB, NHWC, 0-255 (rescaling is inside the model)",
+  "chosen_model": "ensemble",
+  "test_accuracy": 0.7582249641418457,
+  "low_confidence_threshold": 0.5
+}

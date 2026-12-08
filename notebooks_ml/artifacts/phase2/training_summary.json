@@ -1,0 +1,71 @@
+{
+  "random_state": 42,
+  "n_folds": 5,
+  "n_threads": 2,
+  "target": "price_egp",
+  "models_evaluated": [
+    "AdaBoost",
+    "GradientBoosting",
+    "XGBoost",
+    "CatBoost"
+  ],
+  "top2_stacking_base_learners": [
+    "CatBoost",
+    "GradientBoosting"
+  ],
+  "stacking_meta_learner": "Ridge(alpha=1.0)",
+  "cv_results": [
+    {
+      "Model": "CatBoost",
+      "CV_R2_Mean": 0.8355828234396443,
+      "CV_R2_Std": 0.030531415353562394,
+      "CV_MAE_Mean": 4293.561362262782,
+      "CV_MAE_Std": 335.5902045848114,
+      "CV_RMSE_Mean": 8136.945354745272,
+      "CV_RMSE_Std": 735.6233042850134,
+      "OOF_R2": 0.8385467362283205,
+      "OOF_MAE": 4293.556439717778,
+      "OOF_RMSE": 8170.129724779661,
+      "Train_Time_s": 458.18
+    },
+    {
+      "Model": "GradientBoosting",
+      "CV_R2_Mean": 0.8084846760219403,
+      "CV_R2_Std": 0.02573758808169355,
+      "CV_MAE_Mean": 5103.419523596525,
+      "CV_MAE_Std": 343.8090021257321,
+      "CV_RMSE_Mean": 8825.680976024509,
+      "CV_RMSE_Std": 820.4649392575741,
+      "OOF_R2": 0.8099705833290303,
+      "OOF_MAE": 5103.4021027714425,
+      "OOF_RMSE": 8863.718511499303,
+      "Train_Time_s": 1215.65
+    },
+    {
+      "Model": "AdaBoost",
+      "CV_R2_Mean": 0.6560710829048801,
+      "CV_R2_Std": 0.036549349914327824,
+      "CV_MAE_Mean": 8379.179431777267,
+      "CV_MAE_Std": 362.5947137455061,
+      "CV_RMSE_Mean": 11818.114234513638,
+      "CV_RMSE_Std": 765.0448342403602,
+      "OOF_R2": 0.6607660619177751,
+      "OOF_MAE": 8379.161004388157,
+      "OOF_RMSE": 11842.821540569425,
+      "Train_Time_s": 459.19
+    },
+    {
+      "Model": "XGBoost",
+      "CV_R2_Mean": 0.6535251570359106,
+      "CV_R2_Std": 0.044441424924977456,
+      "CV_MAE_Mean": 5137.493341614352,
+      "CV_MAE_Std": 210.32136120614732,
+      "CV_RMSE_Mean": 11835.811166547903,
+      "CV_RMSE_Std": 580.9211186303438,
+      "OOF_R2": 0.6603516640447893,
+      "OOF_MAE": 5137.493420883943,
+      "OOF_RMSE": 11850.052748394646,
+      "Train_Time_s": 51.51
+    }
+  ]
+}

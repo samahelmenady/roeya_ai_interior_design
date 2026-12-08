@@ -1,0 +1,69 @@
+{
+  "random_state": 42,
+  "n_threads": 2,
+  "catboost_tuning_winner": "CatBoost_Opt2",
+  "improved_over_original_dev_cv": true,
+  "holdout_best_model": "CatBoost (Original)",
+  "holdout_results": [
+    {
+      "Model": "CatBoost (Original)",
+      "Category": "Phase 2 Boosting",
+      "Holdout_R2": 0.8156958016841521,
+      "Holdout_MAE": 5053.446543460749,
+      "Holdout_RMSE": 9860.911211553903,
+      "Delta_R2_vs_CatBoostOrig": 0.0,
+      "MAE_Drop_vs_CatBoostOrig_pct": 0.0,
+      "RMSE_Drop_vs_CatBoostOrig_pct": 0.0
+    },
+    {
+      "Model": "Stacking (CatBoost + GBR -> Ridge)",
+      "Category": "Phase 2 Stacking",
+      "Holdout_R2": 0.8144411058756011,
+      "Holdout_MAE": 5123.976331865527,
+      "Holdout_RMSE": 9894.419559010828,
+      "Delta_R2_vs_CatBoostOrig": -0.0013,
+      "MAE_Drop_vs_CatBoostOrig_pct": -1.4,
+      "RMSE_Drop_vs_CatBoostOrig_pct": -0.34
+    },
+    {
+      "Model": "CatBoost (Optimized: CatBoost_Opt2)",
+      "Category": "Phase 3 Optimized",
+      "Holdout_R2": 0.8091622188114472,
+      "Holdout_MAE": 5070.817220901295,
+      "Holdout_RMSE": 10034.173671542218,
+      "Delta_R2_vs_CatBoostOrig": -0.0065,
+      "MAE_Drop_vs_CatBoostOrig_pct": -0.34,
+      "RMSE_Drop_vs_CatBoostOrig_pct": -1.76
+    },
+    {
+      "Model": "GradientBoosting",
+      "Category": "Phase 2 Boosting",
+      "Holdout_R2": 0.7575158885180271,
+      "Holdout_MAE": 6312.819537558021,
+      "Holdout_RMSE": 11310.741523303564,
+      "Delta_R2_vs_CatBoostOrig": -0.0582,
+      "MAE_Drop_vs_CatBoostOrig_pct": -24.92,
+      "RMSE_Drop_vs_CatBoostOrig_pct": -14.7
+    },
+    {
+      "Model": "AdaBoost",
+      "Category": "Phase 2 Boosting",
+      "Holdout_R2": 0.6845594062918772,
+      "Holdout_MAE": 8829.525508822582,
+      "Holdout_RMSE": 12900.549960656454,
+      "Delta_R2_vs_CatBoostOrig": -0.1311,
+      "MAE_Drop_vs_CatBoostOrig_pct": -74.72,
+      "RMSE_Drop_vs_CatBoostOrig_pct": -30.83
+    },
+    {
+      "Model": "XGBoost",
+      "Category": "Phase 2 Boosting",
+      "Holdout_R2": 0.577644678960415,
+      "Holdout_MAE": 6325.004345906686,
+      "Holdout_RMSE": 14927.546038534447,
+      "Delta_R2_vs_CatBoostOrig": -0.2381,
+      "MAE_Drop_vs_CatBoostOrig_pct": -25.16,
+      "RMSE_Drop_vs_CatBoostOrig_pct": -51.38
+    }
+  ]
+}

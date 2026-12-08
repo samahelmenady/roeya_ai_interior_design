@@ -1129,33 +1129,60 @@ def translate_filters_payload(filters_data: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
+def _translate_specs_string(specs: str) -> str:
+    s = str(specs or "").strip()
+    if not s:
+        return ""
+    spec_parts = [p.strip() for p in s.split("·")]
+    tr_parts = []
+    for idx, p in enumerate(spec_parts):
+        if idx == 0:
+            tr_parts.append(translate_material(p))
+        elif p.endswith("-seat"):
+            num = p.replace("-seat", "").strip()
+            tr_parts.append(f"{num} مقاعد")
+        else:
+            tr_parts.append(translate_color_spec(p))
+    return " · ".join(tr_parts)
+
+
+def _translate_variant_item(item: dict[str, Any]) -> dict[str, Any]:
+    row = dict(item)
+    row["category_ar"] = translate_subcategory(item.get("category", ""))
+    row["furniture_type_ar"] = translate_furniture_type(item.get("furniture_type", ""))
+    row["material_ar"] = translate_material(item.get("material", ""))
+    row["secondary_material_ar"] = translate_material(item.get("secondary_material", "")) if item.get("secondary_material") not in (None, "", "None") else ""
+    row["color_ar"] = translate_color_spec(item.get("color", "")) if item.get("color") else ""
+    row["upholstery_ar"] = translate_upholstery(item.get("upholstery_material", "")) if item.get("upholstery_material") not in (None, "", "none") else ""
+    row["finish_ar"] = translate_finish_type(item.get("finish_type", "")) if item.get("finish_type") not in (None, "", "standard") else ""
+    row["bed_size_ar"] = translate_bed_size(item.get("bed_size", "")) if item.get("bed_size") not in (None, "", "none") else ""
+    row["firmness_ar"] = translate_firmness(item.get("mattress_firmness", "")) if item.get("mattress_firmness") not in (None, "", "none") else ""
+    row["configuration_ar"] = translate_configuration(item.get("configuration", "")) if item.get("configuration") not in (None, "", "standard") else ""
+    row["ui_category_ar"] = CATEGORY_AR.get(item.get("ui_category_id", ""), item.get("ui_category_name", ""))
+    row["specifications_ar"] = _translate_specs_string(item.get("specifications", ""))
+    return row
+
+
 def translate_recommendations_payload(rec_data: dict[str, Any]) -> dict[str, Any]:
     """Attach Arabic display fields (`category_ar`, `furniture_type_ar`, `material_ar`, `specifications_ar`)
     while preserving all original English fields."""
     out = dict(rec_data)
-    items = []
-    for item in rec_data.get("recommendations", []):
-        row = dict(item)
-        row["category_ar"] = translate_subcategory(item.get("category", ""))
-        row["furniture_type_ar"] = translate_furniture_type(item.get("furniture_type", ""))
-        row["material_ar"] = translate_material(item.get("material", ""))
-        specs = str(item.get("specifications", "")).strip()
-        if specs:
-            spec_parts = [p.strip() for p in specs.split("·")]
-            tr_parts = []
-            for idx, p in enumerate(spec_parts):
-                if idx == 0:
-                    tr_parts.append(translate_material(p))
-                elif p.endswith("-seat"):
-                    num = p.replace("-seat", "").strip()
-                    tr_parts.append(f"{num} مقاعد")
-                else:
-                    tr_parts.append(translate_color_spec(p))
-            row["specifications_ar"] = " · ".join(tr_parts)
-        else:
-            row["specifications_ar"] = ""
-        items.append(row)
-    out["recommendations"] = items
+    out["recommendations"] = [_translate_variant_item(item) for item in rec_data.get("recommendations", [])]
+    return out
+
+
+def translate_product_details_payload(detail_data: dict[str, Any]) -> dict[str, Any]:
+    """Attach Arabic display fields for product details, variants, and image gallery."""
+    out = dict(detail_data)
+    if detail_data.get("selected_variant"):
+        out["selected_variant"] = _translate_variant_item(detail_data["selected_variant"])
+    out["variants"] = [_translate_variant_item(v) for v in detail_data.get("variants", [])]
+    gallery = []
+    for img in detail_data.get("images", []):
+        g = dict(img)
+        g["color_ar"] = translate_color_spec(img.get("color", "")) if img.get("color") else ""
+        gallery.append(g)
+    out["images"] = gallery
     return out
 
 

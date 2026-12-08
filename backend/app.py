@@ -12,7 +12,7 @@ _ROOT_DIR = os.path.dirname(_BACKEND_DIR)
 if _ROOT_DIR not in sys.path:
     sys.path.insert(0, _ROOT_DIR)
 
-from flask import Flask
+from flask import Flask, request
 from flask_cors import CORS
 
 from backend.api.design_routes import design_bp
@@ -29,7 +29,16 @@ def create_app() -> Flask:
 
     static_folder = FRONTEND_DIR if os.path.exists(FRONTEND_DIR) else None
     application = Flask(__name__, static_folder=static_folder, static_url_path="")
+    application.config["SEND_FILE_MAX_AGE_DEFAULT"] = 0
     CORS(application)
+
+    @application.after_request
+    def _disable_asset_cache(response):
+        path = request.path.lower()
+        if path == "/" or path.endswith((".html", ".js", ".css")):
+            response.headers["Cache-Control"] = "no-store, must-revalidate"
+            response.headers["Pragma"] = "no-cache"
+        return response
 
     application.register_blueprint(health_bp)
     application.register_blueprint(design_bp)

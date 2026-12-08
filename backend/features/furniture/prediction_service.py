@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+import math
 import os
 from functools import lru_cache
 from typing import Any
@@ -10,13 +12,16 @@ import joblib
 import numpy as np
 import pandas as pd
 
-from backend.core.config import MODELS_DIR
+from backend.core.config import MODELS_DIR, ROOT_DIR
 from backend.features.furniture.catalog_service import (
     UI_CATEGORY_NAMES,
     get_catalog_subset,
 )
 
 MODEL_PATH = os.path.join(MODELS_DIR, "furniture_price_prediction_ui", "best_model.joblib")
+EXCHANGE_RATES_PATH = os.path.join(ROOT_DIR, "data", "processed", "exchange_rates.json")
+MAX_DIM_INCHES = 1000.0
+MAX_COUNT_VALUE = 100
 
 UI_TO_DEFAULT_TOP_CATEGORY = {
     "sofas_armchairs": "Sofas & armchairs",
@@ -75,7 +80,7 @@ def load_price_model():
 
 def _resolve_hierarchy(category_id: str, subcategory: str | None, furniture_type: str | None) -> tuple[str, str, int, str]:
     subset = get_catalog_subset(category_id, subcategory)
-    if furniture_type and not subset.empty:
+    if furniture_type and furniture_type != "Same" and not subset.empty:
         ft_sub = subset[subset["furniture_type"] == furniture_type]
         if not ft_sub.empty:
             subset = ft_sub
@@ -93,28 +98,66 @@ def _resolve_hierarchy(category_id: str, subcategory: str | None, furniture_type
     return top_cat, sub_cat, cat_depth, lvl5
 
 
+@lru_cache(maxsize=1)
+def get_exchange_rate_info() -> dict[str, Any]:
+    """Load USD -> EGP conversion metadata from data/processed/exchange_rates.json."""
+    if not os.path.exists(EXCHANGE_RATES_PATH):
+        raise FileNotFoundError(f"Exchange rates file not found: {EXCHANGE_RATES_PATH}")
+    with open(EXCHANGE_RATES_PATH, "r", encoding="utf-8") as fh:
+        data = json.load(fh)
+    rate = float((data.get("rates_to_egp") or {})["USD"])
+    if not math.isfinite(rate) or rate <= 0:
+        raise ValueError(f"Invalid USD exchange rate in {EXCHANGE_RATES_PATH}: {rate}")
+    return {
+        "rate": rate,
+        "date": str(data.get("date") or ""),
+        "source": str(data.get("source") or ""),
+    }
+
+
 def _parse_pos_int(val: Any, default: int = 0) -> int:
     if val is None or val == "":
         return default
-    ival = int(val)
+    if isinstance(val, bool):
+        raise ValueError("Count fields cannot be boolean.")
+    if isinstance(val, float) and (not math.isfinite(val) or not val.is_integer()):
+        raise ValueError("Count fields must be whole integers.")
+    if isinstance(val, str) and "." in val.strip():
+        try:
+            f = float(val)
+            if not math.isfinite(f) or not f.is_integer():
+                raise ValueError("Count fields must be whole integers.")
+            ival = int(f)
+        except ValueError as exc:
+            raise ValueError("Count fields must be whole integers.") from exc
+    else:
+        ival = int(val)
     if ival < 0:
         raise ValueError("Count fields cannot be negative.")
+    if ival > MAX_COUNT_VALUE:
+        raise ValueError(f"Count fields cannot exceed {MAX_COUNT_VALUE}.")
     return ival
 
 
 def _parse_dim(val: Any, name: str) -> float | None:
     if val is None or val == "":
         return None
+    if isinstance(val, bool):
+        raise ValueError(f"Dimension '{name}' cannot be boolean.")
     fval = float(val)
-    if fval <= 0:
-        raise ValueError(f"Dimension '{name}' must be positive.")
+    if not math.isfinite(fval) or fval <= 0:
+        raise ValueError(f"Dimension '{name}' must be a positive finite number.")
+    if fval > MAX_DIM_INCHES:
+        raise ValueError(f"Dimension '{name}' cannot exceed {int(MAX_DIM_INCHES)} inches.")
     return fval
 
 
 def build_ui_features(payload: dict[str, Any]) -> pd.DataFrame:
     """Convert simple UI selections into the 28 columns expected by CatBoost_d8_i900."""
+    if not isinstance(payload, dict):
+        raise ValueError("Request payload must be a JSON object.")
     category_id = payload.get("category")
-    if not category_id or category_id not in UI_CATEGORY_NAMES:
+    if not isinstance(category_id, str) or category_id not in UI_CATEGORY_NAMES:
         raise ValueError(f"Invalid or missing 'category': {category_id}")
 
     subcategory = (payload.get("subcategory") or "").strip() or None
@@ -191,12 +234,17 @@ def build_ui_features(payload: dict[str, Any]) -> pd.DataFrame:
 def predict_furniture_price(payload: dict[str, Any]) -> dict[str, Any]:
     """Predict furniture price in EGP from UI selections, preventing negative prices."""
     model = load_price_model()
+    fx = get_exchange_rate_info()
     features_df = build_ui_features(payload)
     raw_pred = float(model.predict(features_df)[0])
     predicted_egp = round(max(0.0, raw_pred), 2)
+    rate = fx["rate"]
 
     return {
         "predicted_price_egp": predicted_egp,
         "currency": "EGP",
-        "price_note": "Estimated from IKEA US 2025 catalog prices converted to EGP (1 USD = 54.50 EGP).",
+        "exchange_rate_usd_to_egp": rate,
+        "exchange_rate_date": fx["date"],
+        "exchange_rate_source": fx["source"],
+        "price_note": f"Estimated from IKEA US 2025 catalog prices converted to EGP (1 USD = {rate:.2f} EGP).",
     }

@@ -2,30 +2,25 @@
 
 from __future__ import annotations
 
+import math
 import os
 from typing import Any
 
 import pandas as pd
 
-from backend.core.config import DATA_IKEA_DIR
 from backend.features.furniture.catalog_service import (
+    IMAGES_ROOT,
     UI_CATEGORY_NAMES,
     get_catalog_subset,
+    resolve_image_url,
 )
-from backend.features.furniture.prediction_service import predict_furniture_price
+from backend.features.furniture.prediction_service import (
+    _parse_dim,
+    _parse_pos_int,
+    predict_furniture_price,
+)
 
-IMAGES_ROOT = os.path.join(DATA_IKEA_DIR, "images")
-
-
-def _resolve_image_url(primary_image: str) -> str:
-    """Return local Flask-served image path if file exists, else empty string."""
-    rel = str(primary_image or "").lstrip("/")
-    if not rel:
-        return ""
-    full_path = os.path.join(IMAGES_ROOT, rel)
-    if os.path.exists(full_path):
-        return f"/furniture/images/{rel}"
-    return ""
+_resolve_image_url = resolve_image_url
 
 
 def _compute_spec_score(df: pd.DataFrame, payload: dict[str, Any]) -> pd.Series:
@@ -77,9 +72,10 @@ def _compute_spec_score(df: pd.DataFrame, payload: dict[str, Any]) -> pd.Series:
         score += df["configuration"].str.contains(cfg, regex=False, na=False).astype(float) * 2.5
 
     for count_key in ("n_seats", "n_doors", "n_drawers", "n_shelves"):
-        val = payload.get(count_key)
-        if val not in (None, "", 0, "0"):
-            score += (df[count_key] == int(val)).astype(float) * 2.0
+        raw_val = payload.get(count_key)
+        if raw_val not in (None, "", 0, "0"):
+            ival = _parse_pos_int(raw_val, 0)
+            score += (df[count_key] == ival).astype(float) * 2.0
 
     if payload.get("has_storage"):
         score += (df["has_storage"] == 1).astype(float) * 1.5
@@ -88,11 +84,11 @@ def _compute_spec_score(df: pd.DataFrame, payload: dict[str, Any]) -> pd.Series:
     if rng and rng != "UNKNOWN":
         score += (df["product_range"].str.upper() == rng).astype(float) * 2.0
 
-    dims = [
-        float(payload[k])
-        for k in ("width", "depth", "height")
-        if payload.get(k) not in (None, "")
-    ]
+    dims = []
+    for k in ("width", "depth", "height"):
+        d = _parse_dim(payload.get(k), k)
+        if d is not None:
+            dims.append(d)
     if dims:
         target_max = max(dims)
         rel_diff = (df["dim_max"] - target_max).abs() / max(target_max, 1.0)
@@ -108,8 +104,10 @@ def recommend_furniture(
     sort_by: str = "match",
 ) -> dict[str, Any]:
     """Return paginated furniture recommendations prioritizing spec match then price closeness."""
+    if not isinstance(payload, dict):
+        raise ValueError("Request payload must be a JSON object.")
     category_id = payload.get("category")
-    if not category_id or category_id not in UI_CATEGORY_NAMES:
+    if not isinstance(category_id, str) or category_id not in UI_CATEGORY_NAMES:
         raise ValueError(f"Invalid or missing 'category': {category_id}")
 
     limit = max(1, min(int(limit), 100))
@@ -118,11 +116,21 @@ def recommend_furniture(
     subcategory = (payload.get("subcategory") or "").strip() or None
     furniture_type = (payload.get("furniture_type") or "").strip() or None
 
+    # Validate dimensions and count fields up front even if predicted_price_egp was supplied
+    for dim_key in ("width", "depth", "height"):
+        _parse_dim(payload.get(dim_key), dim_key)
+    for count_key in ("n_seats", "n_pieces", "n_doors", "n_drawers", "n_shelves"):
+        _parse_pos_int(payload.get(count_key), 0)
+
     pred_price = payload.get("predicted_price_egp")
     if pred_price is None or pred_price == "":
         pred_price = predict_furniture_price(payload)["predicted_price_egp"]
     else:
-        pred_price = max(0.0, float(pred_price))
+        if isinstance(pred_price, bool):
+            raise ValueError("Field 'predicted_price_egp' cannot be boolean.")
+        pred_price = float(pred_price)
+        if not math.isfinite(pred_price) or pred_price < 0:
+            raise ValueError("Field 'predicted_price_egp' must be a non-negative finite number.")
 
     cat_df = get_catalog_subset(category_id, None).copy()
     if cat_df.empty:
@@ -199,7 +207,7 @@ def recommend_furniture(
         candidates
         .sort_values(by=sort_cols, ascending=sort_asc)
         .drop_duplicates(subset=["product_id"])
-        .drop_duplicates(subset=["clean_title"])
+        .drop_duplicates(subset=["product_group_id"], keep="first")
     )
     total_matches = int(len(ranked_all))
     ranked = ranked_all.iloc[offset : offset + limit]
@@ -219,6 +227,9 @@ def recommend_furniture(
 
         recommendations.append({
             "product_id": str(row["product_id"]),
+            "product_group_id": str(row["product_group_id"]),
+            "product_base_name": str(row["product_base_name"]),
+            "variant_label": str(row["variant_label"]),
             "name": str(row["clean_title"]),
             "category": str(row["sub_category"]),
             "furniture_type": str(row["furniture_type"]),
