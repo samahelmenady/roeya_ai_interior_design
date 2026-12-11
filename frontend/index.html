@@ -10,7 +10,10 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261209" />
+  <link rel="stylesheet" href="css/base.css?v=20261211" />
+  <link rel="stylesheet" href="css/sections.css?v=20261211" />
+  <link rel="stylesheet" href="css/compact_forms.css?v=20261211" />
+  <link rel="stylesheet" href="css/furniture_estimator.css?v=20261211" />
 </head>
 
 <body>
@@ -368,28 +371,7 @@
           </div>
         </div>
 
-        <!-- Slot 2: Style Reference -->
-        <div class="upload-slot" id="slot-style">
-          <input type="file" id="input-style-ref" accept="image/jpeg,image/png,image/webp" class="upload-input-hidden" onchange="handleUpload('style', this)">
-          <div class="upload-slot-empty" id="empty-style" style="background-image: url('assets/upload_images/style_reference.png')" onclick="document.getElementById('input-style-ref').click()">
-            <div class="upload-slot-label" data-i18n="upload_style_label">Style Reference</div>
-            <div class="upload-slot-desc" data-i18n="upload_style_desc">Upload an image showing a design style you like. ROEYA will use it to match your visual preference.</div>
-            <div class="upload-slot-hint" data-i18n="upload_hint_10mb">JPG · PNG · WEBP · Max 10 MB</div>
-            <button type="button" class="btn-upload-trigger" data-i18n="btn_choose_image">Choose Image</button>
-          </div>
-          <div class="upload-slot-preview" id="preview-style" style="display:none">
-            <img id="preview-style-img" src="" alt="Style reference preview">
-            <div class="upload-preview-overlay">
-              <span class="upload-preview-label" data-i18n="upload_style_label">Style Reference</span>
-              <div class="upload-preview-actions">
-                <button type="button" class="btn-upload-replace" onclick="document.getElementById('input-style-ref').click()" data-i18n="btn_replace">Replace</button>
-                <button type="button" class="btn-upload-remove" onclick="removeUpload('style')" data-i18n="btn_remove">Remove</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Slot 3: Brand Logo (shown only for non-residential types) -->
+        <!-- Slot 2: Brand Logo (shown only for non-residential types) -->
         <div class="upload-slot" id="slot-logo" style="display: none;">
           <input type="file" id="input-logo" accept="image/jpeg,image/png,image/webp,image/svg+xml" class="upload-input-hidden" onchange="handleUpload('logo', this)">
           <div class="upload-slot-empty" id="empty-logo" style="background-image: url('assets/upload_images/brand_logo.png')" onclick="document.getElementById('input-logo').click()">
@@ -767,8 +749,6 @@
           <input type="text" class="rc-color-desc-input" id="res-color-desc-input"
             data-i18n-placeholder="rc_color_desc_ph" placeholder="Describe your own colors..." maxlength="200"
             oninput="resOnColorDescInput(this.value)" />
-          <button type="button" class="rc-pill rc-pill--ref" id="res-use-ref-colors-btn" style="display:none;"
-            onclick="resSelectPalette('reference')" data-i18n="rc_use_ref_colors">Use reference image colors</button>
           <input type="hidden" name="prefColors" id="res-pref-colors-hidden" value="" />
 
           <!-- Mood -->
@@ -1170,8 +1150,6 @@
           <div class="rc-palette-actions">
             <button type="button" class="rc-pill rc-pill--suggest" onclick="comSelectPalette('suggest')"
               data-i18n="rc_suggest_colors">✦ Suggest for me</button>
-            <button type="button" class="rc-pill rc-pill--ref" id="com-use-ref-colors-btn" style="display:none;"
-              onclick="comSelectPalette('reference')" data-i18n="rc_use_ref_colors">Use reference image colors</button>
             <button type="button" class="rc-pill rc-pill--ref" id="com-use-logo-colors-btn" style="display:none;"
               onclick="comSelectPalette('logo')" data-i18n="com_use_logo_colors">Use brand logo colors</button>
           </div>
@@ -1562,8 +1540,6 @@
             data-i18n-placeholder="adm_color_desc_ph"
             placeholder="Describe corporate colors or any preferences..."
             maxlength="200" oninput="admOnColorDescInput(this.value)" />
-          <button type="button" class="rc-pill rc-pill--ref" id="adm-use-ref-colors-btn" style="display:none;"
-            onclick="admSelectPalette('reference')" data-i18n="rc_use_ref_colors">Use reference image colors</button>
           <button type="button" class="rc-pill rc-pill--ref" id="adm-use-logo-colors-btn" style="display:none;"
             onclick="admSelectPalette('logo')" data-i18n="adm_use_logo_colors">Use company logo colors</button>
           <input type="hidden" name="prefColors" id="adm-pref-colors-hidden" value="" />
@@ -1944,8 +1920,6 @@
             data-i18n-placeholder="hos_color_desc_ph"
             placeholder="Describe the atmosphere colors you envision..."
             maxlength="200" oninput="hosOnColorDescInput(this.value)" />
-          <button type="button" class="rc-pill rc-pill--ref" id="hos-use-ref-colors-btn" style="display:none;"
-            onclick="hosSelectPalette('reference')" data-i18n="rc_use_ref_colors">Use reference image colors</button>
           <button type="button" class="rc-pill rc-pill--ref" id="hos-use-logo-colors-btn" style="display:none;"
             onclick="hosSelectPalette('logo')" data-i18n="hos_use_logo_colors">Use brand logo colors</button>
           <input type="hidden" name="prefColors" id="hos-pref-colors-hidden" value="" />
@@ -2611,8 +2585,17 @@
   <div class="toast" id="toast"></div>
 
   <script src="js/api.js"></script>
-  <script src="js/app.js"></script>
-  <script src="js/furniture_estimator.js?v=20261209"></script>
+  <script src="js/i18n.js?v=20261211"></script>
+  <script src="js/navigation_upload.js?v=20261211"></script>
+  <script src="js/results_view.js?v=20261211"></script>
+  <script src="js/design_request.js?v=20261211"></script>
+  <script src="js/forms_residential.js?v=20261211"></script>
+  <script src="js/forms_commercial.js?v=20261211"></script>
+  <script src="js/forms_administrative.js?v=20261211"></script>
+  <script src="js/forms_hospitality.js?v=20261211"></script>
+  <script src="js/app.js?v=20261211"></script>
+  <script src="js/furniture/i18n.js?v=20261211"></script>
+  <script src="js/furniture_estimator.js?v=20261211"></script>
 </body>
 
 </html>

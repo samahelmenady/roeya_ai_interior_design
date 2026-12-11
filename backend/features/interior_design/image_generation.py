@@ -19,7 +19,8 @@ from backend.core.exceptions import (
     CfTransientError,
 )
 from backend.features.interior_design.prompt_builder import ARABIC_DESIGN_TRANSLATIONS
-from backend.providers import cloudflare_provider
+from backend.providers import openrouter_provider
+from backend.providers.openrouter_provider import OpenRouterError
 
 logger = logging.getLogger(__name__)
 
@@ -259,97 +260,51 @@ def _pollinations_generate(concept: dict, user_data: dict) -> dict:
 
 
 def generate_design_image(concept: dict, user_data: dict) -> dict:
-    """Generate a design image via Cloudflare Workers AI (sole automatic provider)."""
+    """Generate a design image via OpenRouter (bytedance-seed/seedream-5-0-flash)."""
     image_url_prompt = build_pollinations_safe_prompt(concept, user_data)
 
-    if not cloudflare_provider.is_configured():
+    if not openrouter_provider.is_configured():
         logger.error(
-            "Cloudflare Workers AI is not configured.  "
-            "Set CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN in backend/.env."
+            "OpenRouter is not configured. Set OPENROUTER_API_KEY in .env."
         )
         return {
             "image_generation_status": "failed",
-            "image_provider": "cloudflare_flux2_klein",
+            "image_provider": "openrouter",
             "image_base64": None,
             "image_mime_type": None,
             "image_url": None,
             "image_url_prompt": image_url_prompt,
             "image_generation_error": (
-                "Image generation is not configured.  "
-                "Add CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN to backend/.env.  "
-                "See backend/.env.example for setup instructions."
+                "OpenRouter image generation is not configured. "
+                "Add OPENROUTER_API_KEY to .env."
             ),
-            "error_type": "CF_NOT_CONFIGURED",
+            "error_type": "OPENROUTER_NOT_CONFIGURED",
         }
-
-    uploads = user_data.get("uploads") if isinstance(user_data.get("uploads"), dict) else {}
-    has_uploads = bool(
-        uploads.get("spacePhoto") or uploads.get("space_photo")
-        or uploads.get("styleReference") or uploads.get("style_reference")
-        or uploads.get("brandLogo") or uploads.get("brand_logo")
-    )
 
     try:
-        logger.info("Routing image generation to Cloudflare Workers AI.")
-        return cloudflare_provider.generate_image(concept, user_data)
-
-    except CfAuthError as exc:
-        logger.error("Cloudflare auth error — check credentials: %s", exc)
+        logger.info("Routing image generation to OpenRouter.")
+        return openrouter_provider.generate_image(concept, user_data)
+    except OpenRouterError as exc:
+        logger.warning("OpenRouter image generation failed (%s): %s", exc.error_type, exc)
         return {
             "image_generation_status": "failed",
-            "image_provider": "cloudflare_flux2_klein",
+            "image_provider": "openrouter",
             "image_base64": None,
             "image_mime_type": None,
             "image_url": None,
             "image_url_prompt": image_url_prompt,
             "image_generation_error": str(exc),
-            "error_type": "CF_AUTH_ERROR",
+            "error_type": exc.error_type,
         }
-
-    except CfQuotaError as exc:
-        logger.warning("Cloudflare daily Neurons quota exhausted: %s", exc)
+    except Exception as exc:
+        logger.warning("Unexpected OpenRouter image generation error: %s", exc)
         return {
             "image_generation_status": "failed",
-            "image_provider": "cloudflare_flux2_klein",
+            "image_provider": "openrouter",
             "image_base64": None,
             "image_mime_type": None,
             "image_url": None,
             "image_url_prompt": image_url_prompt,
-            "image_generation_error": str(exc),
-            "error_type": "CF_QUOTA_ERROR",
-        }
-
-    except CfInvalidRequestError as exc:
-        logger.error("Cloudflare rejected the request: %s", exc)
-        return {
-            "image_generation_status": "failed",
-            "image_provider": "cloudflare_flux2_klein",
-            "image_base64": None,
-            "image_mime_type": None,
-            "image_url": None,
-            "image_url_prompt": image_url_prompt,
-            "image_generation_error": str(exc),
-            "error_type": "CF_INVALID_REQUEST",
-        }
-
-    except (CfTransientError, CfInvalidResponseError, Exception) as exc:
-        error_type = getattr(exc, "error_type", "CF_TRANSIENT")
-        if has_uploads:
-            msg = (
-                f"Cloudflare generation failed.  "
-                f"Uploaded images were NOT discarded — no text-only fallback was attempted.  "
-                f"Error: {exc}"
-            )
-        else:
-            msg = f"Cloudflare generation failed: {exc}"
-        logger.warning("Cloudflare error (flow=uploads=%s): %s", has_uploads, exc)
-        return {
-            "image_generation_status": "failed",
-            "image_provider": "cloudflare_flux2_klein",
-            "image_base64": None,
-            "image_mime_type": None,
-            "image_url": None,
-            "image_url_prompt": image_url_prompt,
-            "image_generation_error": msg,
-            "error_type": error_type,
+            "image_generation_error": "Image generation failed due to an unexpected error.",
+            "error_type": "OPENROUTER_TRANSIENT",
         }

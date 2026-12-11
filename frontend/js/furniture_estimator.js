@@ -2,352 +2,7 @@
    ROEYA — Furniture Price Estimator & Recommendations
    =================================================== */
 (() => {
-  const ICONS = {
-    sofas_armchairs: '<path d="M4 11V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M2 11h20v5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-5z"/><path d="M6 18v2m12-2v2"/>',
-    beds_mattresses: '<path d="M2 18v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M2 14h20"/><path d="M6 10V7h4v3m4 0V7h4v3"/>',
-    tables_chairs: '<path d="M4 9h16M6 9v10M18 9v10M9 13h6"/>',
-    storage_organization: '<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M4 9h16M4 15h16M12 3v18"/>',
-    office_furniture: '<path d="M3 10h18M5 10v9M19 10v9M9 6h6v4H9z"/>',
-    kitchen_furniture: '<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 11h18M9 11v9M15 11v9"/>',
-    bathroom_furniture: '<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M5 12h14M10 7h4"/>',
-    outdoor_furniture: '<path d="M12 3L3 10h18L12 3z"/><path d="M12 10v11M7 21h10"/>',
-    kids_furniture: '<circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/>',
-    lighting: '<path d="M9 18h6M10 21h4M8 14a5 5 0 1 1 8 0c-1 1-1.5 2-1.5 4h-5c0-2-.5-3-1.5-4z"/>',
-    rugs_textiles: '<rect x="4" y="6" width="16" height="12" rx="1"/><path d="M8 6v12M16 6v12M2 9h2m16 0h2M2 15h2m16 0h2"/>',
-    home_decor: '<path d="M9 3h6l1 4-2 3v9a2 2 0 0 1-2 2h0a2 2 0 0 1-2-2v-9L8 7l1-4z"/>',
-  };
-
-  const CAT_AR = {
-    sofas_armchairs: "الكنب والكراسي",
-    beds_mattresses: "الأسرّة والمراتب",
-    tables_chairs: "الطاولات والكراسي",
-    storage_organization: "وحدات التخزين والتنظيم",
-    office_furniture: "أثاث المكاتب",
-    kitchen_furniture: "أثاث المطابخ",
-    bathroom_furniture: "أثاث الحمامات",
-    outdoor_furniture: "الأثاث الخارجي",
-    kids_furniture: "أثاث الأطفال",
-    lighting: "الإضاءة",
-    rugs_textiles: "السجاد والمفروشات",
-    home_decor: "ديكور المنزل",
-  };
-
-  const I18N = {
-    en: {
-      tag: "✦ Machine Learning Price Estimate",
-      tag_vs: "✦ Deep Learning Visual Search",
-      title: "Furniture Price Estimator",
-      sub: "Pick a category, refine the specifications, and get an estimated price in Egyptian pounds alongside real IKEA catalog matches.",
-      tab_specs: "Specifications",
-      choose_cat: "Choose a category",
-      selected_prefix: "Selected",
-      btn_retry: "Retry",
-      loading_filters: "Loading specifications...",
-      est_loading_msg: "Calculating ML price prediction and finding real catalog matches...",
-      est_banner_title: "Machine Learning Price Prediction",
-      more_options: "▸ More Options (Optional)",
-      btn_est: "Estimate Price",
-      btn_estimating: "Estimating...",
-      price_note: "Estimated from IKEA US 2025 catalog prices converted to EGP (1 USD = 54.50 EGP). Machine Learning model estimate, not a guaranteed retail price.",
-      rec_heading: "Suggested Real Products (Actual Catalog Prices)",
-      err_dims_range: "Dimensions must be positive numbers up to 1,000 inches.",
-      lbl_search: "Search Types (Arabic / English)",
-      ph_search: "Search subcategory or furniture type...",
-      lbl_sub: "Subcategory",
-      lbl_ftype: "Furniture Type",
-      lbl_range: "Product Series (Optional)",
-      lbl_mat: "Material",
-      lbl_uph: "Upholstery",
-      lbl_col: "Color",
-      lbl_cfg: "Configuration",
-      lbl_bed: "Bed Size",
-      lbl_firm: "Mattress Firmness",
-      lbl_seats: "Number of Seats",
-      lbl_drawers: "Drawers",
-      lbl_storage: "Storage",
-      lbl_dims: "Dimensions (W × D × H in inches, Optional)",
-      dim_w: "W",
-      dim_d: "D",
-      dim_h: "H",
-      lbl_qty: "Quantity",
-      more_options: "More Options (Optional)",
-      btn_est: "Estimate Price",
-      btn_estimating: "Estimating...",
-      est_label: "Estimated Price (ML Model — IKEA US Catalog converted to EGP, not guaranteed retail price)",
-      price_note: "Estimated from IKEA US 2025 catalog prices converted to EGP (1 USD = 54.50 EGP).",
-      btn_add_est: "+ Add Estimated Item to Planner",
-      rec_heading: "Suggested Real Products (Actual Catalog Prices)",
-      planner_title: "Furniture Planner",
-      planner_empty: "No items added yet.",
-      tot_est: "Estimated Items Total",
-      tot_act: "Selected Catalog Products Total",
-      btn_reset: "Reset",
-      items_word: "items",
-      specs_suffix: "Specifications",
-      specs_default_title: "Specifications",
-      spec_toggle_hide: "Hide Specifications",
-      spec_toggle_show: "Show Specifications",
-      predict_bar_title: "Price Prediction",
-      predict_bar_sub: "Choose a category & refine specs on the side, then click to predict the price.",
-      ph_sub: "All Subcategories",
-      ph_ftype: "Any Furniture Type",
-      ph_range: "Any Series",
-      ph_mat: "Any Material",
-      ph_uph: "Any Upholstery",
-      ph_col: "Any Color",
-      ph_cfg: "Standard",
-      ph_bed: "Any Bed Size",
-      ph_firm: "Any Firmness",
-      ph_seats: "Any Seats",
-      ph_drawers: "Any Drawers",
-      ph_any: "Any",
-      with_storage: "With Storage",
-      rec_exact: "Matching products from IKEA US 2025 catalog:",
-      rec_fallback: "No exact match for all filters — showing closest alternatives in this category:",
-      rec_empty: "No catalog recommendations found.",
-      btn_load_more: "Load More",
-      btn_view_all: "View All Results",
-      back_to_est: "← Back to Estimator",
-      lbl_sort: "Sort by",
-      sort_match: "Best Match",
-      sort_price_asc: "Price: Low to High",
-      sort_price_desc: "Price: High to Low",
-      sort_closest: "Closest to Estimate",
-      clear_all: "Clear All",
-      results_word: "Results",
-      add_prod: "+ Add to Planner",
-      view_card: "View",
-      view_prod: "View ↗",
-      badge_actual: "Catalog Product",
-      badge_est: "ML Estimate",
-      each: "each",
-      remove: "Remove",
-      egp: "EGP",
-      loading_cats: "Loading categories...",
-      err_cats: "Could not load furniture categories. Make sure the backend is running.",
-      err_filters: "Failed to load category filters.",
-      err_predict: "Could not estimate price. Please check your inputs.",
-      err_recommend: "Could not load product recommendations.",
-      pd_back: "← Back to Results",
-      pd_loading: "Loading product details...",
-      pd_err: "Could not load product details.",
-      pd_tab_images: "Images",
-      pd_tab_details: "Details",
-      pd_images_hint: "Browse all product images, colors, and variants:",
-      pd_desc: "Description",
-      pd_specs: "Specifications & Properties",
-      pd_materials: "Materials",
-      pd_good_to_know: "Good to Know",
-      pd_care: "Care Instructions",
-      pd_id: "Product ID",
-      pd_series: "Series",
-      pd_category: "Category",
-      pd_variant: "Selected Variant / Color",
-      pd_material: "Primary Material",
-      pd_sec_material: "Secondary Material",
-      pd_upholstery: "Upholstery",
-      pd_finish: "Finish",
-      pd_dims: "Dimensions",
-      pd_bed_size: "Bed Size",
-      pd_firmness: "Mattress Firmness",
-      pd_config: "Configuration",
-      pd_seats: "Seats",
-      pd_doors: "Doors",
-      pd_drawers: "Drawers",
-      pd_shelves: "Shelves",
-      pd_pieces: "Pieces",
-      pd_usd_ref: "IKEA US Reference Price",
-      pd_see_similar: "See similar products ↓",
-      pd_sim_heading: "Similar products",
-      pd_sim_loading: "Finding similar products...",
-      pd_added: "Added ✓",
-      pd_added_toast: "Added to your Furniture Planner",
-      pd_estimator_crumb: "Price Estimator",
-      pd_spec_title: "Specifications",
-      pd_feat_cat: "Category",
-      pd_feat_mat: "Material",
-      pd_feat_var: "Variant & Finish",
-      vs_btn_open: "Search by Image",
-      vs_title: "Visual Search (AI Image Recognition)",
-      vs_sub: "Upload a furniture photo — our Deep Learning model classifies its category and finds visually similar IKEA products.",
-      vs_step1_t: "Upload a photo",
-      vs_step1_d: "Choose a furniture picture from your device.",
-      vs_step2_t: "Category classification",
-      vs_step2_d: "The Deep Learning model identifies the category.",
-      vs_step3_t: "Similar products",
-      vs_step3_d: "Visually similar IKEA products appear below.",
-      vs_drop_label: "Click or drag & drop a furniture photo here",
-      vs_drop_hint: "JPG, PNG, or WebP (max 10 MB)",
-      vs_change_hint: "Click to upload a different photo",
-      vs_run_btn: "Analyze & Find Similar",
-      vs_searching: "Analyzing image...",
-      vs_loading_msg: "Classifying furniture image and searching visual catalog embeddings...",
-      vs_clear_btn: "Clear Search",
-      vs_detected_kicker: "Deep Learning classification",
-      vs_detected_lbl: "Detected Category:",
-      vs_similar_heading: "Similar IKEA products",
-      vs_similar_sub: "Visually similar catalog products matched to your photo:",
-      vs_low_conf: "Low confidence — showing closest matches across top predicted categories",
-      vs_empty: "No visually similar products found for this photo.",
-      vs_err_type: "Please upload a valid JPG, PNG, or WebP image.",
-      vs_err_size: "Image file is too large. Maximum allowed size is 10 MB.",
-      vs_err: "Could not search by image. Please try another photo.",
-    },
-    ar: {
-      tag: "✦ تقدير بالذكاء الاصطناعي",
-      tag_vs: "✦ البحث البصري بالذكاء الاصطناعي",
-      title: "مقدّر أسعار الأثاث والترشيحات",
-      sub: "اختر التصنيف وحدد المواصفات المتاحة للحصول على السعر التقديري بالجنيه المصري مع أقرب منتجات إيكيا الحقيقية.",
-      tab_specs: "المواصفات",
-      choose_cat: "اختر تصنيف الأثاث",
-      selected_prefix: "المختار",
-      btn_retry: "إعادة المحاولة",
-      loading_filters: "جارٍ تحميل المواصفات...",
-      est_loading_msg: "جارٍ حساب السعر التقديري والبحث عن أقرب منتجات الكتالوج...",
-      est_banner_title: "السعر التقديري بالذكاء الاصطناعي",
-      err_dims_range: "يجب أن تكون الأبعاد أرقاماً موجبة بحد أقصى 1000 بوصة.",
-      lbl_search: "ابحث في التصنيفات (عربي / إنجليزي)",
-      ph_search: "ابحث عن التصنيف الفرعي أو نوع القطعة...",
-      lbl_sub: "التصنيف الفرعي",
-      lbl_ftype: "نوع القطعة",
-      lbl_range: "السلسلة / الموديل (اختياري)",
-      lbl_mat: "الخامة الأساسية",
-      lbl_uph: "التنجيد",
-      lbl_col: "اللون",
-      lbl_cfg: "التكوين / الشكل",
-      lbl_bed: "مقاس السرير",
-      lbl_firm: "صلابة المرتبة",
-      lbl_seats: "عدد المقاعد",
-      lbl_drawers: "عدد الأدراج",
-      lbl_storage: "مساحة تخزين",
-      lbl_dims: "الأبعاد (عرض × عمق × ارتفاع بالبوصة - اختياري)",
-      dim_w: "عرض",
-      dim_d: "عمق",
-      dim_h: "ارتفاع",
-      lbl_qty: "الكمية",
-      more_options: "▸ خيارات إضافية (اختياري)",
-      btn_est: "احسب السعر التقديري",
-      btn_estimating: "جارٍ الحساب...",
-      est_label: "السعر التقديري (نموذج ML — مبني على كتالوج إيكيا الأمريكي محولًا للجنيه المصري وليس سعر بيع مؤكد)",
-      price_note: "تقدير مبني على أسعار كتالوج إيكيا الأمريكي 2025 محولة للجنيه المصري (1 دولار = 54.50 ج.م). تقدير بالذكاء الاصطناعي وليس سعر بيع مؤكد.",
-      rec_heading: "منتجات حقيقية مقترحة (الأسعار الفعلية)",
-      planner_title: "مخطط قطع الأثاث",
-      planner_empty: "لم يتم إضافة أي قطع بعد.",
-      tot_est: "إجمالي القطع التقديرية",
-      tot_act: "إجمالي المنتجات المختارة فعليًا",
-      btn_reset: "إعادة تعيين",
-      items_word: "منتج",
-      specs_suffix: "المواصفات",
-      specs_default_title: "المواصفات",
-      spec_toggle_hide: "إخفاء المواصفات",
-      spec_toggle_show: "إظهار المواصفات",
-      predict_bar_title: "توقع الأسعار",
-      predict_bar_sub: "اختار الفئة وحدد المواصفات من القائمة الجانبية، وبعدين اضغط الزر لعرض السعر المتوقع والمنتجات تحته.",
-      ph_sub: "كل التصنيفات الفرعية",
-      ph_ftype: "كل أنواع القطع",
-      ph_range: "أي سلسلة / موديل",
-      ph_mat: "أي خامة",
-      ph_uph: "أي تنجيد",
-      ph_col: "أي لون",
-      ph_cfg: "قياسي",
-      ph_bed: "أي مقاس سرير",
-      ph_firm: "أي صلابة",
-      ph_seats: "أي عدد مقاعد",
-      ph_drawers: "أي عدد أدراج",
-      ph_any: "الكل",
-      with_storage: "يتضمن مساحة تخزين",
-      rec_exact: "منتجات مطابقة من كتالوج إيكيا US 2025:",
-      rec_fallback: "لا يوجد تطابق كامل لكل الفلاتر — عرض أقرب البدائل المتاحة:",
-      rec_empty: "لا توجد ترشيحات مطابقة في الكتالوج.",
-      btn_load_more: "عرض المزيد",
-      btn_view_all: "عرض كل النتائج",
-      back_to_est: "← العودة إلى التقدير",
-      lbl_sort: "ترتيب حسب",
-      sort_match: "الأقرب للمواصفات",
-      sort_price_asc: "السعر: من الأقل للأعلى",
-      sort_price_desc: "السعر: من الأعلى للأقل",
-      sort_closest: "الأقرب للسعر التقديري",
-      clear_all: "مسح الكل",
-      results_word: "نتيجة",
-      add_prod: "+ أضف إلى المخطط",
-      view_card: "عرض",
-      view_prod: "عرض ↗",
-      badge_actual: "منتج فعلي",
-      badge_est: "تقدير ذكي",
-      each: "للقطعة",
-      remove: "حذف",
-      egp: "ج.م",
-      loading_cats: "جارٍ تحميل التصنيفات...",
-      err_cats: "تعذر تحميل تصنيفات الأثاث. تأكد من تشغيل الـ Backend.",
-      err_filters: "تعذر تحميل فلاتر التصنيف المختار.",
-      err_predict: "تعذر حساب السعر التقديري. يرجى مراجعة المدخلات.",
-      err_recommend: "تعذر تحميل المنتجات المقترحة.",
-      pd_back: "← العودة إلى النتائج",
-      pd_loading: "جارٍ تحميل تفاصيل المنتج...",
-      pd_err: "تعذر تحميل تفاصيل المنتج.",
-      pd_tab_images: "الصور",
-      pd_tab_details: "التفاصيل",
-      pd_images_hint: "استعرض جميع صور المنتج والألوان والـ Variants المختلفة:",
-      pd_desc: "الوصف",
-      pd_specs: "المواصفات والخصائص",
-      pd_materials: "الخامات والتكوين",
-      pd_good_to_know: "معلومات مفيدة",
-      pd_care: "تعليمات العناية",
-      pd_id: "كود المنتج",
-      pd_series: "السلسلة / الموديل",
-      pd_category: "التصنيف",
-      pd_variant: "اللون / النسخة المختارة",
-      pd_material: "الخامة الأساسية",
-      pd_sec_material: "الخامة الثانوية",
-      pd_upholstery: "التنجيد",
-      pd_finish: "التشطيب",
-      pd_dims: "الأبعاد",
-      pd_bed_size: "مقاس السرير",
-      pd_firmness: "صلابة المرتبة",
-      pd_config: "التكوين",
-      pd_seats: "عدد المقاعد",
-      pd_doors: "عدد الأبواب",
-      pd_drawers: "عدد الأدراج",
-      pd_shelves: "عدد الأرفف",
-      pd_pieces: "عدد القطع",
-      pd_usd_ref: "السعر المرجعي (إيكيا أمريكا)",
-      pd_see_similar: "شاهد منتجات مشابهة ↓",
-      pd_sim_heading: "منتجات مشابهة",
-      pd_sim_loading: "جارٍ تحميل منتجات مشابهة...",
-      pd_added: "تمت الإضافة ✓",
-      pd_added_toast: "تمت الإضافة إلى مخطط قطع الأثاث",
-      pd_estimator_crumb: "مقدّر الأسعار",
-      pd_spec_title: "المواصفات",
-      pd_feat_cat: "التصنيف",
-      pd_feat_mat: "الخامة",
-      pd_feat_var: "اللون والتشطيب",
-      vs_btn_open: "بحث بصورة",
-      vs_title: "البحث بالصورة (الذكاء الاصطناعي)",
-      vs_sub: "ارفع صورة لأي قطعة أثاث — الموديل هيصنفها تلقائياً ويطلعلك أقرب المنتجات المشابهة ليها من الكتالوج.",
-      vs_step1_t: "ارفع صورة",
-      vs_step1_d: "اختر صورة لأي قطعة أثاث من جهازك.",
-      vs_step2_t: "تصنيف الفئة",
-      vs_step2_d: "يقوم نموذج التعلم العميق بتحديد تصنيف القطعة.",
-      vs_step3_t: "منتجات مشابهة",
-      vs_step3_d: "تظهر لك أقرب المنتجات المشابهة من كتالوج إيكيا بالأسفل.",
-      vs_drop_label: "اضغط هنا أو اسحب صورة الأثاث وأفلتها",
-      vs_drop_hint: "JPG أو PNG أو WebP (بحد أقصى 10 MB)",
-      vs_change_hint: "اضغط لاختيار صورة أخرى",
-      vs_run_btn: "تحليل الصورة وعرض المشابه",
-      vs_searching: "جارٍ تحليل الصورة...",
-      vs_loading_msg: "جارٍ تصنيف الصورة والبحث عن أقرب المنتجات المشابهة...",
-      vs_clear_btn: "مسح البحث",
-      vs_detected_kicker: "تصنيف الذكاء الاصطناعي (Deep Learning)",
-      vs_detected_lbl: "الفئة المتوقعة:",
-      vs_similar_heading: "منتجات إيكيا المشابهة",
-      vs_similar_sub: "أقرب المنتجات البصرية المطابقة لصورتك من الكتالوج:",
-      vs_low_conf: "نسبة الثقة منخفضة — يتم عرض أقرب البدائل من أعلى الفئات المتوقعة",
-      vs_empty: "لم يتم العثور على منتجات مطابقة لهذه الصورة.",
-      vs_err_type: "يرجى رفع صورة صالحة بصيغة JPG أو PNG أو WebP فقط.",
-      vs_err_size: "حجم الصورة كبير جداً. الحد الأقصى المسموح به هو 10 ميجابايت.",
-      vs_err: "تعذر البحث بالصورة. يرجى تجربة صورة أخرى.",
-    },
-  };
+  const { ICONS, CAT_AR, I18N } = window.ROEYA_FE_I18N;
 
   const REC_PAGE_SIZE = 5;
   const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
@@ -622,6 +277,7 @@
       $("fe-rng").textContent = formatLocalizedPriceNote(state.lastEstimate.rate, state.lastEstimate.priceNote);
       renderRecommendations();
     }
+    loadPlannerState();
     renderItemsList();
     if (state.productDetail) {
       renderProductDetailsPage();
@@ -1545,7 +1201,33 @@
     $("fe-view-workspace").hidden = false;
   }
 
+  const PLANNER_STORAGE_KEY = "roeya_planner_items_v1";
+
+  function savePlannerState() {
+    try {
+      localStorage.setItem(PLANNER_STORAGE_KEY, JSON.stringify(state.items || []));
+    } catch (_e) {
+      // Ignore storage quota / privacy mode errors
+    }
+  }
+
+  function loadPlannerState() {
+    try {
+      const raw = localStorage.getItem(PLANNER_STORAGE_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        state.items = parsed.filter(
+          (item) => item && typeof item === "object" && typeof item.category === "string"
+        );
+      }
+    } catch (_e) {
+      try { localStorage.removeItem(PLANNER_STORAGE_KEY); } catch (__e) {}
+    }
+  }
+
   function renderItemsList() {
+    savePlannerState();
     const ul = $("fe-ul");
     const empty = $("fe-empty");
     const countEl = $("fe-planner-count");
@@ -1609,6 +1291,7 @@
       unitPrice: rec.price_egp,
       qty,
     });
+    loadPlannerState();
     renderItemsList();
   }
 
@@ -1914,12 +1597,14 @@
       if (act === "inc") state.items[idx].qty += 1;
       else if (act === "dec") state.items[idx].qty = Math.max(1, state.items[idx].qty - 1);
       else if (act === "del") state.items.splice(idx, 1);
-      renderItemsList();
+      loadPlannerState();
+    renderItemsList();
     });
 
     if ($("fe-reset")) {
       $("fe-reset").addEventListener("click", () => {
         state.items = [];
+        try { localStorage.removeItem(PLANNER_STORAGE_KEY); } catch (_e) {}
         state.searchQuery = "";
         if ($("fe-search")) $("fe-search").value = "";
         if ($("fe-qty")) $("fe-qty").value = "1";
@@ -1932,10 +1617,12 @@
           const firstBtn = $("fe-cats").querySelector(`.fe-cat[data-id="${first.id}"]`);
           if (firstBtn) selectCategory(first.id, first.name, firstBtn);
         }
-        renderItemsList();
+        loadPlannerState();
+    renderItemsList();
       });
     }
 
+    loadPlannerState();
     renderItemsList();
     requestAnimationFrame(fitViewport);
   });

@@ -193,23 +193,20 @@ class TestBuildCloudflarePrompt(unittest.TestCase):
         r = self.cf.build_cloudflare_prompt(self._concept(), self._ud(space=_jpeg_uri()))
         self.assertIn("Image 0 is the existing space", r)
 
-    def test_style_ref_only_slot_0(self):
-        r = self.cf.build_cloudflare_prompt(self._concept(), self._ud(style=_jpeg_uri()))
-        self.assertIn("Image 0 is a style reference", r)
-
     def test_both_images_slots_0_and_1(self):
+        # space=0, logo=1 (styleReference was removed)
         r = self.cf.build_cloudflare_prompt(
-            self._concept(), self._ud(space=_jpeg_uri(), style=_jpeg_uri())
+            self._concept(), self._ud(space=_jpeg_uri(), logo=_jpeg_uri())
         )
         self.assertIn("Image 0 is the existing space", r)
-        self.assertIn("Image 1 is a style reference", r)
+        self.assertIn("Image 1 is the brand logo", r)
 
     def test_logo_slot_matches_sum(self):
-        # space=0, style=1, logo=2
+        # space=0, logo=1
         r = self.cf.build_cloudflare_prompt(
-            self._concept(), self._ud(space=_jpeg_uri(), style=_jpeg_uri(), logo=_jpeg_uri())
+            self._concept(), self._ud(space=_jpeg_uri(), logo=_jpeg_uri())
         )
-        self.assertIn("Image 2 is the brand logo", r)
+        self.assertIn("Image 1 is the brand logo", r)
 
     def test_logo_only_slot_0(self):
         # no space or style: logo gets slot 0
@@ -227,11 +224,11 @@ class TestBuildCloudflarePrompt(unittest.TestCase):
         long_prompt = "Photorealistic interior render.  " + "word " * 400
         r = self.cf.build_cloudflare_prompt(
             self._concept(long_prompt),
-            self._ud(space=_jpeg_uri(), style=_jpeg_uri())
+            self._ud(space=_jpeg_uri(), logo=_jpeg_uri())
         )
         # Image role lines must survive.
         self.assertIn("Image 0 is the existing space", r)
-        self.assertIn("Image 1 is a style reference", r)
+        self.assertIn("Image 1 is the brand logo", r)
         self.assertLessEqual(len(r), 2100)  # small headroom for edge cases
 
     def test_prompt_cap_never_cuts_quality_tail(self):
@@ -336,23 +333,11 @@ class TestMultipartSlotConsistency(unittest.TestCase):
         self.assertEqual(slots, [0])
         self.assertEqual(len(files), 1)
 
-    def test_style_only_slot_0(self):
-        slots = self._prompt_slots(False, True, False)
-        files = self._build_files_list(False, True, False)
-        self.assertEqual(slots, [0])
-        self.assertEqual(len(files), 1)
-
-    def test_space_and_style_slots_0_1(self):
-        slots = self._prompt_slots(True, True, False)
-        files = self._build_files_list(True, True, False)
+    def test_space_and_logo_slots_0_1(self):
+        slots = self._prompt_slots(True, False, True)
+        files = self._build_files_list(True, False, True)
         self.assertEqual(sorted(slots), [0, 1])
         self.assertEqual(len(files), 2)
-
-    def test_all_three_slots_0_1_2(self):
-        slots = self._prompt_slots(True, True, True)
-        files = self._build_files_list(True, True, True)
-        self.assertEqual(sorted(slots), [0, 1, 2])
-        self.assertEqual(len(files), 3)
 
     def test_logo_only_slot_0(self):
         slots = self._prompt_slots(False, False, True)
@@ -364,12 +349,11 @@ class TestMultipartSlotConsistency(unittest.TestCase):
 # â•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گ
 class TestRoutingPolicy(unittest.TestCase):
     """
-    Verify generate_design_image() routing policy:
-      - CF not configured â†’ CF_NOT_CONFIGURED error (no fallback)
-      - CF auth error â†’ CF_AUTH_ERROR (no fallback)
-      - CF quota â†’ CF_QUOTA_ERROR (no fallback)
-      - CF transient + uploads â†’ error, no downgrade
-      - CF success â†’ result returned
+    Verify generate_design_image() routing policy (now routed to OpenRouter):
+      - OpenRouter not configured -> OPENROUTER_NOT_CONFIGURED (no fallback)
+      - OpenRouter auth/quota/transient errors -> surfaced (no fallback)
+      - OpenRouter success -> result returned
+      - Pollinations / Stability never called automatically
     """
 
     def setUp(self):
@@ -383,93 +367,85 @@ class TestRoutingPolicy(unittest.TestCase):
         }
         self.ud_no_uploads = {"space_type": "living room", "uploads": {}}
 
-    def test_cf_not_configured_returns_error_no_fallback(self):
-        with patch("backend.providers.cloudflare_provider.is_configured", return_value=False):
+    def test_openrouter_not_configured_returns_error_no_fallback(self):
+        with patch("backend.providers.openrouter_provider.is_configured", return_value=False):
             r = self.ips.generate_design_image(self.concept, self.ud_no_uploads)
         self.assertEqual(r["image_generation_status"], "failed")
-        self.assertEqual(r["error_type"], "CF_NOT_CONFIGURED")
-        # Absolutely no image should be produced
+        self.assertEqual(r["error_type"], "OPENROUTER_NOT_CONFIGURED")
         self.assertIsNone(r["image_base64"])
 
-    def test_cf_success_returns_result(self):
+    def test_openrouter_success_returns_result(self):
         mock = {
             "image_generation_status": "success",
-            "image_provider": "cloudflare_flux2_klein",
+            "image_provider": "openrouter",
             "image_base64": "TESTB64",
             "image_mime_type": "image/png",
             "image_url": None,
             "image_url_prompt": "test",
-            "cf_model": "@cf/black-forest-labs/flux-2-klein-9b",
+            "image_model": "bytedance-seed/seedream-5-0-flash",
         }
-        with patch("backend.providers.cloudflare_provider.is_configured", return_value=True), \
-             patch("backend.providers.cloudflare_provider.generate_image", return_value=mock):
+        with patch("backend.providers.openrouter_provider.is_configured", return_value=True), \
+             patch("backend.providers.openrouter_provider.generate_image", return_value=mock):
             r = self.ips.generate_design_image(self.concept, self.ud_no_uploads)
         self.assertEqual(r["image_generation_status"], "success")
         self.assertEqual(r["image_base64"], "TESTB64")
 
     def test_auth_error_surfaced_no_fallback(self):
-        from backend.providers import cloudflare_provider as cloudflare_service
-        with patch("backend.providers.cloudflare_provider.is_configured", return_value=True), \
-             patch("backend.providers.cloudflare_provider.generate_image",
-                   side_effect=cloudflare_service.CfAuthError("bad token")):
+        from backend.providers import openrouter_provider
+        with patch("backend.providers.openrouter_provider.is_configured", return_value=True), \
+             patch("backend.providers.openrouter_provider.generate_image",
+                   side_effect=openrouter_provider.OpenRouterAuthError("bad key")):
             r = self.ips.generate_design_image(self.concept, self.ud_no_uploads)
         self.assertEqual(r["image_generation_status"], "failed")
-        self.assertEqual(r["error_type"], "CF_AUTH_ERROR")
+        self.assertEqual(r["error_type"], "OPENROUTER_AUTH_ERROR")
         self.assertIsNone(r["image_base64"])
 
     def test_quota_error_surfaced_no_fallback(self):
-        from backend.providers import cloudflare_provider as cloudflare_service
-        with patch("backend.providers.cloudflare_provider.is_configured", return_value=True), \
-             patch("backend.providers.cloudflare_provider.generate_image",
-                   side_effect=cloudflare_service.CfQuotaError("quota gone")):
+        from backend.providers import openrouter_provider
+        with patch("backend.providers.openrouter_provider.is_configured", return_value=True), \
+             patch("backend.providers.openrouter_provider.generate_image",
+                   side_effect=openrouter_provider.OpenRouterQuotaError("quota gone")):
             r = self.ips.generate_design_image(self.concept, self.ud_no_uploads)
         self.assertEqual(r["image_generation_status"], "failed")
-        self.assertEqual(r["error_type"], "CF_QUOTA_ERROR")
+        self.assertEqual(r["error_type"], "OPENROUTER_QUOTA_ERROR")
         self.assertIsNone(r["image_base64"])
 
     def test_transient_with_uploads_not_downgraded(self):
-        from backend.providers import cloudflare_provider as cloudflare_service
+        from backend.providers import openrouter_provider
         ud = {**self.ud_no_uploads, "uploads": {"spacePhoto": _jpeg_uri()}}
-        with patch("backend.providers.cloudflare_provider.is_configured", return_value=True), \
-             patch("backend.providers.cloudflare_provider.generate_image",
-                   side_effect=cloudflare_service.CfTransientError("timeout")):
+        with patch("backend.providers.openrouter_provider.is_configured", return_value=True), \
+             patch("backend.providers.openrouter_provider.generate_image",
+                   side_effect=openrouter_provider.OpenRouterTransientError("timeout")):
             r = self.ips.generate_design_image(self.concept, ud)
         self.assertEqual(r["image_generation_status"], "failed")
         self.assertIsNone(r["image_base64"])
-        self.assertIn("NOT discarded", r["image_generation_error"])
 
     def test_transient_without_uploads_still_surfaced(self):
-        """Even text-only CF transient errors are surfaced â€” no Pollinations fallback."""
-        from backend.providers import cloudflare_provider as cloudflare_service
-        with patch("backend.providers.cloudflare_provider.is_configured", return_value=True), \
-             patch("backend.providers.cloudflare_provider.generate_image",
-                   side_effect=cloudflare_service.CfTransientError("timeout")):
+        from backend.providers import openrouter_provider
+        with patch("backend.providers.openrouter_provider.is_configured", return_value=True), \
+             patch("backend.providers.openrouter_provider.generate_image",
+                   side_effect=openrouter_provider.OpenRouterTransientError("timeout")):
             r = self.ips.generate_design_image(self.concept, self.ud_no_uploads)
         self.assertEqual(r["image_generation_status"], "failed")
         self.assertIsNone(r["image_base64"])
-        # No Pollinations provider should appear
         self.assertNotEqual(r.get("image_provider"), "pollinations")
 
     def test_stability_never_called_automatically(self):
-        """Stability AI must NOT be invoked automatically in any scenario."""
-        from backend.providers import cloudflare_provider as cloudflare_service
-        with patch("backend.providers.cloudflare_provider.is_configured", return_value=False), \
+        with patch("backend.providers.openrouter_provider.is_configured", return_value=False), \
              patch("backend.features.interior_design.image_generation._pollinations_generate") as mock_stab:
             r = self.ips.generate_design_image(
                 self.concept,
                 {**self.ud_no_uploads, "uploads": {"spacePhoto": _jpeg_uri()}}
             )
         mock_stab.assert_not_called()
-        self.assertEqual(r["error_type"], "CF_NOT_CONFIGURED")
+        self.assertEqual(r["error_type"], "OPENROUTER_NOT_CONFIGURED")
 
     def test_pollinations_never_called_automatically(self):
-        """Pollinations must NOT be called by generate_design_image()."""
-        from backend.providers import cloudflare_provider as cloudflare_service
-        with patch("backend.providers.cloudflare_provider.is_configured", return_value=False), \
+        with patch("backend.providers.openrouter_provider.is_configured", return_value=False), \
              patch.object(self.ips, "_pollinations_generate") as mock_poll:
             r = self.ips.generate_design_image(self.concept, self.ud_no_uploads)
         mock_poll.assert_not_called()
-        self.assertEqual(r["error_type"], "CF_NOT_CONFIGURED")
+        self.assertEqual(r["error_type"], "OPENROUTER_NOT_CONFIGURED")
 
 
 # â•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گ

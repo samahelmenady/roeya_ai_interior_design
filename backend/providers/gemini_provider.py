@@ -44,7 +44,7 @@ def call_vision_model(
     image_bytes: bytes,
     mime_type: str,
     prompt: str,
-    timeout_sec: int = 60,
+    timeout_sec: int = 30,
 ) -> str:
     """Send one image + prompt to Gemini Vision and return response text (or '')."""
     try:
@@ -56,7 +56,7 @@ def call_vision_model(
                 prompt,
             ],
             config=types.GenerateContentConfig(
-                http_options=types.HttpOptions(timeout=timeout_sec),
+                http_options=types.HttpOptions(timeout=timeout_sec * 1000),
             ),
         )
         return (response.text or "").strip()

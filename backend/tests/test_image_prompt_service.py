@@ -107,19 +107,18 @@ class PollinationsSafePromptTest(unittest.TestCase):
         )
         user_data = self._make_user_data()
 
-        # Mock Cloudflare to return a successful result, avoiding live API calls.
-        mock_cf_result = {
+        # Mock OpenRouter to return a successful result, avoiding live API calls.
+        mock_or_result = {
             "image_generation_status": "success",
-            "image_provider": "cloudflare_flux2_klein",
+            "image_provider": "openrouter",
             "image_base64": "TEST_BASE64_DATA",
             "image_mime_type": "image/png",
             "image_url": None,
             "image_url_prompt": "test prompt",
-            "cf_model": "@cf/black-forest-labs/flux-2-klein-9b",
-            "cf_flow": "text_only",
+            "image_model": "bytedance-seed/seedream-5-0-flash",
         }
-        with patch("backend.providers.cloudflare_provider.is_configured", return_value=True), \
-             patch("backend.providers.cloudflare_provider.generate_image", return_value=mock_cf_result):
+        with patch("backend.providers.openrouter_provider.is_configured", return_value=True), \
+             patch("backend.providers.openrouter_provider.generate_image", return_value=mock_or_result):
             result = generate_design_image(concept, user_data)
 
         for key in (
@@ -130,8 +129,8 @@ class PollinationsSafePromptTest(unittest.TestCase):
         ):
             self.assertIn(key, result)
 
-        self.assertEqual(result["image_provider"], "cloudflare_flux2_klein")
-        self.assertIsNone(result["image_url"])  # CF returns base64, not a URL
+        self.assertEqual(result["image_provider"], "openrouter")
+        self.assertIsNone(result["image_url"])
         # The prompt used in the response must be within reasonable length
         if result.get("image_url_prompt"):
             self.assertLessEqual(len(result["image_url_prompt"]), 900)

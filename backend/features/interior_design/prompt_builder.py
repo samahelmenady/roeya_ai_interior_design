@@ -108,6 +108,16 @@ def translate_arabic_terms(text: str, extra_dict: dict[str, str] | None = None) 
     return re.sub(r"\s+", " ", out).strip()
 
 
+def _expand_hex_with_rgb(text: str) -> str:
+    """Append RGB(r, g, b) next to any #RRGGBB hex code for clearer image-model adherence."""
+    def _repl(match: re.Match) -> str:
+        hx = match.group(0).upper()
+        r, g, b = int(hx[1:3], 16), int(hx[3:5], 16), int(hx[5:7], 16)
+        return f"{hx} (RGB {r},{g},{b})"
+
+    return re.sub(r"#[0-9A-Fa-f]{6}\b", _repl, text or "")
+
+
 def _flatten(val: Any) -> str:
     if val in (None, "", [], {}):
         return ""
@@ -184,14 +194,25 @@ def build_structured_image_prompt(
     brand_colors = tr(user_data.get("brand_colors"))
     avoid_colors = tr(user_data.get("colors_to_avoid") or concept.get("colors_to_avoid"))
     style_palette = tr(user_data.get("style_palette"))
+    palette_meta = user_data.get("color_palette_meta") if isinstance(user_data.get("color_palette_meta"), dict) else {}
+    meta_hexes = palette_meta.get("colors") if isinstance(palette_meta.get("colors"), list) else []
+
+    strict_color_spec = _expand_hex_with_rgb(pref_colors)
+    if meta_hexes and not any(str(h).upper() in strict_color_spec.upper() for h in meta_hexes):
+        expanded_meta = _expand_hex_with_rgb(", ".join(str(h) for h in meta_hexes))
+        strict_color_spec = f"{strict_color_spec} ({expanded_meta})".strip() if strict_color_spec else expanded_meta
 
     color_line = []
-    if pref_colors:
-        color_line.append(f"color palette: {pref_colors}")
+    if strict_color_spec:
+        color_line.append(
+            f"STRICT MANDATORY color palette: {strict_color_spec} — distribute these exact hues and saturation "
+            "harmoniously across walls, main furniture, upholstery fabrics, area rugs, and decorative accents, "
+            "allowing only natural shading from lighting and materials"
+        )
     elif style_palette:
         color_line.append(f"color palette inspired by {style_palette}")
     if brand_colors:
-        color_line.append(f"brand accent colors: {brand_colors}")
+        color_line.append(f"brand accent colors: {_expand_hex_with_rgb(brand_colors)}")
     if color_line:
         sections.append("Colors: " + "; ".join(color_line) + ".")
 
@@ -240,33 +261,33 @@ def build_structured_image_prompt(
     if gemini_prompt and len(gemini_prompt) > 30:
         sections.append(f"Scene details: {gemini_prompt}")
 
-    # 8. Protected Suffix: Avoid constraints + Reference image slot roles + Quality tail
+    # 8. Protected Suffix: Strict Color Constraint + Avoid constraints + Reference image slot roles + Quality tail
     protected_parts: list[str] = []
+    if strict_color_spec:
+        protected_parts.append(
+            f"Mandatory exact colors: {strict_color_spec}; do not substitute unrelated dominant colors."
+        )
     if avoid_colors:
         protected_parts.append(f"Strictly avoid colors: {avoid_colors}.")
 
     uploads = user_data.get("uploads") if isinstance(user_data.get("uploads"), dict) else {}
     has_space = bool((uploads.get("spacePhoto") or uploads.get("space_photo") or "").startswith("data:"))
-    has_style = bool((uploads.get("styleReference") or uploads.get("style_reference") or "").startswith("data:"))
     has_logo = bool((uploads.get("brandLogo") or uploads.get("brand_logo") or "").startswith("data:"))
+    has_palette_img = bool(palette_meta.get("image"))
 
-    if has_space and has_style:
-        protected_parts.append(
-            "Image 0 is the existing space — preserve the camera viewpoint, room proportions, windows, and doors while redesigning the interior.  "
-            "Image 1 is a style reference — extract its visual language (colors, textures, materials, mood) and apply it to the redesigned space."
-        )
-    elif has_space:
+    if has_space:
         protected_parts.append(
             "Image 0 is the existing space — preserve the camera viewpoint, room proportions, windows, and doors while applying the requested style."
         )
-    elif has_style:
-        protected_parts.append(
-            "Image 0 is a style reference — extract its visual language (colors, textures, materials, mood) and use it as design inspiration."
-        )
     if has_logo:
-        slot = sum([has_space, has_style])
+        slot = 1 if has_space else 0
         protected_parts.append(
             f"Image {slot} is the brand logo — use its colors and shapes as subtle accent references, not as a dominant visual element."
+        )
+    if has_palette_img:
+        palette_slot = (1 if has_space else 0) + (1 if has_logo else 0)
+        protected_parts.append(
+            f"Image {palette_slot} is the strict color palette reference — match its exact hues, tones, and saturation across walls, furniture, fabrics, rugs, and decor without altering room geometry."
         )
 
     base_text = " ".join(sections).strip()

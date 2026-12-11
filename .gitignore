@@ -77,8 +77,7 @@ notebooks_ml/artifacts/**/*.parquet
 Thumbs.db
 desktop.ini
 
-# Documentation, Local Notebooks, Benchmarks & DL Exports
+# Documentation, Benchmarks & DL Exports
 docs/
-notebooks/
 benchmarks/image_generation/
 output_dl/

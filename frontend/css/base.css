@@ -1,0 +1,223 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');
+
+/* ===================================================
+   ROEYA | رؤيــة — style.css
+   =================================================== */
+
+/* === Variables === */
+:root {
+  --bg:          #FFF7ED;
+  --cream:       #FFFBF3;
+  --navy:        #1E3A5F;
+  --terracotta:  #C95C3F;
+  --mustard:     #E7A928;
+  --brown:       #8B5E3C;
+  --soft-blue:   #DDEAF6;
+  --dark:        #1F2933;
+  --muted:       #6B7280;
+  --border:      #E8DCCB;
+  --white:       #FFFFFF;
+
+  --font-display: 'Playfair Display', 'Tajawal', Georgia, serif;
+  --font-body:    'DM Sans', 'Tajawal', system-ui, sans-serif;
+  --font-arabic:  'Tajawal', sans-serif;
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+
+  --shadow-sm: 0 2px 8px rgba(30,58,95,0.06);
+  --shadow-md: 0 8px 32px rgba(30,58,95,0.10);
+  --shadow-lg: 0 24px 64px rgba(30,58,95,0.14);
+
+  --transition: 0.28s cubic-bezier(.4,0,.2,1);
+
+  --navbar-h: 72px;
+}
+
+/* === Reset === */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--dark);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+body.rtl {
+  direction: rtl;
+  font-family: var(--font-arabic), var(--font-body);
+}
+body.rtl .back-arrow { transform: scaleX(-1); }
+body.rtl .hero { flex-direction: row-reverse; }
+body.rtl .form-actions { flex-direction: row-reverse; }
+
+img { max-width: 100%; display: block; }
+button { cursor: pointer; font-family: inherit; border: none; outline: none; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* === Utility === */
+.section { display: none; min-height: 100vh; padding-top: var(--navbar-h); }
+.section.active { display: block; }
+.page-inner { max-width: 960px; margin: 0 auto; padding: 60px 24px; }
+.section-header { text-align: center; margin-bottom: 56px; }
+.section-eyebrow {
+  font-size: 11px; font-weight: 600; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--terracotta);
+  margin-bottom: 10px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  color: var(--navy);
+  line-height: 1.22;
+  margin-bottom: 16px;
+}
+.section-subtitle { color: var(--muted); font-size: 1rem; max-width: 540px; margin: 0 auto; }
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: var(--navbar-h);
+  background: rgba(255,247,237,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.nav-inner {
+  max-width: 100%; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 100%; padding: 0 12px; gap: 16px;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--font-display); font-size: 1.1rem;
+  font-weight: 700; color: var(--navy); white-space: nowrap;
+}
+.logo-divider { color: var(--border); font-weight: 300; }
+.logo-ar { font-family: var(--font-arabic); font-size: 1rem; color: var(--terracotta); }
+
+.nav-links {
+  display: flex; align-items: center; gap: 4px; list-style: none;
+}
+.nav-links a {
+  font-size: .875rem; font-weight: 500; color: var(--muted);
+  padding: 6px 12px; border-radius: var(--radius-sm);
+  transition: color var(--transition), background var(--transition);
+}
+.nav-links a:hover { color: var(--navy); background: rgba(30,58,95,.06); }
+
+.nav-actions { display: flex; align-items: center; gap: 10px; }
+
+/* Navbar User / Furniture Planner Dropdown */
+.nav-planner-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.nav-planner-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #FFFFFF;
+  border: 1.5px solid #E8DCCB;
+  border-radius: 100px;
+  padding: 2px 8px 2px 3px;
+  cursor: pointer;
+  color: #1E3A5F;
+  font-family: inherit;
+  font-size: .75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease;
+}
+body.rtl .nav-planner-btn {
+  padding: 2px 3px 2px 8px;
+}
+.nav-planner-btn:hover,
+.nav-planner-wrap.is-open .nav-planner-btn {
+  border-color: #C95C3F;
+  background: #FFFBF3;
+  box-shadow: 0 4px 14px rgba(201, 92, 63, 0.12);
+}
+.nav-user-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #FBEBDF;
+  color: #C95C3F;
+  border: 1px solid rgba(201, 92, 63, 0.28);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.nav-user-avatar svg {
+  width: 13px;
+  height: 13px;
+}
+.nav-planner-chevron {
+  width: 12px;
+  height: 12px;
+  color: #5A6275;
+  flex: none;
+  transition: transform .18s ease;
+}
+.nav-planner-wrap.is-open .nav-planner-chevron {
+  transform: rotate(180deg);
+}
+.nav-planner-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  left: auto;
+  width: 370px;
+  max-width: calc(100vw - 24px);
+  z-index: 220;
+  padding: 18px;
+  box-shadow: 0 18px 42px rgba(18, 35, 60, 0.16);
+  animation: navPlannerDropIn .16s ease;
+}
+body.rtl .nav-planner-dropdown {
+  right: auto;
+  left: 0;
+}
+.nav-planner-dropdown[hidden] {
+  display: none !important;
+}
+@keyframes navPlannerDropIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.lang-toggle {
+  padding: 7px 16px; border-radius: 100px;
+  border: 1.5px solid var(--border);
+  background: transparent; color: var(--navy);
+  font-size: .8rem; font-weight: 600;
+  transition: all var(--transition);
+}
+.lang-toggle:hover { border-color: var(--navy); background: var(--soft-blue); }
+
+.btn-cta {
+  padding: 9px 20px; border-radius: 100px;
+  background: var(--navy); color: var(--white);
+  font-size: .85rem; font-weight: 600;
+  transition: all var(--transition);
+}
+.btn-cta:hover { background: var(--terracotta); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+
+.nav-burger {
+  display: none; background: none; border: none;
+  flex-direction: column; gap: 5px; padding: 4px;
+}
+.nav-burger span {
+  display: block; width: 22px; height: 2px;
+  background: var(--navy); border-radius: 2px; transition: var(--transition);
+}
+

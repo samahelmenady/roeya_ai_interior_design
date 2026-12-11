@@ -13,7 +13,7 @@ from backend.providers.gemini_provider import create_gemini_client, generate_jso
 logger = logging.getLogger(__name__)
 
 DEFAULT_TEXT_MODEL_NAME = "gemini-2.5-flash"
-RETRY_DELAYS = (0, 2, 5)
+RETRY_DELAYS = (0, 2)
 
 
 KEY_ALIASES = {
@@ -33,6 +33,7 @@ KEY_ALIASES = {
     "customStyle": "custom_style",
     "prefColors": "preferred_colors",
     "preferredColors": "preferred_colors",
+    "colorPaletteMeta": "color_palette_meta",
     "avoidColors": "colors_to_avoid",
     "colorsToAvoid": "colors_to_avoid",
     "furniture": "furniture_requirements",
@@ -253,11 +254,16 @@ def _constraint_values(user_data):
 
 
 def _palette_has_color(palette, color):
-    color_lower = color.lower()
+    color_lower = color.lower().strip()
+    hex_match = re.search(r"#[0-9a-f]{6}\b", color_lower)
+    hex_target = hex_match.group(0) if hex_match else ""
     for item in palette:
         if not isinstance(item, dict):
             continue
-        text = f"{item.get('name', '')} {item.get('usage', '')}".lower()
+        item_hex = str(item.get("hex", "")).lower().strip()
+        if hex_target and item_hex == hex_target:
+            return True
+        text = f"{item.get('name', '')} {item.get('usage', '')} {item_hex}".lower()
         if color_lower in text:
             return True
     return False
@@ -369,9 +375,29 @@ def _enforce_design_constraints(data, user_data):
         if not _palette_has_color(data["color_palette"], color):
             data["color_palette"].append({
                 "name": color,
-                "hex": "#4A90E2" if "blue" in color.lower() else "#D8D1C7",
-                "usage": "User-selected mandatory color, used tastefully as a main tone or accent.",
+                "hex": _simple_color_hex(color),
+                "usage": "User-selected mandatory color, distributed across walls, furniture, fabrics, rugs, or decor.",
             })
+
+    meta = user_data.get("color_palette_meta")
+    if isinstance(meta, dict) and isinstance(meta.get("colors"), list) and meta["colors"]:
+        existing_hexes = {str(item.get("hex") or "").upper() for item in data["color_palette"] if isinstance(item, dict)}
+        roles = [
+            "Primary wall / architectural surface tone",
+            "Main furniture upholstery & large pieces",
+            "Secondary textiles, curtains & cushions",
+            "Area rug & grounding floor accent",
+            "Decorative objects, artwork & metallic/wood accents",
+        ]
+        for idx, hx in enumerate(meta["colors"]):
+            hx_up = str(hx).strip().upper()
+            if re.match(r"^#[0-9A-F]{6}$", hx_up) and hx_up not in existing_hexes:
+                data["color_palette"].insert(idx, {
+                    "name": f"{meta.get('name', 'Selected')} ({hx_up})",
+                    "hex": hx_up,
+                    "usage": roles[idx % len(roles)],
+                })
+                existing_hexes.add(hx_up)
 
     preferred_text = ", ".join(preferred_colors)
     avoid_text = ", ".join(colors_to_avoid)
@@ -400,7 +426,10 @@ def _enforce_design_constraints(data, user_data):
 
 
 def _simple_color_hex(color):
-    lowered = color.lower()
+    m = re.search(r"#[0-9A-Fa-f]{6}\b", str(color or ""))
+    if m:
+        return m.group(0).upper()
+    lowered = str(color or "").lower()
     color_map = {
         "blue": "#2F6FDB",
         "white": "#FFFFFF",
@@ -561,7 +590,7 @@ Rules:
 - Uploaded images, logos, room photos, moodboards, and references are optional. If no upload information is present, continue normally.
 - When image analysis results are present in the data (fields such as detected_style, detected_room_type, style_palette, style_mood, style_materials, style_summary, space_condition, space_notes), treat them as strong design signals extracted from the user's uploads. Use the detected_style to inform style_direction, the style_palette and style_mood to shape the color palette and atmosphere, and the space_notes / detected_room_type to ground the concept in the actual space. These signals carry the same weight as explicit user choices.
 - Respect budget, dimensions, area, ceiling height, users, project type, business type, mood, style, colors, materials, lighting, furniture, and notes when provided.
-- User-provided colors are mandatory design constraints. You must include the preferred colors in the color_palette, design_brief, and image_generation_prompt. You must avoid any colors listed in colorsToAvoid. Do not replace the user's colors with unrelated colors.
+- User-provided colors are STRICT MANDATORY DESIGN CONSTRAINTS (never optional suggestions). When HEX/RGB codes or a palette are provided, you MUST use those exact hues and saturation in color_palette, design_brief, and image_generation_prompt. Distribute them professionally across walls, main furniture, upholstery fabrics, area rugs, and decorative accents. Do NOT replace them with unrelated colors or introduce conflicting dominant colors. Allow only natural tonal variation from lighting and materials. You must avoid any colors listed in colorsToAvoid.
 - Every user-provided field is a design constraint. You must not ignore preferredColors, colorsToAvoid, selected materials, furniture requirements, lighting choices, style, mood, or space type. The image_generation_prompt must clearly reflect these constraints.
 - Keep the concept realistic: usable circulation, correct scale, practical furniture, believable lighting, and coherent materials.
 - If the client mentions a football club, brand, TV series, person, or any personal inspiration, integrate it subtly and professionally. Do not fill the room with logos. Use colors, small decor, framed art, accent objects, or palette inspiration.
@@ -591,7 +620,7 @@ def _strip_uploads_for_prompt(user_data: dict) -> dict:
 
 def generate_design_concept(user_data):
     prompt_data = _strip_uploads_for_prompt(user_data)
-    client = create_gemini_client(timeout_ms=25_000)
+    client = create_gemini_client(timeout_ms=35_000)
     prompt = _build_prompt(prompt_data)
 
     last_error = None
