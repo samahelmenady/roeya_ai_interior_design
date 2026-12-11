@@ -12,7 +12,7 @@ Bilingual (English LTR / Arabic RTL) AI interior design and furniture intelligen
 ## Video Demo
 
 <!-- Project demo video will be
-
+https://github.com/user-attachments/assets/71f0f359-7eec-439c-bca0-e6211f78bc6d
 https://github.com/user-attachments/assets/f2cc9186-c1bf-4f5c-9871-90ccaca10f19
 
  added here. -->
