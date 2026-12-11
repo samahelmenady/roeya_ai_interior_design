@@ -9,13 +9,9 @@ Bilingual (English LTR / Arabic RTL) AI interior design and furniture intelligen
 [![TensorFlow](https://img.shields.io/badge/DL-TensorFlow%20%2F%20TFLite-FF6F00?style=flat-square)](https://www.tensorflow.org/)
 [![Gemini](https://img.shields.io/badge/GenAI-Gemini%202.5%20%7C%20OpenRouter-4285F4?style=flat-square)](https://ai.google.dev/)
 
-## Video Demo
-
-<!-- Project demo video will be
+## Project Demo
 
 https://github.com/user-attachments/assets/3ad82cc6-8d29-47b3-9818-db5ed9a95600
-
- added here. -->
 
 ## Project Overview
 
