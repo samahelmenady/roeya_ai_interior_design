@@ -1,11 +1,4 @@
 
-
-https://github.com/user-attachments/assets/aa13a94c-b818-49ba-95a7-b7ea45352a65
-
-
-
-https://github.com/user-attachments/assets/71f0f359-7eec-439c-bca0-e6211f78bc6d
-
 # ROAYE | رؤية
 
 Bilingual (English LTR / Arabic RTL) AI interior design and furniture intelligence platform combining multimodal generative design, machine learning price estimation in EGP, and deep learning visual furniture search.
